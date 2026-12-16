@@ -44,12 +44,13 @@ function Intro() {
 }
 
 /** Pinned horizontal scroll (sticky + scrubbed translate) with a self-drawing progress line. */
-export function Process() {
+export function Process({ allowHorizontal = true }: { allowHorizontal?: boolean }) {
   const tier = useMotionTier();
   const root = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const line = useRef<HTMLDivElement>(null);
-  const horizontal = tier === "full";
+  // Horizontal mode relies on the PushStack panel maths (home page only)
+  const horizontal = allowHorizontal && tier === "full";
 
   useGSAP(
     () => {
@@ -89,10 +90,10 @@ export function Process() {
     return (
       <div className="container-x py-28">
         <Intro />
-        <ol className="relative mt-14 space-y-4 border-l border-line pl-6">
+        <ol className="relative mt-14 grid gap-4 border-l border-line pl-6 lg:grid-cols-2 lg:border-l-0 lg:pl-0">
           {processSection.steps.map((s, i) => (
             <Reveal as="li" key={s.step} index={i} className="relative">
-              <span aria-hidden className="absolute -left-[31px] top-10 size-2.5 rounded-full bg-accent shadow-[0_0_14px_3px_rgb(212_31_66/0.6)]" />
+              <span aria-hidden className="absolute -left-[31px] top-10 size-2.5 rounded-full bg-accent shadow-[0_0_14px_3px_rgb(212_31_66/0.6)] lg:hidden" />
               <StepCard {...s} />
             </Reveal>
           ))}
