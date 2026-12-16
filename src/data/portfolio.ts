@@ -12,7 +12,7 @@ export type PortfolioItem = {
   url: string;
   /** /clients/logos/<slug>.(svg|png|webp): only when a clean logo was found on the product's own site */
   logo?: string;
-  /** /clients/screens/<slug>.webp: hero screenshot at 1440×900 (WebP, q80) */
+  /** /clients/screens/<slug>.webp: hero screenshot supplied by the client, 1440px wide (WebP, q80) */
   screenshot?: string;
   /** tiny WebP data URL for next/image's blur placeholder */
   blurDataURL?: string;
@@ -34,9 +34,9 @@ export const portfolioItems: PortfolioItem[] = [
     industry: "Jewellery",
     url: "https://jems-and-jewels.vercel.app",
     logo: GEMS_LOGO,
+    // hero screenshot supplied by the client
     screenshot: "/clients/screens/ez-gems-jewels.webp",
-    blurDataURL:
-      "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABwAgCdASoQAAoAAsBMJZQC7AYuRwfsKd7H2HpgAP73155R/DuWpFoUm+PiBz5xmY0RA+dQKdG0HGd1T6B+QzA+weLnJgBTnPo5Diy4VmbqXOfAUOa/qF68wANwdLrMMW1u4AAA",
+    blurDataURL: "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABQAgCdASoQAAoAAsBMJZQC7AYr7wfZBirX2WQA/vfW550LwGXSoc4vMKOwbMiEx8o521yM2jvqZH8HFdIzBhTH0/o7rbBCfIY+1eEKJNW0JXssis/YiAZ6byt90TcAAAA=",
     featured: true,
   },
   {
@@ -46,7 +46,9 @@ export const portfolioItems: PortfolioItem[] = [
     // root URL opens the login page (/login itself returns "not found")
     url: "https://app.ezgemsjewels.com",
     logo: GEMS_LOGO,
-    // TODO screenshot: the site shows a "Checking your browser" bot check to headless browsers.
+    // hero screenshot supplied by the client
+    screenshot: "/clients/screens/ez-gems-jewels-portal.webp",
+    blurDataURL: "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACwAQCdASoQAAoAAsBMJZwAAllyr7hgAP73rsHfccj2fvD8vSPS7yyAv/PwkHr7nt2aADVs0y2bglAAAAA=",
     ctaLabel: "Open Portal",
     featured: true,
   },
@@ -56,7 +58,9 @@ export const portfolioItems: PortfolioItem[] = [
     industry: "Medical",
     url: "https://diagnouza.com",
     logo: "/clients/logos/diagnouza.png",
-    // TODO screenshot: blocked by the site's "Checking your browser" bot check.
+    // hero screenshot supplied by the client
+    screenshot: "/clients/screens/diagnouza.webp",
+    blurDataURL: "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQAAoAAsBMJbACdLoAAwa/Sz+AAP2dfknnCGrknCoESjXKuxFG7Dj1+Ls1cBmsB9i/CAqtDjB3Kl8xd/8jUIeYlv5Gas9EDmnDSql/cAA=",
     featured: true,
   },
   {
@@ -65,7 +69,9 @@ export const portfolioItems: PortfolioItem[] = [
     industry: "Supply Chain",
     url: "https://raw2real.co",
     logo: "/clients/logos/raw-2-real.png",
-    // TODO screenshot: blocked by the site's "Checking your browser" bot check.
+    // hero screenshot supplied by the client
+    screenshot: "/clients/screens/raw-2-real.webp",
+    blurDataURL: "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAQAgCdASoQAAoAAsBMJQBOgCPuCLKOilgAAP757GZHa4WJJLdA3SH7mW5x1d4T9HnsCHBPe+FVZKClfKQAAA==",
     featured: true,
   },
   // EZ Velocity CPG is EZ Solutions' own SaaS (its website is this site). Hidden for now.
