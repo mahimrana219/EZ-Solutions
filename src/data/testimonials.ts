@@ -23,6 +23,6 @@ export const clientsSection = {
  * and the third entry is a placeholder. Needs real logos before launch.
  */
 export const clients: Client[] = [
-  { name: "Harbor Medical Supply", logo: "/clients/harbor-medical-supply.jpg", needsReview: true },
-  { name: "Atlas Freight Group", logo: "/clients/atlas-freight-group.webp", needsReview: true },
+  { name: "Harbor Medical Supply", logo: "/clients/harbor-medical-supply.jpg", icon: "medical", needsReview: true },
+  { name: "Atlas Freight Group", logo: "/clients/atlas-freight-group.webp", icon: "freight", needsReview: true },
 ];

@@ -400,3 +400,15 @@ html.has-cursor select {
     transform: none !important;
   }
 }
+
+/* Client marquee badges: soft red halo that breathes (opacity only) */
+.client-badge__glow {
+  animation: client-glow 3.2s ease-in-out infinite;
+}
+@keyframes client-glow {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .client-badge__glow { animation: none; opacity: 0.7; }
+}

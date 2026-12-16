@@ -63,6 +63,8 @@ export interface FaqItem {
 export interface Client {
   name: string;
   logo: string;
+  /** Industry icon shown until real logos are supplied. */
+  icon: "medical" | "freight";
   /** true when the live site's data looks like a placeholder; see brand-notes.md */
   needsReview?: boolean;
 }

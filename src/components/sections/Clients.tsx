@@ -1,9 +1,12 @@
+import { BriefcaseMedical, Truck } from "lucide-react";
 import { clients, clientsSection } from "@/data/testimonials";
 import { heroStats } from "@/data/site";
 import { Counter } from "@/components/ui/Counter";
 import { Marquee } from "@/components/ui/Marquee";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "./SectionHeader";
+
+const ICONS = { medical: BriefcaseMedical, freight: Truck } as const;
 
 /** Real client logos on the live site don't match their names (see brand-notes.md), so names are set as wordmarks for now. */
 export function Clients() {
@@ -14,16 +17,18 @@ export function Clients() {
         <SectionHeader id="clients-title" eyebrow={clientsSection.label} title={clientsSection.heading} />
       </div>
 
-      <div className="border-y border-line py-10">
+      <div className="border-y border-line py-3">
         <Marquee duration={30} hoverTimeScale={0.15}>
           {loop.map((c, i) => (
-            <span key={i} className="group flex items-center gap-5 px-[clamp(2rem,5vw,5rem)]">
-              <span aria-hidden className="grid size-11 place-items-center rounded-xl border border-line bg-ink/[0.03] font-display text-sm font-bold text-accent-bright">
-                {c.name
-                  .split(" ")
-                  .map((w) => w[0])
-                  .join("")
-                  .slice(0, 2)}
+            <span key={i} className="group flex items-center gap-5 px-[clamp(2rem,5vw,5rem)] py-8">
+              <span aria-hidden className="client-badge relative grid size-14 shrink-0 place-items-center">
+                <span className="client-badge__glow absolute -inset-4 rounded-full bg-[radial-gradient(closest-side,rgb(225_29_72/0.32),transparent)]" style={{ animationDelay: `${(i % 2) * -1.6}s` }} />
+                <span className="relative grid size-14 place-items-center rounded-2xl bg-white text-accent shadow-[0_0_0_1px_rgb(212_31_66/0.18),0_0_0_6px_rgb(212_31_66/0.05),0_10px_28px_-8px_rgb(212_31_66/0.5)] transition-colors duration-500 group-hover:bg-accent group-hover:text-white">
+                  {(() => {
+                    const Icon = ICONS[c.icon];
+                    return <Icon className="size-6" strokeWidth={1.75} />;
+                  })()}
+                </span>
               </span>
               <span className="font-display text-[clamp(1.4rem,2.6vw,2.4rem)] font-semibold tracking-[-0.03em] text-ink/60 transition-colors duration-500 group-hover:text-ink">
                 {c.name}
