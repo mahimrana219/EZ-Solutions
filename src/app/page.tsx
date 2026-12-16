@@ -7,6 +7,7 @@ import { Hero } from "@/components/sections/Hero";
 import { Industries } from "@/components/sections/Industries";
 import { Insights } from "@/components/sections/Insights";
 import { Logistics } from "@/components/sections/Logistics";
+import { DigitalServices } from "@/components/sections/DigitalServices";
 import { Products } from "@/components/sections/Products";
 import { PlatformDepth } from "@/components/sections/PlatformDepth";
 import { Process } from "@/components/sections/Process";
@@ -47,6 +48,9 @@ export default function Home() {
         </section>
         <Section id="products" labelledBy="products-title">
           <Products />
+        </Section>
+        <Section id="digital-services" labelledBy="digital-services-title" soft>
+          <DigitalServices />
         </Section>
         <Section id="industries-trust" labelledBy="trusted-title" soft>
           <TrustedIndustries />

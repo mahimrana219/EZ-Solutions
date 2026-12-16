@@ -20,3 +20,31 @@ export const services: Service[] = [
   { num: "08", slug: "industry-specific-modules", title: "Industry-Specific Modules", description: "Pre-configured workflows for food & beverage, healthcare, CPG, electronics, procurement, and more.", image: img(7, "1784028300384") },
   { num: "09", slug: "end-to-end-erp-platform", title: "End-to-End ERP Platform", description: "Launch-ready tools for founders — from first SKU validation and vendor setup to retail expansion.", image: img(8, "1784028319586") },
 ];
+
+/* ── Digital services (home page "Our Services") ── */
+
+export type DigitalService = {
+  slug: string;
+  title: string;
+  /** One line only. */
+  line: string;
+  /** Lucide icon key, mapped in the Services section. */
+  icon: "web" | "code" | "design" | "social" | "video" | "seo";
+  href: string;
+};
+
+export const digitalServicesSection = {
+  eyebrow: "Our Services",
+  heading: "Beyond software, we grow your brand",
+  sub: "Digital services that put your business in front of the right customers.",
+};
+
+// TODO (task 5): point `href` at the services block on the Solutions page once it exists.
+export const digitalServices: DigitalService[] = [
+  { slug: "website-development", title: "Website Development", line: "Fast, responsive websites built to turn visitors into customers.", icon: "web", href: "/contact" },
+  { slug: "custom-software-saas", title: "Custom Software & SaaS", line: "Software shaped around your workflow, from first version to full SaaS.", icon: "code", href: "/contact" },
+  { slug: "ui-ux-design", title: "UI/UX Design", line: "Clean, intuitive interfaces your customers enjoy using.", icon: "design", href: "/contact" },
+  { slug: "social-media-management", title: "Social Media Management", line: "Content, scheduling and community, handled for your brand.", icon: "social", href: "/contact" },
+  { slug: "video-editing", title: "Video Editing", line: "Reels, Shorts and YouTube edits that keep viewers watching.", icon: "video", href: "/contact" },
+  { slug: "seo", title: "SEO", line: "Get found on Google by the customers already searching for you.", icon: "seo", href: "/contact" },
+];
