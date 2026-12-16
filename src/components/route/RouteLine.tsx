@@ -3,6 +3,7 @@
 import clsx from "clsx";
 import {
   Boxes,
+  BriefcaseBusiness,
   ChartColumn,
   Check,
   CircleHelp,
@@ -26,6 +27,7 @@ type Checkpoint = { section: string; heading: string; label: string; icon: Lucid
 export const CHECKPOINTS: Checkpoint[] = [
   { section: "products", heading: "products-title", label: "Our Products", icon: Package },
   { section: "digital-services", heading: "digital-services-title", label: "Our Services", icon: Megaphone },
+  { section: "portfolio", heading: "portfolio-title", label: "Our Portfolio", icon: BriefcaseBusiness },
   { section: "who-we-are", heading: "who-title", label: "Who We Are", icon: Users },
   { section: "why", heading: "why-title", label: "Why EZ Solutions", icon: ShieldCheck },
   { section: "services", heading: "services-title", label: "What We Do", icon: Boxes },

@@ -40,7 +40,9 @@ function ClientMark({ c, i }: { c: PortfolioItem; i: number }) {
 }
 
 export function Clients() {
-  const logoCount = portfolio.filter((c) => c.logo).length;
+  // one mark per brand (e.g. a product and its portal share a logo)
+  const marks = portfolio.filter((c, i, all) => all.findIndex((o) => (o.logo ?? o.name) === (c.logo ?? c.name)) === i);
+  const logoCount = marks.filter((c) => c.logo).length;
   return (
     <div className="relative flex min-h-[100svh] flex-col justify-center gap-16 py-28 md:gap-24">
       <div className="container-x">
@@ -50,7 +52,7 @@ export function Clients() {
       <div className="border-y border-line py-3">
         {logoCount >= MIN_LOGOS_FOR_MARQUEE ? (
           <Marquee duration={30} hoverTimeScale={0.15}>
-            {[...portfolio, ...portfolio].map((c, i) => (
+            {[...marks, ...marks].map((c, i) => (
               <span key={i} className="group flex items-center px-[clamp(2rem,4vw,4rem)] py-8">
                 <ClientMark c={c} i={i} />
               </span>
@@ -58,7 +60,7 @@ export function Clients() {
           </Marquee>
         ) : (
           <ul className="container-x flex flex-wrap items-center justify-center gap-x-[clamp(2rem,5vw,4.5rem)] gap-y-6 py-8">
-            {portfolio.map((c, i) => (
+            {marks.map((c, i) => (
               <li key={c.slug} className="group flex items-center">
                 <ClientMark c={c} i={i} />
               </li>
