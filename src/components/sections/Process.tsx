@@ -9,7 +9,7 @@ import { SectionHeader } from "./SectionHeader";
  * Each step carries data-route-step: the scroll route line sets data-reached on it as its tip
  * passes, which lights the marker and draws the connector to the next step (CSS only).
  */
-export function Process() {
+export function Process({ routed = false }: { routed?: boolean }) {
   const steps = processSection.steps;
   return (
     <div className="container-x py-24 md:py-28">
@@ -19,8 +19,9 @@ export function Process() {
         {steps.map((s, i) => (
           <li
             key={s.step}
-            data-route-step
-            data-reached="false"
+            data-route-step={routed ? "" : undefined}
+            data-reached={routed ? "false" : "true"}
+            suppressHydrationWarning
             className="process-step relative grid grid-cols-[3rem_minmax(0,1fr)] gap-x-5 lg:block"
             style={{ "--i": i } as CSSProperties}
           >

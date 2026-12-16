@@ -20,11 +20,11 @@ export function Testimonials() {
   };
 
   return (
-    <div className="relative flex min-h-[100svh] items-center overflow-hidden py-28">
+    <div className="relative flex items-center overflow-hidden py-24 md:py-28">
       <div aria-hidden className="pointer-events-none absolute right-[-10%] top-1/2 size-[70vw] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(221_231_255/0.9),transparent)]" />
       <div className="container-x relative grid items-center gap-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <SectionHeader id="testimonials-title" eyebrow={testimonialsSection.label} title={testimonialsSection.heading} />
+          <SectionHeader id="testimonials-title" eyebrow={testimonialsSection.label} title={testimonialsSection.heading} body={testimonialsSection.sub} size="md" />
           <div className="mt-12 flex items-center gap-6">
             <div className="flex gap-2">
               <button
@@ -51,7 +51,7 @@ export function Testimonials() {
         </div>
 
         <div
-          className="relative h-[min(30rem,75vh)] lg:col-span-7"
+          className="relative h-[min(26rem,75vh)] lg:col-span-7"
           role="region"
           aria-roledescription="carousel"
           aria-label="Client testimonials"
@@ -69,7 +69,7 @@ export function Testimonials() {
                 key={t.name}
                 aria-hidden={!isTop}
                 data-cursor={isTop ? "drag" : undefined}
-                className="glass absolute inset-0 flex cursor-grab flex-col justify-between rounded-[2rem] bg-bg-elevated/80 p-8 active:cursor-grabbing md:p-12"
+                className="card absolute inset-0 flex cursor-grab flex-col justify-between rounded-[2rem] bg-white p-8 active:cursor-grabbing md:p-10"
                 style={{ zIndex: n - pos }}
                 drag={isTop && !reduced ? "x" : false}
                 dragConstraints={{ left: 0, right: 0 }}
@@ -85,11 +85,11 @@ export function Testimonials() {
                 transition={{ type: "spring", stiffness: 260, damping: 30 }}
               >
                 <Quote className="relative z-10 size-10 text-accent-bright" aria-hidden />
-                <blockquote className="relative z-10 mt-6 font-display text-[clamp(1.25rem,2.1vw,1.9rem)] font-medium leading-[1.3] tracking-[-0.02em] text-ink/90">
+                <blockquote className="relative z-10 mt-6 font-display text-[clamp(1.1rem,1.7vw,1.5rem)] font-medium leading-[1.35] tracking-[-0.02em] text-ink/90">
                   “{t.quote}”
                 </blockquote>
                 <figcaption className="relative z-10 mt-8 flex items-center gap-4">
-                  <span aria-hidden className="grid size-12 place-items-center rounded-full bg-[linear-gradient(135deg,#ff3d5c,#8f1029)] font-display font-semibold">
+                  <span aria-hidden className="grid size-12 place-items-center rounded-full bg-[linear-gradient(135deg,#e11d48,#a3132f)] font-display font-semibold text-white">
                     {t.name[0]}
                   </span>
                   <span>

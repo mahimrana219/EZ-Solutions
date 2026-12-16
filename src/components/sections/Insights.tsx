@@ -9,10 +9,10 @@ import { SectionHeader } from "./SectionHeader";
 
 export function Insights() {
   return (
-    <div className="relative flex min-h-[100svh] flex-col justify-center py-28">
+    <div className="relative flex flex-col py-24 md:py-28">
       <div className="container-x">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <SectionHeader id="insights-title" eyebrow={blogSection.label} title={blogSection.heading} />
+          <SectionHeader id="insights-title" eyebrow={blogSection.label} title={blogSection.heading} body={blogSection.sub} size="md" />
           <Reveal index={2}>
             <SmartLink href={blogSection.link.href} className="group inline-flex items-center gap-2 text-sm text-ink/70 hover:text-ink">
               {blogSection.link.label}
@@ -32,7 +32,7 @@ export function Insights() {
                       <time dateTime={p.date}>{formatDate(p.date)}</time>
                     </div>
                     <h3 className="mt-5 font-display text-xl font-semibold leading-snug tracking-[-0.02em]">{p.title}</h3>
-                    <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">{p.excerpt}</p>
+                    <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-muted">{p.excerpt}</p>
                     <span className="mt-auto inline-flex items-center gap-2 pt-8 text-sm text-ink/80">
                       Read article
                       <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />

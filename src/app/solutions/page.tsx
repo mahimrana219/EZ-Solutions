@@ -5,6 +5,7 @@ import { services, servicesSection } from "@/data/services";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { Reveal } from "@/components/ui/Reveal";
 import { PageHero } from "@/components/sections/PageHero";
+import { DigitalServices } from "@/components/sections/DigitalServices";
 import { Logistics } from "@/components/sections/Logistics";
 import { Industries } from "@/components/sections/Industries";
 import { WhyUs } from "@/components/sections/WhyUs";
@@ -54,13 +55,17 @@ export default function SolutionsPage() {
               <h2 className="display-md mt-4">{s.title}</h2>
               <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted">{s.description}</p>
               <div className="mt-8">
-                <MagneticButton href="/schedule-demo" variant="outline" arrow size="md">
+                <MagneticButton href="/contact#contact-form" variant="outline" arrow size="md">
                   Schedule a Demo
                 </MagneticButton>
               </div>
             </div>
           </Reveal>
         ))}
+      </section>
+
+      <section id="digital-services" aria-labelledby="digital-services-title" className="scroll-mt-20 border-t border-line bg-bg-soft">
+        <DigitalServices onSolutions />
       </section>
 
       <div className="border-t border-line bg-bg-elevated">

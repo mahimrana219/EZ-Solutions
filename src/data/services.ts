@@ -39,12 +39,11 @@ export const digitalServicesSection = {
   sub: "Digital services that put your business in front of the right customers.",
 };
 
-// TODO (task 5): point `href` at the services block on the Solutions page once it exists.
 export const digitalServices: DigitalService[] = [
-  { slug: "website-development", title: "Website Development", line: "Fast, responsive websites built to turn visitors into customers.", icon: "web", href: "/contact" },
-  { slug: "custom-software-saas", title: "Custom Software & SaaS", line: "Software shaped around your workflow, from first version to full SaaS.", icon: "code", href: "/contact" },
-  { slug: "ui-ux-design", title: "UI/UX Design", line: "Clean, intuitive interfaces your customers enjoy using.", icon: "design", href: "/contact" },
-  { slug: "social-media-management", title: "Social Media Management", line: "Content, scheduling and community, handled for your brand.", icon: "social", href: "/contact" },
-  { slug: "video-editing", title: "Video Editing", line: "Reels, Shorts and YouTube edits that keep viewers watching.", icon: "video", href: "/contact" },
-  { slug: "seo", title: "SEO", line: "Get found on Google by the customers already searching for you.", icon: "seo", href: "/contact" },
+  { slug: "website-development", title: "Website Development", line: "Fast, responsive websites built to turn visitors into customers.", icon: "web", href: "/solutions#digital-services" },
+  { slug: "custom-software-saas", title: "Custom Software & SaaS", line: "Software shaped around your workflow, from first version to full SaaS.", icon: "code", href: "/solutions#digital-services" },
+  { slug: "ui-ux-design", title: "UI/UX Design", line: "Clean, intuitive interfaces your customers enjoy using.", icon: "design", href: "/solutions#digital-services" },
+  { slug: "social-media-management", title: "Social Media Management", line: "Content, scheduling and community, handled for your brand.", icon: "social", href: "/solutions#digital-services" },
+  { slug: "video-editing", title: "Video Editing", line: "Reels, Shorts and YouTube edits that keep viewers watching.", icon: "video", href: "/solutions#digital-services" },
+  { slug: "seo", title: "SEO", line: "Get found on Google by the customers already searching for you.", icon: "seo", href: "/solutions#digital-services" },
 ];

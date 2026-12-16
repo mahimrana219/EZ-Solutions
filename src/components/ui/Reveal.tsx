@@ -17,6 +17,8 @@ export function Reveal({ children, as: Tag = "div", className, style, index = 0 
   return (
     <Tag
       data-reveal
+      // data-inview is set by the browser (RevealBatch / route line), possibly before this hydrates
+      suppressHydrationWarning
       className={clsx(className)}
       style={{ ...style, "--i": index } as CSSProperties}
     >

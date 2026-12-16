@@ -65,7 +65,7 @@ export default function AboutPage() {
         <WhyUs />
       </div>
       <Process />
-      <div className="border-t border-line bg-bg-elevated">
+      <div id="platform" className="scroll-mt-20 border-t border-line bg-bg-elevated">
         <PlatformDepth />
       </div>
       <Testimonials />

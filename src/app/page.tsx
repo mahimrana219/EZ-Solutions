@@ -1,29 +1,24 @@
 import clsx from "clsx";
 import type { ReactNode } from "react";
 import { Clients } from "@/components/sections/Clients";
+import { DigitalServices } from "@/components/sections/DigitalServices";
 import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Hero } from "@/components/sections/Hero";
-import { Industries } from "@/components/sections/Industries";
+import { IndustriesRow } from "@/components/sections/IndustriesRow";
 import { Insights } from "@/components/sections/Insights";
-import { Logistics } from "@/components/sections/Logistics";
-import { DigitalServices } from "@/components/sections/DigitalServices";
+import { PlatformSummary } from "@/components/sections/PlatformSummary";
 import { Portfolio } from "@/components/sections/Portfolio";
-import { Products } from "@/components/sections/Products";
-import { PlatformDepth } from "@/components/sections/PlatformDepth";
 import { Process } from "@/components/sections/Process";
+import { Products } from "@/components/sections/Products";
 import { Testimonials } from "@/components/sections/Testimonials";
-import { TrustedIndustries } from "@/components/sections/TrustedIndustries";
-import { WhatWeDo } from "@/components/sections/WhatWeDo";
-import { WhoWeAre } from "@/components/sections/WhoWeAre";
-import { WhyUs } from "@/components/sections/WhyUs";
-import { faqPreview } from "@/data/faq";
 import { RouteLine } from "@/components/route/RouteLine";
+import { faqHome } from "@/data/faq";
 
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: faqPreview.map((f) => ({
+  mainEntity: faqHome.map((f) => ({
     "@type": "Question",
     name: f.question,
     acceptedAnswer: { "@type": "Answer", text: f.answer },
@@ -38,6 +33,10 @@ function Section({ id, labelledBy, soft, children }: { id: string; labelledBy: s
   );
 }
 
+/**
+ * Home: what we sell (4 SaaS products), what we build (custom software + digital services) and why trust us,
+ * in short sections. Long-form content lives on About (who we are, why us, full platform) and Solutions.
+ */
 export default function Home() {
   return (
     <>
@@ -56,40 +55,25 @@ export default function Home() {
         <Section id="portfolio" labelledBy="portfolio-title">
           <Portfolio />
         </Section>
-        <Section id="industries-trust" labelledBy="trusted-title" soft>
-          <TrustedIndustries />
-        </Section>
-        <Section id="clients" labelledBy="clients-title">
+        <Section id="clients" labelledBy="clients-title" soft>
           <Clients />
         </Section>
-        <Section id="who-we-are" labelledBy="who-title" soft>
-          <WhoWeAre />
-        </Section>
-        <Section id="why" labelledBy="why-title">
-          <WhyUs />
-        </Section>
-        <Section id="services" labelledBy="services-title" soft>
-          <WhatWeDo />
-        </Section>
-        <Section id="logistics" labelledBy="logistics-title">
-          <Logistics />
+        <Section id="industries" labelledBy="industries-title">
+          <IndustriesRow />
         </Section>
         <Section id="process" labelledBy="process-title" soft>
-          <Process />
+          <Process routed />
         </Section>
-        <Section id="industries" labelledBy="industries-title">
-          <Industries />
+        <Section id="platform" labelledBy="platform-title">
+          <PlatformSummary />
         </Section>
-        <Section id="platform" labelledBy="platform-title" soft>
-          <PlatformDepth />
-        </Section>
-        <Section id="testimonials" labelledBy="testimonials-title">
+        <Section id="testimonials" labelledBy="testimonials-title" soft>
           <Testimonials />
         </Section>
-        <Section id="insights" labelledBy="insights-title" soft>
+        <Section id="insights" labelledBy="insights-title">
           <Insights />
         </Section>
-        <Section id="faq" labelledBy="faq-title">
+        <Section id="faq" labelledBy="faq-title" soft>
           <Faq />
         </Section>
         <Section id="cta" labelledBy="cta-title">

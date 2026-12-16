@@ -3,6 +3,7 @@ import type { Testimonial } from "./types";
 export const testimonialsSection = {
   label: "Client Testimonials",
   heading: "Words from those we've partnered with",
+  sub: "What our clients say about working with us.",
 };
 
 export const testimonials: Testimonial[] = [
@@ -15,4 +16,5 @@ export const testimonials: Testimonial[] = [
 export const clientsSection = {
   label: "Our Clients",
   heading: "Trusted by growing brands and operators",
+  sub: "The products we've built, and the numbers behind EZ Solutions.",
 };

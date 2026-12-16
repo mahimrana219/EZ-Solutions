@@ -6,7 +6,7 @@ import { SplitText } from "@/components/ui/SplitText";
 export function FinalCta() {
   const [primary, ...rest] = ctaBanner.ctas;
   return (
-    <div className="relative flex min-h-[100svh] items-center justify-center overflow-hidden py-28 text-center">
+    <div className="relative flex min-h-[80svh] items-center justify-center overflow-hidden py-28 text-center">
       {/* glowing gradient background */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-[radial-gradient(45%_55%_at_20%_30%,var(--color-mist),transparent_70%),radial-gradient(40%_50%_at_80%_70%,var(--color-cloud),transparent_70%)]" />

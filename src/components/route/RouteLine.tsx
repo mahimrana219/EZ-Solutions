@@ -2,7 +2,6 @@
 
 import clsx from "clsx";
 import {
-  Boxes,
   BriefcaseBusiness,
   ChartColumn,
   Check,
@@ -12,8 +11,6 @@ import {
   MessageSquareQuote,
   Newspaper,
   Package,
-  ShieldCheck,
-  Truck,
   Users,
   Workflow,
   type LucideIcon,
@@ -28,12 +25,9 @@ export const CHECKPOINTS: Checkpoint[] = [
   { section: "products", heading: "products-title", label: "Our Products", icon: Package },
   { section: "digital-services", heading: "digital-services-title", label: "Our Services", icon: Megaphone },
   { section: "portfolio", heading: "portfolio-title", label: "Our Portfolio", icon: BriefcaseBusiness },
-  { section: "who-we-are", heading: "who-title", label: "Who We Are", icon: Users },
-  { section: "why", heading: "why-title", label: "Why EZ Solutions", icon: ShieldCheck },
-  { section: "services", heading: "services-title", label: "What We Do", icon: Boxes },
-  { section: "logistics", heading: "logistics-title", label: "Logistics Software", icon: Truck },
-  { section: "process", heading: "process-title", label: "How We Work", icon: Workflow },
+  { section: "clients", heading: "clients-title", label: "Our Clients", icon: Users },
   { section: "industries", heading: "industries-title", label: "Industries", icon: Factory },
+  { section: "process", heading: "process-title", label: "How We Work", icon: Workflow },
   { section: "platform", heading: "platform-title", label: "Platform Depth", icon: ChartColumn },
   { section: "testimonials", heading: "testimonials-title", label: "Testimonials", icon: MessageSquareQuote },
   { section: "insights", heading: "insights-title", label: "Insights", icon: Newspaper },

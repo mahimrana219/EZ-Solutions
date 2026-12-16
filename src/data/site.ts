@@ -21,7 +21,7 @@ export const nav: { links: NavLink[]; cta: Cta } = {
     { label: "Contact", href: "/contact" },
   ],
   // Brief asks for "Start Free Trial"; live site header uses "Get a free Consultation".
-  cta: { label: "Start Free Trial", href: "/trial/signup" },
+  cta: { label: "Start Free Trial", href: "https://ez-solutions.co/trial/signup" },
 };
 
 export const hero = {
@@ -33,8 +33,8 @@ export const hero = {
     { text: " businesses." },
   ],
   ctas: [
-    { label: "Start Free Trial", href: "/trial/signup" },
-    { label: "Get a Free Consultation", href: "/schedule-demo" },
+    { label: "Start Free Trial", href: "https://ez-solutions.co/trial/signup" },
+    { label: "Get a Free Consultation", href: "/contact#contact-form" },
     { label: "Explore Solutions", href: "/solutions" },
   ] satisfies Cta[],
   marquee: [
@@ -68,20 +68,6 @@ export const stats: Stat[] = [
   { value: 2019, label: "Founded" },
 ];
 
-export const trustBar = {
-  label: "Trusted Across Industries",
-  items: [
-    "Food & Beverage",
-    "Healthcare & Medical",
-    "Travel & Accessories",
-    "Consumer Packaged Goods",
-    "Electronics & Parts",
-    "eCommerce & Retail",
-    "Procurement",
-    "Logistics & Distribution",
-  ],
-};
-
 export const about = {
   label: "Who We Are",
   heading: "A SaaS company built for every industry.",
@@ -97,10 +83,10 @@ export const about = {
 
 export const ctaBanner = {
   heading: "Ready to transform your operations?",
-  body: "Schedule a 1-on-1 demo and see how EZ Solutions ERP can cover your entire business journey — from supply chain to e-commerce and beyond.",
+  body: "Book a 1-on-1 demo and see how EZ Solutions can run your business, end to end.",
   ctas: [
-    { label: "Schedule a Demo", href: "/schedule-demo" },
-    { label: "Start Free Trial", href: "/trial/signup" },
+    { label: "Schedule a Demo", href: "/contact#contact-form" },
+    { label: "Start Free Trial", href: "https://ez-solutions.co/trial/signup" },
     { label: "Contact Us", href: "/contact" },
   ] satisfies Cta[],
 };
@@ -154,7 +140,7 @@ export const footer = {
     { label: "About", href: "/about" },
     { label: "Startup", href: "/startup" },
     { label: "Pricing", href: "/pricing" },
-    { label: "Schedule Demo", href: "/schedule-demo" },
+    { label: "Schedule Demo", href: "/contact#contact-form" },
     { label: "Blog", href: "/blog" },
     { label: "FAQ", href: "/faq" },
     { label: "Contact", href: "/contact" },

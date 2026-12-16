@@ -7,7 +7,7 @@ export const pricingPage = {
   trial: {
     heading: "Try the ERP free for 14 days",
     body: "Add products, create purchase orders, and download PDFs — no credit card required. Ready to subscribe? Choose Subscribe Now on Starter or Get Started on Growth.",
-    cta: { label: "Start Free Trial", href: "/trial/signup" },
+    cta: { label: "Start Free Trial", href: "https://ez-solutions.co/trial/signup" },
   },
   plansHeading: "Tiered plans by volume",
   plansDescription: "Pay based on the business you push through EZ Solutions — sales order volume, warehouse locations, and automation depth.",
@@ -24,7 +24,7 @@ export const plans: PricingPlan[] = [
     description: "For micro-teams and early operations pushing modest order volume through one warehouse.",
     price: "$149", period: "/ month",
     features: ["Up to 500 sales orders per month", "1 warehouse location", "Basic e-commerce syncing", "Core inventory & order tracking", "Email support"],
-    cta: { label: "Start Free Trial", href: "/trial/signup" },
+    cta: { label: "Start Free Trial", href: "https://ez-solutions.co/trial/signup" },
     ctaSecondary: { label: "Subscribe Now", href: "/contact?plan=starter" },
   },
   {
@@ -33,7 +33,7 @@ export const plans: PricingPlan[] = [
     price: "$349", period: "/ month",
     features: ["Up to 2,000 sales orders per month", "3 warehouse locations", "Advanced batching sheet automations", "Procurement & vendor management", "Priority support"],
     cta: { label: "Get Started", href: "/contact?plan=growth" },
-    ctaSecondary: { label: "Schedule a Demo", href: "/schedule-demo" },
+    ctaSecondary: { label: "Schedule a Demo", href: "/contact#contact-form" },
   },
   {
     id: "enterprise", name: "Enterprise", badge: "Volume-based",
@@ -54,7 +54,7 @@ export const pricingModels: PricingModel[] = [
     note: "Highly affordable for micro-teams while recurring revenue grows automatically as clients hire warehouse workers or procurement managers.",
     features: ["Base package includes first 1–3 users", "Batching sheets & manufacturing workflows", "Core ERP, inventory & procurement", "E-commerce & warehouse modules"],
     cta: { label: "Get Started", href: "/contact?plan=per-user" },
-    ctaSecondary: { label: "Schedule a Demo", href: "/schedule-demo" },
+    ctaSecondary: { label: "Schedule a Demo", href: "/contact#contact-form" },
   },
   {
     id: "institutional", badge: "Private cloud instance", name: "Enterprise Flat Fee",

@@ -3,6 +3,7 @@ import type { BlogPost } from "./types";
 export const blogSection = {
   label: "Insights",
   heading: "Latest from our blog",
+  sub: "Ideas on ERP, supply chain and growing your business.",
   link: { label: "View all articles", href: "/blog" },
 };
 
@@ -39,7 +40,7 @@ export const posts: BlogPost[] = [
       "Modern supply chain software tracks inventory, orders, freight, and fulfillment in one system. Leaders can see delays before they become customer complaints and adjust routes, vendors, or stock levels proactively.",
       "With EZ Solutions, optimization becomes a continuous process: analytics highlight trends, integrations keep data flowing, and teams spend less time reconciling spreadsheets.",
     ],
-    cta: { label: "Start Free Trial", href: "/trial/signup" },
+    cta: { label: "Start Free Trial", href: "https://ez-solutions.co/trial/signup" },
     ctaSecondary: { label: "View Pricing", href: "/pricing" },
   },
   {
@@ -53,7 +54,7 @@ export const posts: BlogPost[] = [
       "EZ Solutions focuses on seamless integration so your team works in one connected workflow instead of jumping between disconnected systems.",
     ],
     cta: { label: "Contact Us", href: "/contact" },
-    ctaSecondary: { label: "Schedule a Demo", href: "/schedule-demo" },
+    ctaSecondary: { label: "Schedule a Demo", href: "/contact#contact-form" },
   },
   {
     slug: "procurement-software-for-growing-businesses",
@@ -66,7 +67,7 @@ export const posts: BlogPost[] = [
       "EZ Solutions procurement modules integrate with inventory and finance so purchasing decisions align with real stock levels and budget goals.",
     ],
     cta: { label: "View Pricing", href: "/pricing" },
-    ctaSecondary: { label: "Start Free Trial", href: "/trial/signup" },
+    ctaSecondary: { label: "Start Free Trial", href: "https://ez-solutions.co/trial/signup" },
   },
   {
     slug: "food-beverage-erp-challenges",
@@ -91,7 +92,7 @@ export const posts: BlogPost[] = [
       "Signs you've outgrown spreadsheets: duplicate data entry, slow reporting, missed orders, and no single view of inventory or cash flow.",
       "A SaaS ERP replaces fragile manual workflows with automated, connected processes — giving leaders confidence to scale without operational chaos.",
     ],
-    cta: { label: "Start Free Trial", href: "/trial/signup" },
+    cta: { label: "Start Free Trial", href: "https://ez-solutions.co/trial/signup" },
     ctaSecondary: { label: "Contact Us", href: "/contact" },
   },
 ];

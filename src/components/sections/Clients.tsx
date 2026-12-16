@@ -44,9 +44,9 @@ export function Clients() {
   const marks = portfolio.filter((c, i, all) => all.findIndex((o) => (o.logo ?? o.name) === (c.logo ?? c.name)) === i);
   const logoCount = marks.filter((c) => c.logo).length;
   return (
-    <div className="relative flex min-h-[100svh] flex-col justify-center gap-16 py-28 md:gap-24">
+    <div className="relative flex flex-col gap-10 py-24 md:gap-12 md:py-28">
       <div className="container-x">
-        <SectionHeader id="clients-title" eyebrow={clientsSection.label} title={clientsSection.heading} />
+        <SectionHeader id="clients-title" eyebrow={clientsSection.label} title={clientsSection.heading} body={clientsSection.sub} size="md" />
       </div>
 
       <div className="border-y border-line py-3">
@@ -70,11 +70,11 @@ export function Clients() {
       </div>
 
       <div className="container-x">
-        <dl className="grid gap-4 sm:grid-cols-3">
+        <dl className="grid grid-cols-3 gap-2 sm:gap-4">
           {heroStats.map((s, i) => (
-            <Reveal key={s.label} index={i} className="glass spotlight rounded-3xl p-8 md:p-10">
-              <dt className="eyebrow">{s.label}</dt>
-              <dd className="mt-6 font-display text-[clamp(3.5rem,7vw,6.5rem)] font-semibold leading-none tracking-[-0.05em]">
+            <Reveal key={s.label} index={i} className="glass rounded-2xl p-3.5 sm:rounded-3xl sm:p-6 md:p-8">
+              <dt className="text-[0.6rem] leading-tight font-medium tracking-[0.08em] text-subtle uppercase sm:eyebrow">{s.label}</dt>
+              <dd className="mt-2 font-display text-[clamp(1.6rem,5vw,4.25rem)] sm:mt-4 font-semibold leading-none tracking-[-0.05em]">
                 <Counter value={s.value} suffix={s.suffix} from={s.value > 1000 ? 1990 : 0} className="text-gradient" />
               </dd>
             </Reveal>

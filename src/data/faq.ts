@@ -4,8 +4,8 @@ import type { FaqItem } from "./types";
 export const faqSection = {
   label: "FAQ",
   heading: "Common questions",
-  body: "Quick answers about our ERP platform, industries we serve, and how implementation works. Visit our full FAQ for more detail.",
-  link: { label: "See all FAQs", href: "/faq" },
+  body: "Quick answers about our software, industries and implementation.",
+  link: { label: "Ask us a question", href: "/contact" },
 };
 
 export const faqPreview: FaqItem[] = [
@@ -45,3 +45,6 @@ export const faqPage = {
     cta: { label: "Contact Us", href: "/contact" },
   },
 };
+
+/** Home page shows at most 5 questions (also used for the home FAQPage JSON-LD). */
+export const faqHome: FaqItem[] = faqPreview.slice(0, 5);
