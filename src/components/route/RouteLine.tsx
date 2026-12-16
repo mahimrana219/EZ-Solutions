@@ -9,6 +9,7 @@ import {
   Factory,
   MessageSquareQuote,
   Newspaper,
+  Package,
   ShieldCheck,
   Truck,
   Users,
@@ -22,6 +23,7 @@ type Checkpoint = { section: string; heading: string; label: string; icon: Lucid
 
 /** One checkpoint per home section, in page order. The last one is the "delivered" stop. */
 export const CHECKPOINTS: Checkpoint[] = [
+  { section: "products", heading: "products-title", label: "Our Products", icon: Package },
   { section: "who-we-are", heading: "who-title", label: "Who We Are", icon: Users },
   { section: "why", heading: "why-title", label: "Why EZ Solutions", icon: ShieldCheck },
   { section: "services", heading: "services-title", label: "What We Do", icon: Boxes },

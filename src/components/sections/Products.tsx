@@ -1,0 +1,105 @@
+import { Gem, Network, Package, Stethoscope, type LucideIcon } from "lucide-react";
+import { products, productsSection, type Product } from "@/data/products";
+import { MagneticButton } from "@/components/ui/MagneticButton";
+import { Reveal } from "@/components/ui/Reveal";
+import { SectionHeader } from "./SectionHeader";
+
+const ICONS: Record<Product["icon"], LucideIcon> = {
+  gem: Gem,
+  package: Package,
+  stethoscope: Stethoscope,
+  network: Network,
+};
+
+function ProductCard({ p }: { p: Product }) {
+  const Icon = ICONS[p.icon];
+  return (
+    <article className="card lift group flex h-full flex-col p-6" aria-labelledby={`product-${p.slug}`}>
+      <div className="flex items-start justify-between gap-3">
+        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-accent/[0.07] text-accent ring-1 ring-accent/15 transition-shadow duration-500 group-hover:shadow-[0_0_0_6px_rgb(212_31_66/0.06),0_8px_24px_-8px_rgb(212_31_66/0.45)]">
+          <Icon className="size-[22px]" aria-hidden />
+        </span>
+        {p.comingSoon && (
+          <span className="rounded-full border border-accent/25 bg-accent/[0.06] px-2.5 py-1 text-[0.68rem] font-semibold tracking-[0.12em] text-accent uppercase">
+            Coming soon
+          </span>
+        )}
+      </div>
+
+      <h3 id={`product-${p.slug}`} className="mt-5 font-display text-xl font-semibold tracking-[-0.02em] text-ink">
+        {p.name}
+      </h3>
+      <p className="mt-1 text-xs font-medium tracking-[0.12em] text-subtle uppercase">{p.industry}</p>
+      <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{p.description}</p>
+
+      <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={`${p.name} features`}>
+        {p.chips.map((c) => (
+          <li key={c} className="rounded-full bg-ink/[0.045] px-2.5 py-1 text-xs font-medium text-ink/75">
+            {c}
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-auto flex flex-wrap gap-2 pt-6">
+        {p.links.length > 0 ? (
+          p.links.map((l) => (
+            <MagneticButton
+              key={l.href}
+              href={l.href}
+              size="sm"
+              variant={l.kind === "primary" ? "primary" : "outline"}
+              arrow={l.kind === "primary"}
+              strength={0.2}
+              aria-label={`${l.label}: ${p.name} (opens in a new tab)`}
+            >
+              {l.label}
+            </MagneticButton>
+          ))
+        ) : (
+          <span className="inline-flex h-10 items-center rounded-full border border-dashed border-ink/15 px-4 text-sm text-subtle">
+            Website launching soon
+          </span>
+        )}
+      </div>
+    </article>
+  );
+}
+
+export function Products() {
+  const { banner } = productsSection;
+  return (
+    <div className="py-24 md:py-28">
+      <div className="container-x">
+        <SectionHeader id="products-title" eyebrow={productsSection.eyebrow} title={productsSection.heading} body={productsSection.sub} size="md" />
+
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          {products.map((p, i) => (
+            <Reveal as="li" key={p.slug} index={i + 2} className="h-full">
+              <ProductCard p={p} />
+            </Reveal>
+          ))}
+        </ul>
+
+        <Reveal
+          index={6}
+          className="relative mt-8 overflow-hidden rounded-[1.75rem] border border-line bg-[radial-gradient(120%_140%_at_0%_0%,var(--color-mist),transparent_55%),radial-gradient(90%_120%_at_100%_100%,rgb(212_31_66/0.08),transparent_60%),#fff] p-7 shadow-[var(--shadow-card)] md:p-10"
+        >
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="font-display text-[clamp(1.25rem,2.2vw,1.75rem)] font-semibold leading-tight tracking-[-0.02em] text-ink">{banner.title}</p>
+              <p className="mt-2 text-base text-muted md:text-lg">{banner.body}</p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <MagneticButton href={banner.ctas[0].href} size="lg" arrow aria-label={`${banner.ctas[0].label} (opens in a new tab)`}>
+                {banner.ctas[0].label}
+              </MagneticButton>
+              <MagneticButton href={banner.ctas[1].href} size="lg" variant="ghost">
+                {banner.ctas[1].label}
+              </MagneticButton>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </div>
+  );
+}
