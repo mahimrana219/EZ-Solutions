@@ -28,13 +28,10 @@ export const hero = {
   eyebrow: "EST. 2019 · LOS ANGELES, USA",
   lines: ["One ERP.", "All Industries.", "Seamlessly", "Connected."],
   description: [
-    { text: "A SaaS company bringing tremendous value with " },
-    { text: "one-of-a-kind software", bold: true },
-    { text: " — covering your end-to-end journey from " },
-    { text: "supply chain to e-commerce", bold: true },
-    { text: " and seamless platform integration." },
+    { text: "ERP software and digital services for " },
+    { text: "jewellery, CPG, medical supply and supply chain", bold: true },
+    { text: " businesses." },
   ],
-  tags: ["SaaS", "ERP", "CPG", "Integration"],
   ctas: [
     { label: "Start Free Trial", href: "/trial/signup" },
     { label: "Get a Free Consultation", href: "/schedule-demo" },

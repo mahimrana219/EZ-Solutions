@@ -19,7 +19,7 @@ export function Hero() {
         <div className="absolute inset-0 opacity-[0.25] [background-image:linear-gradient(rgb(15_23_42/0.05)_1px,transparent_1px),linear-gradient(90deg,rgb(15_23_42/0.05)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_70%_40%,#000,transparent_70%)]" />
       </div>
 
-      <div className="container-x relative z-10 grid flex-1 items-center gap-x-12 gap-y-12 pb-12 pt-[calc(var(--nav-h)+3.5rem)] lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:pt-[calc(var(--nav-h)+2rem)]">
+      <div className="container-x relative z-10 grid flex-1 items-center gap-x-10 gap-y-10 pb-10 pt-[calc(var(--nav-h)+2.5rem)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:pb-8 lg:pt-[calc(var(--nav-h)+1rem)] xl:gap-x-14">
         {/* ── Left: copy + CTAs ── */}
         <div className="min-w-0">
           <p className="eyebrow fade-up" style={{ "--d": "0.05s" } as CSSProperties}>
@@ -27,7 +27,7 @@ export function Hero() {
             {hero.eyebrow}
           </p>
 
-          <h1 className="display-hero mt-6" aria-label={hero.lines.join(" ")}>
+          <h1 className="display-hero mt-5" aria-label={hero.lines.join(" ")}>
             {hero.lines.map((line, li) => (
               <span key={line} className="kinetic-line" aria-hidden>
                 {line.split(" ").map((word, wi) => {
@@ -49,7 +49,7 @@ export function Hero() {
             ))}
           </h1>
 
-          <p className="fade-up mt-8 max-w-xl text-lg leading-relaxed text-muted md:text-xl" style={{ "--d": "0.75s" } as CSSProperties}>
+          <p className="fade-up mt-6 max-w-[34rem] text-base leading-relaxed text-muted md:text-lg" style={{ "--d": "0.75s" } as CSSProperties}>
             {hero.description.map((part, i) =>
               part.bold ? (
                 <strong key={i} className="font-medium text-ink">
@@ -61,7 +61,7 @@ export function Hero() {
             )}
           </p>
 
-          <div className="fade-up relative z-20 mt-9 flex flex-wrap items-center gap-3" style={{ "--d": "0.9s" } as CSSProperties}>
+          <div className="fade-up relative z-20 mt-8 flex flex-wrap items-center gap-3" style={{ "--d": "0.9s" } as CSSProperties}>
             <MagneticButton href={hero.ctas[0].href} size="lg" arrow>
               {hero.ctas[0].label}
             </MagneticButton>
@@ -70,23 +70,20 @@ export function Hero() {
             </MagneticButton>
           </div>
 
-          <ul className="fade-up mt-8 flex flex-wrap gap-2" style={{ "--d": "1.05s" } as CSSProperties} aria-label="Focus areas">
-            {hero.tags.map((t) => (
-              <li key={t} className="rounded-full border border-line bg-white/70 px-3.5 py-1.5 text-xs tracking-[0.14em] text-ink/70 uppercase">
-                {t}
-              </li>
-            ))}
-          </ul>
         </div>
 
         {/* ── Right (below on mobile): animated world map + caption ── */}
-        <aside aria-labelledby="map-title" className="fade-up min-w-0" style={{ "--d": "0.45s" } as CSSProperties}>
+        <aside
+          aria-labelledby="map-title"
+          className="fade-up min-w-0 rounded-[1.75rem] border border-line bg-white/75 p-3 shadow-[var(--shadow-card)] sm:p-5"
+          style={{ "--d": "0.45s" } as CSSProperties}
+        >
           <WorldMap />
-          <div className="mt-5 text-center lg:pl-[4%] lg:text-left">
-            <h2 id="map-title" className="font-display text-lg font-semibold tracking-[-0.02em] text-ink">
+          <div className="mt-3 border-t border-line px-1 pt-3 text-center sm:mt-4 sm:pt-4 sm:text-left">
+            <h2 id="map-title" className="font-display text-base font-semibold tracking-[-0.02em] text-ink sm:text-lg">
               Trusted by businesses worldwide.
             </h2>
-            <p className="mt-1 text-sm text-muted">Wherever you are, we&apos;re here for you.</p>
+            <p className="mt-0.5 text-sm text-muted">Wherever you are, we&apos;re here for you.</p>
           </div>
         </aside>
       </div>

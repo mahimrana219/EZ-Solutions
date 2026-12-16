@@ -18,9 +18,9 @@ const ARCS = MARKERS.flatMap((a, i) =>
 
 const [clients, locations, founded] = heroStats;
 const CARDS = [
-  { value: `${clients.value}${clients.suffix ?? ""}`, label: "Happy Clients", className: "left-[2%] top-[6%]", delay: 0.9 },
-  { value: `${locations.value}`, label: "US Locations", className: "right-[3%] top-[30%]", delay: 1.05 },
-  { value: `Since ${founded.value}`, label: "Est. in Los Angeles", className: "bottom-[4%] left-[22%]", delay: 1.2 },
+  { value: `${clients.value}${clients.suffix ?? ""}`, label: "Happy Clients", className: "right-[1%] top-[40%]", delay: 0.9 },
+  { value: `${locations.value}`, label: "US Locations", className: "left-[1%] top-[2%]", delay: 1.05 },
+  { value: `Since ${founded.value}`, label: "Est. in Los Angeles", className: "bottom-[2%] left-[40%]", delay: 1.2 },
 ];
 
 /** Flat dotted world map with pulsing client markers, travelling arcs and floating stat cards. */
@@ -91,9 +91,9 @@ export function WorldMap({ className }: { className?: string }) {
             className={clsx("fade-up pointer-events-none absolute hidden sm:block", c.className)}
             style={{ "--d": `${c.delay}s` } as CSSProperties}
           >
-            <div className="wm-float rounded-2xl border border-line bg-white/90 px-4 py-2.5 shadow-[var(--shadow-card)]" style={{ animationDelay: `${c.delay}s` }}>
-              <p className="font-display text-lg font-semibold leading-none tracking-[-0.02em] text-ink">{c.value}</p>
-              <p className="mt-1 text-[0.68rem] font-medium tracking-[0.12em] text-subtle uppercase">{c.label}</p>
+            <div className="wm-float rounded-xl border border-line bg-white/95 px-3 py-2 lg:px-3.5 lg:py-2.5 shadow-[var(--shadow-card)]" style={{ animationDelay: `${c.delay}s` }}>
+              <p className="font-display text-base font-semibold leading-none lg:text-lg tracking-[-0.02em] text-ink">{c.value}</p>
+              <p className="mt-1 text-[0.62rem] font-medium tracking-[0.12em] text-subtle uppercase">{c.label}</p>
             </div>
           </div>
         ))}
