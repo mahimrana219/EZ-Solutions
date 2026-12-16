@@ -1,0 +1,203 @@
+"use client";
+
+import clsx from "clsx";
+import { AnimatePresence, motion } from "framer-motion";
+import { usePathname } from "next/navigation";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { nav, contact } from "@/data/site";
+import { getLenis } from "@/lib/lenis";
+import { Logo } from "@/components/ui/Logo";
+import { MagneticButton } from "@/components/ui/MagneticButton";
+import { SmartLink } from "@/components/ui/SmartLink";
+
+const isActive = (pathname: string, href: string) =>
+  href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+
+export function Navbar() {
+  const pathname = usePathname();
+  const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const last = useRef(0);
+
+  // Hide on scroll-down, show on scroll-up
+  useEffect(() => {
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const y = window.scrollY;
+        const delta = y - last.current;
+        if (Math.abs(delta) > 6) {
+          setHidden(delta > 0 && y > 160);
+          last.current = y;
+        }
+        setScrolled(y > 24);
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  // Close the menu when the route is hidden/changes (Activity keeps components mounted)
+  useLayoutEffect(() => () => setMenuOpen(false), [pathname]);
+
+  // Lock scroll while menu is open
+  useEffect(() => {
+    const lenis = getLenis();
+    if (menuOpen) {
+      lenis?.stop();
+      document.documentElement.style.overflow = "hidden";
+    } else {
+      lenis?.start();
+      document.documentElement.style.overflow = "";
+    }
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
+  return (
+    <>
+      <header
+        className={clsx(
+          "fixed inset-x-0 top-0 z-[120] transition-transform duration-700 ease-[var(--ease-out-expo)]",
+          hidden && !menuOpen ? "-translate-y-[120%]" : "translate-y-0",
+        )}
+      >
+        <div className="container-x pt-3 md:pt-4">
+          <nav
+            aria-label="Primary"
+            className={clsx(
+              "flex h-[60px] items-center justify-between gap-6 rounded-full pl-5 pr-2 transition-[background-color,box-shadow,backdrop-filter] duration-500",
+              scrolled || menuOpen
+                ? "bg-[rgb(12_13_17/0.62)] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08),0_20px_50px_-20px_rgb(0_0_0/0.8)] backdrop-blur-xl"
+                : "bg-transparent",
+            )}
+          >
+            <SmartLink href="/" aria-label="EZ Solutions — home" className="shrink-0">
+              <Logo />
+            </SmartLink>
+
+            <ul className="hidden items-center gap-1 lg:flex">
+              {nav.links.map((l) => {
+                const active = isActive(pathname, l.href);
+                return (
+                  <li key={l.href}>
+                    <SmartLink
+                      href={l.href}
+                      aria-current={active ? "page" : undefined}
+                      className={clsx(
+                        "relative rounded-full px-4 py-2 text-sm transition-colors duration-300",
+                        active ? "text-ink" : "text-ink/60 hover:text-ink",
+                      )}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="nav-pill"
+                          className="absolute inset-0 -z-10 rounded-full bg-white/[0.07]"
+                          transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                        />
+                      )}
+                      {l.label}
+                    </SmartLink>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="flex items-center gap-2">
+              <span className="hidden sm:block">
+                <MagneticButton href={nav.cta.href} size="sm" strength={0.25}>
+                  {nav.cta.label}
+                </MagneticButton>
+              </span>
+              <button
+                type="button"
+                onClick={() => setMenuOpen((o) => !o)}
+                aria-expanded={menuOpen}
+                aria-controls="mobile-menu"
+                aria-label={menuOpen ? "Close menu" : "Open menu"}
+                className="relative grid size-11 place-items-center rounded-full bg-white/[0.06] lg:hidden"
+              >
+                <span
+                  className={clsx(
+                    "absolute h-px w-5 bg-ink transition-transform duration-500 ease-[var(--ease-out-expo)]",
+                    menuOpen ? "rotate-45" : "-translate-y-[4px]",
+                  )}
+                />
+                <span
+                  className={clsx(
+                    "absolute h-px w-5 bg-ink transition-transform duration-500 ease-[var(--ease-out-expo)]",
+                    menuOpen ? "-rotate-45" : "translate-y-[4px]",
+                  )}
+                />
+              </button>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
+            className="fixed inset-0 z-[110] flex flex-col bg-bg lg:hidden"
+            initial={{ clipPath: "inset(0 0 100% 0)" }}
+            animate={{ clipPath: "inset(0 0 0% 0)" }}
+            exit={{ clipPath: "inset(0 0 100% 0)" }}
+            transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+          >
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -right-1/3 top-1/4 size-[120vw] rounded-full bg-[radial-gradient(circle,rgb(212_31_66/0.25),transparent_60%)]"
+            />
+            <nav aria-label="Mobile" className="container-x relative flex flex-1 flex-col justify-center pt-24">
+              <ul className="space-y-1">
+                {nav.links.map((l, i) => (
+                  <li key={l.href} className="overflow-hidden">
+                    <motion.div
+                      initial={{ y: "110%" }}
+                      animate={{ y: 0 }}
+                      exit={{ y: "110%" }}
+                      transition={{ duration: 0.8, delay: 0.25 + i * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                    >
+                      <SmartLink
+                        href={l.href}
+                        onClick={() => setMenuOpen(false)}
+                        aria-current={isActive(pathname, l.href) ? "page" : undefined}
+                        className="group flex items-baseline gap-4 py-1 font-display text-[clamp(2.6rem,12vw,4.5rem)] font-semibold leading-[1.05] tracking-[-0.04em]"
+                      >
+                        <span className="text-xs font-medium tracking-[0.2em] text-accent-bright">0{i + 1}</span>
+                        <span className={isActive(pathname, l.href) ? "text-accent-gradient" : ""}>{l.label}</span>
+                      </SmartLink>
+                    </motion.div>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <motion.div
+              className="container-x relative flex flex-col gap-4 pb-10 text-sm text-muted"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ delay: 0.6, duration: 0.6 }}
+            >
+              <MagneticButton href={nav.cta.href} size="lg" arrow className="self-start">
+                {nav.cta.label}
+              </MagneticButton>
+              <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              <a href={contact.phoneHref}>{contact.phone}</a>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}

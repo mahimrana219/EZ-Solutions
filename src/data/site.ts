@@ -8,6 +8,7 @@ export const site = {
   description:
     "EZ Solutions delivers unified ERP software for supply chain, logistics, warehousing, freight forwarding, e-commerce, and distribution teams.",
   tagline: "One ERP. All Industries. Seamlessly Connected.",
+  copyrightYear: 2026,
 } as const;
 
 export const nav: { links: NavLink[]; cta: Cta } = {

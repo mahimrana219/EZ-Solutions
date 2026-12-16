@@ -1,0 +1,124 @@
+"use client";
+
+import clsx from "clsx";
+import { ArrowUpRight } from "lucide-react";
+import { useRef, type ReactNode } from "react";
+import { gsap, useGSAP } from "@/lib/gsap";
+import { SmartLink } from "./SmartLink";
+
+type Variant = "primary" | "ghost" | "outline";
+type Size = "sm" | "md" | "lg" | "xl";
+
+type Props = {
+  children: ReactNode;
+  href?: string;
+  variant?: Variant;
+  size?: Size;
+  arrow?: boolean;
+  strength?: number;
+  className?: string;
+  type?: "button" | "submit";
+  onClick?: () => void;
+  "aria-label"?: string;
+};
+
+const sizes: Record<Size, string> = {
+  sm: "h-10 px-4 text-sm gap-1.5",
+  md: "h-12 px-6 text-[0.95rem] gap-2",
+  lg: "h-14 px-8 text-base gap-2.5",
+  xl: "h-[clamp(4.5rem,9vw,7.5rem)] px-[clamp(2rem,5vw,4.5rem)] text-[clamp(1.15rem,2.2vw,2rem)] gap-4",
+};
+
+const variants: Record<Variant, string> = {
+  primary:
+    "text-white bg-[linear-gradient(135deg,#ff3d5c,#d41f42_55%,#a3132f)] shadow-[0_10px_40px_-10px_rgb(212_31_66/0.8),inset_0_1px_0_rgb(255_255_255/0.25)]",
+  ghost:
+    "text-ink bg-white/[0.06] backdrop-blur-md shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)] hover:bg-white/[0.1]",
+  outline: "text-ink shadow-[inset_0_0_0_1px_rgb(255_255_255/0.22)] hover:shadow-[inset_0_0_0_1px_rgb(255_61_92/0.8)]",
+};
+
+/** Button/link with magnetic hover + shine sweep. */
+export function MagneticButton({
+  children,
+  href,
+  variant = "primary",
+  size = "md",
+  arrow = false,
+  strength = 0.35,
+  className,
+  type = "button",
+  onClick,
+  ...aria
+}: Props) {
+  const wrap = useRef<HTMLSpanElement>(null);
+
+  useGSAP(
+    () => {
+      const el = wrap.current;
+      if (!el) return;
+      const mq = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+      if (!mq.matches) return;
+      const btn = el.firstElementChild as HTMLElement;
+      const label = btn.querySelector("[data-label]") as HTMLElement;
+      const xTo = gsap.quickTo(btn, "x", { duration: 0.6, ease: "power3.out" });
+      const yTo = gsap.quickTo(btn, "y", { duration: 0.6, ease: "power3.out" });
+      const lxTo = gsap.quickTo(label, "x", { duration: 0.6, ease: "power3.out" });
+      const lyTo = gsap.quickTo(label, "y", { duration: 0.6, ease: "power3.out" });
+
+      const move = (e: PointerEvent) => {
+        const r = el.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height / 2);
+        xTo(dx * strength);
+        yTo(dy * strength);
+        lxTo(dx * strength * 0.35);
+        lyTo(dy * strength * 0.35);
+      };
+      const leave = () => {
+        gsap.to([btn, label], { x: 0, y: 0, duration: 1, ease: "elastic.out(1, 0.35)" });
+      };
+      el.addEventListener("pointermove", move);
+      el.addEventListener("pointerleave", leave);
+      return () => {
+        el.removeEventListener("pointermove", move);
+        el.removeEventListener("pointerleave", leave);
+      };
+    },
+    { scope: wrap },
+  );
+
+  const cls = clsx(
+    "btn-shine relative inline-flex items-center justify-center overflow-hidden rounded-full font-medium tracking-[-0.01em] whitespace-nowrap transition-[background-color,box-shadow] duration-300 will-change-transform",
+    sizes[size],
+    variants[variant],
+  );
+
+  const inner = (
+    <span data-label className="relative z-10 inline-flex items-center gap-[inherit]">
+      {children}
+      {arrow && (
+        <ArrowUpRight
+          aria-hidden
+          className={clsx(
+            "transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5",
+            size === "xl" ? "size-[1.2em]" : "size-4",
+          )}
+        />
+      )}
+    </span>
+  );
+
+  return (
+    <span ref={wrap} className={clsx("group/btn inline-flex p-2 -m-2", className)}>
+      {href ? (
+        <SmartLink href={href} className={cls} onClick={onClick} {...aria}>
+          {inner}
+        </SmartLink>
+      ) : (
+        <button type={type} className={cls} onClick={onClick} {...aria}>
+          {inner}
+        </button>
+      )}
+    </span>
+  );
+}
