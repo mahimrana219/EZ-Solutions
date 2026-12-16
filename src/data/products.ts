@@ -28,8 +28,6 @@ export const products: Product[] = [
     icon: "gem",
     links: [
       { label: "Visit Website", href: "https://jems-and-jewels.vercel.app", kind: "primary" },
-      // The portal's login page opens on the root URL (/login returns "not found").
-      { label: "Portal Login", href: "https://app.ezgemsjewels.com", kind: "secondary" },
     ],
   },
   {
@@ -39,9 +37,10 @@ export const products: Product[] = [
     description: "ERP from raw material to retail.",
     chips: ["Production", "Stock", "Orders"],
     icon: "package",
-    // TODO: add the EZ Velocity CPG website link when the client provides it, then remove `comingSoon`.
-    links: [],
-    comingSoon: true,
+    // EZ Solutions' own SaaS: its website is this site.
+    links: [
+      { label: "Start Free Trial", href: "https://ez-solutions.co/trial/signup", kind: "primary" },
+    ],
   },
   {
     slug: "diagnouza",

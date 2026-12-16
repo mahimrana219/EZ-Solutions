@@ -35,7 +35,14 @@ export function Navbar() {
         }
         setScrolled(y > 24);
       },
+      // also sync when the page opens already scrolled (reload mid-page, back/forward)
+      onRefresh: (self) => {
+        last.current = self.scroll();
+        setScrolled(last.current > 24);
+      },
     });
+    last.current = st.scroll();
+    setScrolled(last.current > 24);
     return () => st.kill();
   }, []);
 

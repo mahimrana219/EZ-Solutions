@@ -62,7 +62,7 @@ function ProductCard({ p }: { p: Product }) {
               variant={l.kind === "primary" ? "primary" : "outline"}
               arrow={l.kind === "primary"}
               strength={0.2}
-              aria-label={`${l.label}: ${p.name} (opens in a new tab)`}
+              aria-label={`${l.label}: ${p.name}${/^https?:/.test(l.href) ? " (opens in a new tab)" : ""}`}
             >
               {l.label}
             </MagneticButton>
