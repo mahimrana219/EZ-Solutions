@@ -48,7 +48,7 @@ export const products: Product[] = [
     name: "Diagnouza",
     industry: "Medical & surgical supply",
     description: "B2B medical ordering for healthcare professionals.",
-    chips: ["300,000+ products", "Next-day delivery", "Contract pricing"],
+    chips: ["Huge medical catalog", "Next-day delivery", "Contract pricing"],
     logo: { src: "/clients/logos/diagnouza.png", width: 284, height: 90 },
     icon: "stethoscope",
     links: [{ label: "Visit Website", href: "https://diagnouza.com", kind: "primary" }],

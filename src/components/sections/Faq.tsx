@@ -19,7 +19,7 @@ export function Faq() {
           </Reveal>
         </div>
         <Reveal index={2} className="lg:col-span-7">
-          <Accordion items={faqHome} />
+          <Accordion items={faqHome} defaultOpen={null} />
         </Reveal>
       </div>
     </div>
