@@ -50,19 +50,19 @@ export const platform = {
       title: "End-to-end visibility across your supply chain",
       description: "Monitor procurement, inbound freight, warehouse inventory, outbound distribution, and last-mile delivery from one dashboard. Every industry has a supply chain — we help yours run efficiently and stay optimized.",
       bullets: ["Inbound freight & PO tracking", "Warehouse inventory & pick-pack", "Carrier status & last-mile delivery"],
-      image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=640&q=75",
+      visual: "supply-chain",
     },
     {
       title: "Built for integration with your existing tools",
       description: "EZ Solutions connects with e-commerce platforms, accounting software, shipping carriers, and vendor portals. No more manual exports or duplicate data entry across disconnected systems.",
       bullets: ["REST API access", "Pre-built connectors", "Custom workflow automation"],
-      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=640&q=75",
+      visual: "dashboard",
     },
     {
       title: "Industry modules for specialized operations",
       description: "From chill and frozen food & beverage to healthcare compliance, travel accessories, electronics parts, and procurement — configure modules that match how your industry actually operates.",
       bullets: ["Food & beverage compliance", "Medical traceability", "CPG startup toolkits"],
-      image: "https://ez-solutions.co/api/cms-image/platformHighlights.items.2.image?v=1784105659036",
+      visual: "cpg",
     },
   ] satisfies PlatformHighlight[],
 };

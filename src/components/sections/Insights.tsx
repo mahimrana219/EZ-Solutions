@@ -25,7 +25,7 @@ export function Insights() {
             <Reveal as="li" key={p.slug} index={i} className="md:last:col-span-2 lg:last:col-span-1">
               <SmartLink href={`/blog/${p.slug}`} className="group block h-full">
                 <TiltCard className="flex h-full flex-col overflow-hidden rounded-3xl">
-                  <PostArt seed={i} category={p.category} className="relative z-10 aspect-[16/10]" />
+                  <PostArt seed={i} category={p.category} cover={p.cover} className="relative z-10 aspect-[16/10]" />
                   <div className="relative z-10 flex flex-1 flex-col p-7">
                     <div className="flex items-center justify-between text-xs tracking-[0.14em] text-muted uppercase">
                       <span className="text-accent-bright">{p.category}</span>

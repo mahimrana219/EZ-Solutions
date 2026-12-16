@@ -1,7 +1,28 @@
 import clsx from "clsx";
+import Image from "next/image";
+import { stockImages, type StockImageKey } from "@/data/images";
 
-/** Generative cover art for blog posts (the live blog has no images). Pure SVG, no network. */
-export function PostArt({ seed, category, className }: { seed: number; category: string; className?: string }) {
+type Props = { seed: number; category: string; className?: string; cover?: StockImageKey; sizes?: string; priority?: boolean };
+
+/** Blog cover: the post's stock photo when it has one, otherwise generative SVG art (no network). */
+export function PostArt({ seed, category, className, cover, sizes = "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw", priority }: Props) {
+  if (cover) {
+    const img = stockImages[cover];
+    return (
+      <div className={clsx("overflow-hidden bg-bg-soft", className)}>
+        <Image
+          src={img.src}
+          alt={img.alt}
+          fill
+          sizes={sizes}
+          placeholder="blur"
+          blurDataURL={img.blurDataURL}
+          priority={priority}
+          className="object-cover transition-transform duration-[1.6s] ease-[var(--ease-out-expo)] group-hover:scale-105"
+        />
+      </div>
+    );
+  }
   const rings = 6;
   const cx = 30 + ((seed * 37) % 40);
   const cy = 40 + ((seed * 23) % 30);

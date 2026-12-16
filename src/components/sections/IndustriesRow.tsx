@@ -4,7 +4,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "./SectionHeader";
 
 /** Icons in the same order as `industries`. */
-const ICONS: LucideIcon[] = [UtensilsCrossed, HeartPulse, Luggage, ShoppingBasket, Cpu, ShoppingCart, ClipboardList, Gem];
+export const INDUSTRY_ICONS: LucideIcon[] = [UtensilsCrossed, HeartPulse, Luggage, ShoppingBasket, Cpu, ShoppingCart, ClipboardList, Gem];
 
 /** Home: compact icon row (the full industry cards live on the Solutions page). */
 export function IndustriesRow() {
@@ -13,7 +13,7 @@ export function IndustriesRow() {
       <SectionHeader id="industries-title" eyebrow="Industries We Serve" title="Built for the way you work" body="One platform, tuned to the needs of each industry." size="md" />
       <ul className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
         {industries.map((ind, i) => {
-          const Icon = ICONS[i];
+          const Icon = INDUSTRY_ICONS[i];
           return (
             <Reveal as="li" key={ind.name} index={(i % 4) + 2}>
               <div className="group flex h-full flex-col items-center gap-3 rounded-2xl border border-line bg-white px-3 py-5 text-center shadow-[var(--shadow-card)] transition-transform duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1">

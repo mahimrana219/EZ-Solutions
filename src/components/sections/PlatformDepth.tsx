@@ -2,6 +2,8 @@ import clsx from "clsx";
 import Image from "next/image";
 import { Check } from "lucide-react";
 import { platform } from "@/data/features";
+import { stockImages } from "@/data/images";
+import { DashboardMockup } from "@/components/ui/DashboardMockup";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "./SectionHeader";
 
@@ -14,18 +16,25 @@ export function PlatformDepth() {
           {platform.items.map((item, i) => (
             <div key={item.title} className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
               <Reveal className={clsx("relative", i % 2 && "lg:order-2")}>
-                <div className="glass relative aspect-[4/3] overflow-hidden rounded-[2rem] p-2">
-                  <div className="relative h-full w-full overflow-hidden rounded-[1.6rem]">
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      fill
-                      sizes="(min-width: 1024px) 45vw, 100vw"
-                      className="object-cover opacity-80 transition-transform duration-[1.6s] ease-[var(--ease-out-expo)] hover:scale-105"
-                    />
-                    <div aria-hidden className="absolute inset-0 bg-[linear-gradient(200deg,transparent_40%,rgb(221_231_255/0.9))] mix-blend-screen" />
+                {item.visual === "dashboard" ? (
+                  <div className="grid aspect-[4/3] place-items-center rounded-[2rem] border border-line bg-bg-soft p-4 sm:p-8">
+                    <DashboardMockup className="w-full max-w-md" />
                   </div>
-                </div>
+                ) : (
+                  <div className="glass relative aspect-[4/3] overflow-hidden rounded-[2rem] p-2">
+                    <div className="group relative h-full w-full overflow-hidden rounded-[1.6rem]">
+                      <Image
+                        src={stockImages[item.visual].src}
+                        alt={stockImages[item.visual].alt}
+                        fill
+                        sizes="(min-width: 1024px) 45vw, 100vw"
+                        placeholder="blur"
+                        blurDataURL={stockImages[item.visual].blurDataURL}
+                        className="object-cover transition-transform duration-[1.6s] ease-[var(--ease-out-expo)] group-hover:scale-105"
+                      />
+                    </div>
+                  </div>
+                )}
                 <div aria-hidden className="absolute -inset-4 -z-10 lg:-inset-8 bg-[radial-gradient(closest-side,rgb(221_231_255/0.9),transparent)]" />
               </Reveal>
               <Reveal index={1}>

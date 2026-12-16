@@ -85,11 +85,6 @@ export const about = {
   body: "EZ Solutions is a software provider company delivering a one-of-a-kind ERP system for all industries. We cover your customers' needs from end to end — supply chain and logistics to warehousing, freight forwarding, e-commerce, and distribution — with seamless integration across other software platforms to make work flow effortlessly.",
   values: ["Data-Driven", "Zero Deficiencies", "Global Network", "Customer-Centric"],
   link: { label: "Learn More", href: "/about" } satisfies Cta,
-  images: [
-    { src: "https://ez-solutions.co/api/cms-image/about.images.0?v=1784027224015", alt: "Business technology and software" },
-    { src: "https://ez-solutions.co/api/cms-image/about.images.1?v=1784027343278", alt: "Software platform dashboard" },
-    { src: "https://ez-solutions.co/api/cms-image/about.images.2?v=1784027240720", alt: "ERP and business software" },
-  ],
 };
 
 export const ctaBanner = {

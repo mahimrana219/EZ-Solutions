@@ -19,6 +19,7 @@ export const blogPage = {
 export const posts: BlogPost[] = [
   {
     slug: "why-startup-cpg-needs-erp",
+    cover: "cpg",
     title: "Why Startup CPG Companies Need an ERP From Day One",
     excerpt: "Scaling a CPG brand without the right software leads to costly mistakes. Here's how an integrated ERP supports every step of your journey.",
     category: "Startup", date: "2026-06-10", readTime: "5 min read",
@@ -32,6 +33,7 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "supply-chain-optimization-software",
+    cover: "supply-chain",
     title: "How Software Transforms Supply Chain Optimization",
     excerpt: "Every industry has a supply chain — the difference is whether yours is optimized. Learn how EZ Solutions helps you gain visibility and control.",
     category: "Supply Chain", date: "2026-05-28", readTime: "6 min read",
@@ -71,6 +73,7 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "food-beverage-erp-challenges",
+    cover: "cpg",
     title: "ERP Challenges in Food & Beverage — and How to Solve Them",
     excerpt: "Chill, frozen, and perishable operations need software built for compliance, traceability, and real-time inventory. Here's what to look for.",
     category: "Industries", date: "2026-04-12", readTime: "7 min read",

@@ -1,3 +1,4 @@
+import type { StockImageKey } from "./images";
 // Shared content types. All copy in /src/data is taken verbatim from https://ez-solutions.co (Dec 2026).
 
 export interface NavLink {
@@ -26,14 +27,11 @@ export interface Service {
   slug: string;
   title: string;
   description: string;
-  /** Remote CMS image on ez-solutions.co (not yet mirrored locally). */
-  image: string;
 }
 
 export interface Industry {
   name: string;
   description: string;
-  image: string;
 }
 
 export interface ProcessStep {
@@ -46,7 +44,8 @@ export interface PlatformHighlight {
   title: string;
   description: string;
   bullets: string[];
-  image: string;
+  /** A stock photo, or the CSS dashboard mockup. */
+  visual: StockImageKey | "dashboard";
 }
 
 export interface Testimonial {
@@ -96,6 +95,8 @@ export interface BlogPost {
   /** ISO date */
   date: string;
   readTime: string;
+  /** Optional cover photo (only where the topic matches one of our stock images). */
+  cover?: StockImageKey;
   content: string[];
   cta: Cta;
   ctaSecondary: Cta;

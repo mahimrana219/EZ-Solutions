@@ -76,7 +76,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
 
       <div className="container-x max-w-5xl">
         <Reveal>
-          <PostArt seed={idx} category={post.category} className="aspect-[21/9] rounded-[2rem] border border-line" />
+          <PostArt seed={idx} category={post.category} cover={post.cover} sizes="(min-width: 1024px) 64rem, 100vw" className="relative aspect-[21/9] rounded-[2rem] border border-line" />
         </Reveal>
       </div>
 

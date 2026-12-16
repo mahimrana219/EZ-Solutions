@@ -25,7 +25,7 @@ export default function BlogPage() {
         <Reveal>
           <SmartLink href={`/blog/${featured.slug}`} className="group block">
             <TiltCard max={3} className="grid overflow-hidden rounded-[2rem] lg:grid-cols-2">
-              <PostArt seed={0} category={featured.category} className="relative z-10 min-h-[16rem]" />
+              <PostArt seed={0} category={featured.category} cover={featured.cover} sizes="(min-width: 1024px) 50vw, 100vw" priority className="relative z-10 min-h-[16rem]" />
               <article className="relative z-10 flex flex-col p-8 md:p-12">
                 <div className="flex items-center gap-4 text-xs tracking-[0.14em] text-muted uppercase">
                   <span className="text-accent-bright">{featured.category}</span>
@@ -48,7 +48,7 @@ export default function BlogPage() {
             <Reveal as="li" key={p.slug} index={i % 3}>
               <SmartLink href={`/blog/${p.slug}`} className="group block h-full">
                 <TiltCard className="flex h-full flex-col overflow-hidden rounded-3xl">
-                  <PostArt seed={i + 1} category={p.category} className="relative z-10 aspect-[16/10]" />
+                  <PostArt seed={i + 1} category={p.category} cover={p.cover} className="relative z-10 aspect-[16/10]" />
                   <article className="relative z-10 flex flex-1 flex-col p-7">
                     <div className="flex items-center justify-between text-xs tracking-[0.14em] text-muted uppercase">
                       <span className="text-accent-bright">{p.category}</span>

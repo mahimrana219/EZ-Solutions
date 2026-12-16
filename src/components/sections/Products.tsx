@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Gem, Network, Package, Stethoscope, type LucideIcon } from "lucide-react";
 import { products, productsSection, type Product } from "@/data/products";
+import { stockImages } from "@/data/images";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "./SectionHeader";
@@ -14,9 +15,21 @@ const ICONS: Record<Product["icon"], LucideIcon> = {
 
 function ProductCard({ p }: { p: Product }) {
   const Icon = ICONS[p.icon];
+  const photo = stockImages[p.image];
   return (
-    <article className="card lift group flex h-full flex-col p-6" aria-labelledby={`product-${p.slug}`}>
-      <div className="flex items-start">
+    <article className="card lift group flex h-full flex-col p-3 pb-6" aria-labelledby={`product-${p.slug}`}>
+      <div className="relative aspect-[16/10] overflow-hidden rounded-[1rem] bg-bg-soft shadow-[0_10px_28px_-14px_rgb(15_23_42/0.35)]">
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          fill
+          sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 92vw"
+          placeholder="blur"
+          blurDataURL={photo.blurDataURL}
+          className="object-cover transition-transform duration-[1.8s] ease-[var(--ease-out-expo)] group-hover:scale-[1.06]"
+        />
+      </div>
+      <div className="relative z-10 -mt-7 flex items-start px-3">
         <span className="grid h-14 w-36 shrink-0 place-items-center rounded-2xl bg-white px-3 ring-1 ring-ink/[0.08] shadow-[0_1px_2px_rgb(15_23_42/0.05)] transition-shadow duration-500 group-hover:shadow-[0_0_0_5px_rgb(212_31_66/0.06),0_8px_22px_-10px_rgb(212_31_66/0.4)]">
           {p.logo ? (
             <Image
@@ -38,6 +51,7 @@ function ProductCard({ p }: { p: Product }) {
         )}
       </div>
 
+      <div className="flex flex-1 flex-col px-3">
       <h3 id={`product-${p.slug}`} className="mt-5 font-display text-xl font-semibold tracking-[-0.02em] text-ink">
         {p.name}
       </h3>
@@ -72,6 +86,7 @@ function ProductCard({ p }: { p: Product }) {
             Website launching soon
           </span>
         )}
+      </div>
       </div>
     </article>
   );

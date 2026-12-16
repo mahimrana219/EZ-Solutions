@@ -1,3 +1,4 @@
+import type { StockImageKey } from "./images";
 /** EZ Solutions' four industry SaaS platforms (content supplied by the client). */
 
 export type ProductLink = { label: string; href: string; kind: "primary" | "secondary" };
@@ -8,6 +9,8 @@ export type Product = {
   industry: string;
   description: string;
   chips: [string, string, string];
+  /** Top photo of the product card (licensed stock, see CREDITS.md). */
+  image: StockImageKey;
   /** Official logo from the product's own website (in /public/clients/logos). Falls back to `icon`. */
   logo?: { src: string; width: number; height: number };
   /** Lucide icon key, mapped in the Products section; used when there is no clean logo. */
@@ -20,6 +23,7 @@ export type Product = {
 export const products: Product[] = [
   {
     slug: "ez-gems-jewels",
+    image: "jewellery",
     name: "EZ Gems & Jewels",
     industry: "Jewellery, diamonds & gemstones",
     description: "Track every piece, stone and sale across shops, vaults and trade shows.",
@@ -33,6 +37,7 @@ export const products: Product[] = [
   },
   {
     slug: "ez-velocity-cpg",
+    image: "cpg",
     name: "EZ Velocity CPG",
     industry: "Consumer goods & food",
     description: "ERP from raw material to retail.",
@@ -45,6 +50,7 @@ export const products: Product[] = [
   },
   {
     slug: "diagnouza",
+    image: "medical",
     name: "Diagnouza",
     industry: "Medical & surgical supply",
     description: "B2B medical ordering for healthcare professionals.",
@@ -55,6 +61,7 @@ export const products: Product[] = [
   },
   {
     slug: "raw-2-real",
+    image: "supply-chain",
     name: "Raw 2 Real",
     industry: "Supply chain",
     description: "Connecting vendors, makers and logistics in one place.",

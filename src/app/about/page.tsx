@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { BarChart3, Globe, ShieldCheck, Users } from "lucide-react";
 import { about, heroStats } from "@/data/site";
 import { Counter } from "@/components/ui/Counter";
 import { Reveal } from "@/components/ui/Reveal";
 import { TiltCard } from "@/components/ui/TiltCard";
+import { DashboardMockup } from "@/components/ui/DashboardMockup";
 import { PageHero } from "@/components/sections/PageHero";
 import { WhyUs } from "@/components/sections/WhyUs";
 import { Process } from "@/components/sections/Process";
@@ -43,9 +43,8 @@ export default function AboutPage() {
               );
             })}
           </div>
-          <Reveal index={2} className="relative min-h-[22rem] overflow-hidden rounded-3xl border border-line lg:col-span-5">
-            <Image src={about.images[1].src} alt={about.images[1].alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover opacity-85" />
-            <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgb(255_255_255/0.85))]" />
+          <Reveal index={2} className="relative grid min-h-[22rem] place-items-center overflow-hidden rounded-3xl border border-line bg-bg-soft p-5 sm:p-8 lg:col-span-5">
+            <DashboardMockup className="w-full max-w-md" />
           </Reveal>
         </div>
 
