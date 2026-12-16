@@ -4,14 +4,14 @@ import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, type ReactNode } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { scrollToTop } from "@/lib/lenis";
-import { LogoMark } from "@/components/ui/Logo";
+import { Logo } from "@/components/ui/Logo";
 
 type Navigate = (href: string) => void;
 const TransitionContext = createContext<Navigate | null>(null);
 
 export const useTransitionNavigate = () => useContext(TransitionContext);
 
-/** Curtain-wipe route transitions in the brand colour. */
+/** Quick route transition: off-white overlay with the header logo (fade + slight scale), opacity/transform only. */
 export function PageTransition({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -35,15 +35,10 @@ export function PageTransition({ children }: { children: ReactNode }) {
       router.prefetch(url.pathname);
       gsap
         .timeline()
-        .set(curtain.current, { display: "flex", yPercent: 100 })
-        .to(curtain.current, { yPercent: 0, duration: 0.65, ease: "expo.inOut" })
-        .fromTo(
-          "[data-curtain-mark]",
-          { opacity: 0, scale: 0.8 },
-          { opacity: 1, scale: 1, duration: 0.35, ease: "power2.out" },
-          "-=0.2",
-        )
-        .add(() => router.push(href));
+        .set(curtain.current, { display: "flex", opacity: 0 })
+        .to(curtain.current, { opacity: 1, duration: 0.18, ease: "power1.out" })
+        .fromTo("[data-curtain-mark]", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out" }, 0.04)
+        .add(() => router.push(href), 0.2);
     },
     [router],
   );
@@ -54,9 +49,9 @@ export function PageTransition({ children }: { children: ReactNode }) {
     if (pending.current && curtain.current) {
       pending.current = false;
       gsap
-        .timeline({ delay: 0.12 })
-        .to("[data-curtain-mark]", { opacity: 0, duration: 0.2 })
-        .to(curtain.current, { yPercent: -100, duration: 0.75, ease: "expo.inOut" }, "<0.05")
+        .timeline({ delay: 0.05 })
+        .to("[data-curtain-mark]", { opacity: 0, scale: 1.04, duration: 0.2, ease: "power1.in" })
+        .to(curtain.current, { opacity: 0, duration: 0.25, ease: "power1.out" }, 0.08)
         .set(curtain.current, { display: "none" });
     }
     return () => cancelAnimationFrame(raf);
@@ -68,14 +63,11 @@ export function PageTransition({ children }: { children: ReactNode }) {
       <div
         ref={curtain}
         aria-hidden
-        className="pointer-events-none fixed inset-0 z-[200] hidden items-center justify-center"
-        style={{
-          background:
-            "radial-gradient(120% 80% at 50% 110%, #ff3d5c 0%, #d41f42 45%, #8f1029 100%)",
-        }}
+        className="pointer-events-none fixed inset-0 z-[200] hidden items-center justify-center bg-bg text-ink"
       >
-        <div data-curtain-mark className="opacity-0 [--logo-muted:#2a0a12]">
-          <LogoMark className="h-14" />
+        {/* same logo + colours as the header */}
+        <div data-curtain-mark className="opacity-0">
+          <Logo className="scale-125" />
         </div>
       </div>
     </TransitionContext.Provider>
