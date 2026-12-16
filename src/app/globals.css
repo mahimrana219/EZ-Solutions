@@ -412,3 +412,65 @@ html.has-cursor select {
 @media (prefers-reduced-motion: reduce) {
   .client-badge__glow { animation: none; opacity: 0.7; }
 }
+
+/* ── "How we work" timeline (lit by the route line via data-reached) ── */
+.process-step {
+  --step-delay: 0s;
+}
+.process-step__marker {
+  background: #fff;
+  color: var(--color-subtle);
+  box-shadow: inset 0 0 0 1.5px rgb(15 23 42 / 0.14), 0 2px 6px -2px rgb(15 23 42 / 0.1);
+  transition: background-color 0.45s var(--ease-out-expo) var(--step-delay), color 0.45s var(--step-delay),
+    box-shadow 0.45s var(--step-delay);
+}
+.process-step[data-reached="true"] .process-step__marker {
+  background: var(--color-accent);
+  color: #fff;
+  box-shadow: 0 0 0 6px rgb(212 31 66 / 0.1), 0 10px 24px -8px rgb(212 31 66 / 0.6);
+}
+/* connector to the next step: vertical on mobile, horizontal on desktop */
+.process-step__track {
+  position: absolute;
+  left: 23px;
+  top: 3rem;
+  bottom: -1.5rem;
+  width: 2px;
+  border-radius: 2px;
+  background: rgb(15 23 42 / 0.1);
+  overflow: hidden;
+}
+.process-step__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.6s var(--ease-out-expo) calc(var(--step-delay) + 0.1s);
+}
+.process-step[data-reached="true"] .process-step__fill {
+  transform: none;
+}
+@media (min-width: 64rem) {
+  /* one row: light the steps in sequence when the route reaches it */
+  .process-step {
+    --step-delay: calc(var(--i) * 0.35s);
+  }
+  .process-step__track {
+    left: 3rem;
+    top: 23px;
+    bottom: auto;
+    width: calc(100% - 1.5rem);
+    height: 2px;
+  }
+  .process-step__fill {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .process-step__marker,
+  .process-step__fill {
+    transition: none;
+  }
+}

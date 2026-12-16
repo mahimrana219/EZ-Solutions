@@ -27,15 +27,19 @@ export const logistics = {
 };
 
 export const processSection = {
-  label: "Our Process",
-  heading: "From first call to full-scale operations",
-  body: "A proven implementation path designed for businesses that need results fast — without sacrificing the depth required for complex supply chain operations.",
+  label: "How We Work",
+  heading: "From first call to launch",
+  body: "Four clear steps, shaped around your business and requirements.",
+  // Step lines adapted from the live site. No per-step durations: timelines depend on each client.
   steps: [
-    { step: "01", title: "Discovery & Assessment", description: "We map your workflows, pain points, and growth goals — whether you're a startup CPG brand or an established enterprise." },
-    { step: "02", title: "Platform Configuration", description: "Our team configures modules for supply chain, warehousing, freight, e-commerce, procurement, and integrations you need." },
-    { step: "03", title: "Onboarding & Training", description: "Hands-on training ensures your team adopts the platform quickly with minimal disruption to daily operations." },
-    { step: "04", title: "Launch & Ongoing Support", description: "Go live with confidence. Continuous support, optimization, and scaling as your business grows across new markets." },
+    { step: "01", title: "Discovery", description: "We map your workflows, pain points and growth goals." },
+    { step: "02", title: "Setup & Configuration", description: "We configure the modules and integrations your business needs." },
+    { step: "03", title: "Onboarding & Training", description: "Hands-on training so your team adopts it with minimal disruption." },
+    { step: "04", title: "Launch & Support", description: "Go live with ongoing support as your business grows." },
   ] satisfies ProcessStep[],
+  // Client-approved wording. Don't show "2 months" anywhere else as a promise.
+  note: "Typical rollout: around 2 months, tailored to your business and requirements.",
+  noteSmall: "We'll give you a clear timeline after the discovery call.",
 };
 
 export const platform = {

@@ -30,7 +30,7 @@ export const CHECKPOINTS: Checkpoint[] = [
   { section: "why", heading: "why-title", label: "Why EZ Solutions", icon: ShieldCheck },
   { section: "services", heading: "services-title", label: "What We Do", icon: Boxes },
   { section: "logistics", heading: "logistics-title", label: "Logistics Software", icon: Truck },
-  { section: "process", heading: "process-title", label: "Our Process", icon: Workflow },
+  { section: "process", heading: "process-title", label: "How We Work", icon: Workflow },
   { section: "industries", heading: "industries-title", label: "Industries", icon: Factory },
   { section: "platform", heading: "platform-title", label: "Platform Depth", icon: ChartColumn },
   { section: "testimonials", heading: "testimonials-title", label: "Testimonials", icon: MessageSquareQuote },
@@ -52,6 +52,8 @@ type Layout = {
   segs: { el: SVGPathElement; start: number; len: number; offset: number }[];
   /** mobile: straight line drawn with transform: scaleY (no repaint at all) */
   straight: { top: number; height: number; scale: number } | null;
+  /** timeline steps ([data-route-step]) lit as the tip passes their marker */
+  steps: { el: HTMLElement; y: number; on: boolean }[];
 };
 
 /**
@@ -183,7 +185,13 @@ export function RouteLine() {
         el.style.transform = `translate3d(${cpX[i]}px, ${cpY[i]}px, 0) translate(-50%, -50%)`;
         el.dataset.placed = "true";
       });
-      layout = { total, ys, xs, lens, cpY, segs, straight };
+      const prevSteps = layout?.steps;
+      const steps = Array.from(root.querySelectorAll<HTMLElement>("[data-route-step]")).map((el, i) => ({
+        el,
+        y: el.getBoundingClientRect().top - rootRect.top + 24, // marker centre
+        on: prevSteps?.[i]?.on ?? false,
+      }));
+      layout = { total, ys, xs, lens, cpY, segs, straight, steps };
     };
 
     const reveal = (i: number) => {
@@ -237,6 +245,12 @@ export function RouteLine() {
         if (el) el.dataset.reached = on ? "true" : "false";
         if (on) reveal(i);
       }
+      for (const st of layout.steps) {
+        const on = tipY >= st.y;
+        if (on === st.on) continue;
+        st.on = on;
+        st.el.dataset.reached = on ? "true" : "false";
+      }
     };
 
     build();
@@ -249,6 +263,7 @@ export function RouteLine() {
         if (built.straight) fillEl.style.transform = "none";
         tipDot.style.opacity = "0";
         nodes.current.forEach((el) => el && (el.dataset.reached = "true"));
+        built.steps.forEach((st) => (st.el.dataset.reached = "true"));
       }
       return;
     }
