@@ -1,0 +1,112 @@
+"use client";
+
+import clsx from "clsx";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { customerLocations } from "@/data/customer-locations";
+import { heroStats } from "@/data/site";
+import { MAP, MAP_HEIGHT, arcPath, landDotsPath, project } from "./geo";
+import { MarkerTooltip } from "./MarkerTooltip";
+
+// Built once per module load (server + client produce identical markup).
+const LAND = landDotsPath(2);
+const MARKERS = customerLocations.map((l) => ({ l, ...project(l.lat, l.lng) }));
+const ARCS = MARKERS.flatMap((a, i) =>
+  MARKERS.slice(i + 1)
+    .filter((b) => Math.hypot(b.x - a.x, b.y - a.y) > 12) // skip pairs that sit on top of each other
+    .map((b) => arcPath(a, b)),
+);
+
+const [clients, locations, founded] = heroStats;
+const CARDS = [
+  { value: `${clients.value}${clients.suffix ?? ""}`, label: "Happy Clients", className: "left-[2%] top-[6%]", delay: 0.9 },
+  { value: `${locations.value}`, label: "US Locations", className: "right-[3%] top-[30%]", delay: 1.05 },
+  { value: `Since ${founded.value}`, label: "Est. in Los Angeles", className: "bottom-[4%] left-[22%]", delay: 1.2 },
+];
+
+/** Flat dotted world map with pulsing client markers, travelling arcs and floating stat cards. */
+export function WorldMap({ className }: { className?: string }) {
+  const root = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState<number | null>(null);
+
+  // Pause every CSS animation inside the map while it is off-screen
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      el.dataset.paused = e.isIntersecting ? "false" : "true";
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div ref={root} id="hero-map" className={clsx("world-map relative", className)}>
+      <div className="relative" style={{ aspectRatio: `${MAP.width} / ${MAP_HEIGHT}` }}>
+        <svg viewBox={`0 0 ${MAP.width} ${MAP_HEIGHT}`} className="absolute inset-0 h-full w-full" aria-hidden>
+          <path d={LAND} fill="none" stroke="#b3bbc8" strokeWidth="3.6" strokeLinecap="round" />
+          {ARCS.map((d, i) => (
+            <g key={i} fill="none" strokeLinecap="round">
+              <path d={d} stroke="#c5ccd6" strokeWidth="1.2" />
+              <path
+                d={d}
+                stroke="var(--color-accent)"
+                strokeWidth="2"
+                pathLength={100}
+                strokeDasharray="12 88"
+                className="wm-dash"
+                style={{ animationDelay: `${1.4 + i * 0.7}s` }}
+              />
+            </g>
+          ))}
+        </svg>
+
+        {MARKERS.map(({ l, x, y }, i) => (
+          <button
+            key={`${l.city}-${i}`}
+            type="button"
+            aria-label={`${l.city}, ${l.country}${l.industry ? ` — ${l.industry}` : ""}`}
+            className="wm-marker absolute z-10 size-8 -translate-x-1/2 -translate-y-1/2 rounded-full"
+            style={{ left: `${(x / MAP.width) * 100}%`, top: `${(y / MAP_HEIGHT) * 100}%`, "--i": i } as CSSProperties}
+            onPointerEnter={() => setActive(i)}
+            onPointerLeave={() => setActive(null)}
+            onFocus={() => setActive(i)}
+            onBlur={() => setActive(null)}
+          >
+            <span aria-hidden className="wm-pop absolute inset-0">
+              <span className="wm-ping absolute inset-0 rounded-full border-2 border-accent" />
+              <span className="absolute left-1/2 top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent ring-[3px] ring-white shadow-[0_2px_6px_rgb(15_23_42/0.3)]" />
+            </span>
+            {active === i && (
+              <span className="absolute left-1/2 top-0 z-20">
+                <MarkerTooltip location={l} />
+              </span>
+            )}
+          </button>
+        ))}
+
+        {CARDS.map((c) => (
+          <div
+            key={c.label}
+            aria-hidden
+            className={clsx("fade-up pointer-events-none absolute hidden sm:block", c.className)}
+            style={{ "--d": `${c.delay}s` } as CSSProperties}
+          >
+            <div className="wm-float rounded-2xl border border-line bg-white/90 px-4 py-2.5 shadow-[var(--shadow-card)]" style={{ animationDelay: `${c.delay}s` }}>
+              <p className="font-display text-lg font-semibold leading-none tracking-[-0.02em] text-ink">{c.value}</p>
+              <p className="mt-1 text-[0.68rem] font-medium tracking-[0.12em] text-subtle uppercase">{c.label}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* mobile: the stat cards become a simple row */}
+      <ul className="mt-4 flex flex-wrap justify-center gap-2 sm:hidden" aria-label="Key figures">
+        {CARDS.map((c) => (
+          <li key={c.label} className="rounded-full border border-line bg-white px-3 py-1.5 text-xs text-muted shadow-[var(--shadow-card)]">
+            <span className="font-semibold text-ink">{c.value}</span> {c.label}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

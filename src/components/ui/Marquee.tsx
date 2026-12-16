@@ -31,8 +31,8 @@ export function Marquee({ children, duration = 40, reverse = false, className, h
       const el = root.current;
       const slow = () => gsap.to(tween, { timeScale: hoverTimeScale, duration: 0.8, ease: "power2.out" });
       const resume = () => gsap.to(tween, { timeScale: 1, duration: 0.8, ease: "power2.inOut" });
-      el.addEventListener("pointerenter", slow);
-      el.addEventListener("pointerleave", resume);
+      el.addEventListener("pointerenter", slow, { passive: true });
+      el.addEventListener("pointerleave", resume, { passive: true });
       const io = new IntersectionObserver(([e]) => (e.isIntersecting ? tween.play() : tween.pause()));
       io.observe(el);
       return () => {

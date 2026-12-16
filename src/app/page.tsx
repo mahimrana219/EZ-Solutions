@@ -15,6 +15,7 @@ import { WhatWeDo } from "@/components/sections/WhatWeDo";
 import { WhoWeAre } from "@/components/sections/WhoWeAre";
 import { WhyUs } from "@/components/sections/WhyUs";
 import { faqPreview } from "@/data/faq";
+import { RouteLine } from "@/components/route/RouteLine";
 
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -38,48 +39,52 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-      <section id="top" aria-label="Introduction" className="relative">
-        <Hero />
-      </section>
-      <Section id="industries-trust" labelledBy="trusted-title" soft>
-        <TrustedIndustries />
-      </Section>
-      <Section id="clients" labelledBy="clients-title">
-        <Clients />
-      </Section>
-      <Section id="who-we-are" labelledBy="who-title" soft>
-        <WhoWeAre />
-      </Section>
-      <Section id="why" labelledBy="why-title">
-        <WhyUs />
-      </Section>
-      <Section id="services" labelledBy="services-title" soft>
-        <WhatWeDo />
-      </Section>
-      <Section id="logistics" labelledBy="logistics-title">
-        <Logistics />
-      </Section>
-      <Section id="process" labelledBy="process-title" soft>
-        <Process />
-      </Section>
-      <Section id="industries" labelledBy="industries-title">
-        <Industries />
-      </Section>
-      <Section id="platform" labelledBy="platform-title" soft>
-        <PlatformDepth />
-      </Section>
-      <Section id="testimonials" labelledBy="testimonials-title">
-        <Testimonials />
-      </Section>
-      <Section id="insights" labelledBy="insights-title" soft>
-        <Insights />
-      </Section>
-      <Section id="faq" labelledBy="faq-title">
-        <Faq />
-      </Section>
-      <Section id="cta" labelledBy="cta-title">
-        <FinalCta />
-      </Section>
+      {/* the route line overlays every section below the hero map */}
+      <div className="relative">
+        <section id="top" aria-label="Introduction" className="relative">
+          <Hero />
+        </section>
+        <Section id="industries-trust" labelledBy="trusted-title" soft>
+          <TrustedIndustries />
+        </Section>
+        <Section id="clients" labelledBy="clients-title">
+          <Clients />
+        </Section>
+        <Section id="who-we-are" labelledBy="who-title" soft>
+          <WhoWeAre />
+        </Section>
+        <Section id="why" labelledBy="why-title">
+          <WhyUs />
+        </Section>
+        <Section id="services" labelledBy="services-title" soft>
+          <WhatWeDo />
+        </Section>
+        <Section id="logistics" labelledBy="logistics-title">
+          <Logistics />
+        </Section>
+        <Section id="process" labelledBy="process-title" soft>
+          <Process />
+        </Section>
+        <Section id="industries" labelledBy="industries-title">
+          <Industries />
+        </Section>
+        <Section id="platform" labelledBy="platform-title" soft>
+          <PlatformDepth />
+        </Section>
+        <Section id="testimonials" labelledBy="testimonials-title">
+          <Testimonials />
+        </Section>
+        <Section id="insights" labelledBy="insights-title" soft>
+          <Insights />
+        </Section>
+        <Section id="faq" labelledBy="faq-title">
+          <Faq />
+        </Section>
+        <Section id="cta" labelledBy="cta-title">
+          <FinalCta />
+        </Section>
+        <RouteLine />
+      </div>
     </>
   );
 }

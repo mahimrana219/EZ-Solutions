@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { nav, contact } from "@/data/site";
+import { ScrollTrigger } from "@/lib/gsap";
 import { getLenis } from "@/lib/lenis";
 import { Logo } from "@/components/ui/Logo";
 import { MagneticButton } from "@/components/ui/MagneticButton";
@@ -22,24 +23,20 @@ export function Navbar() {
 
   // Hide on scroll-down, show on scroll-up
   useEffect(() => {
-    let raf = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const y = window.scrollY;
+    const st = ScrollTrigger.create({
+      start: 0,
+      end: "max",
+      onUpdate: (self) => {
+        const y = self.scroll();
         const delta = y - last.current;
         if (Math.abs(delta) > 6) {
           setHidden(delta > 0 && y > 160);
           last.current = y;
         }
         setScrolled(y > 24);
-      });
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(raf);
-    };
+      },
+    });
+    return () => st.kill();
   }, []);
 
   // Close the menu when the route is hidden/changes (Activity keeps components mounted)
@@ -74,7 +71,7 @@ export function Navbar() {
             className={clsx(
               "flex h-[60px] items-center justify-between gap-6 rounded-full pl-5 pr-2 transition-[background-color,box-shadow,backdrop-filter] duration-500",
               scrolled || menuOpen
-                ? "bg-white/72 shadow-[inset_0_0_0_1px_rgb(15_23_42/0.07),0_12px_36px_-14px_rgb(15_23_42/0.16)] backdrop-blur-xl backdrop-saturate-150"
+                ? "bg-white/72 shadow-[inset_0_0_0_1px_rgb(15_23_42/0.07),0_12px_36px_-14px_rgb(15_23_42/0.16)] backdrop-blur-md backdrop-saturate-150"
                 : "bg-transparent",
             )}
           >

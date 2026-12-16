@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import localFont from "next/font/local";
 import { site } from "@/data/site";
 import { SmoothScroll } from "@/lib/lenis";
+import { RevealBatch } from "@/lib/reveal";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { PageTransition } from "@/components/layout/PageTransition";
@@ -71,6 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <SmoothScroll>
           <PageTransition>
+            <RevealBatch />
             <Navbar />
             <main id="main">{children}</main>
             <Footer />

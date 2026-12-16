@@ -35,15 +35,19 @@ export function TiltCard({ children, className, max = 7, glass = true, style }: 
         rx((0.5 - py) * max);
         ry((px - 0.5) * max);
       };
-      const enter = () => el.style.setProperty("--spot-o", "1");
+      const enter = () => {
+        el.style.willChange = "transform";
+        el.style.setProperty("--spot-o", "1");
+      };
       const leave = () => {
         el.style.setProperty("--spot-o", "0");
         rx(0);
         ry(0);
+        window.setTimeout(() => (el.style.willChange = ""), 800);
       };
-      el.addEventListener("pointermove", move);
-      el.addEventListener("pointerenter", enter);
-      el.addEventListener("pointerleave", leave);
+      el.addEventListener("pointermove", move, { passive: true });
+      el.addEventListener("pointerenter", enter, { passive: true });
+      el.addEventListener("pointerleave", leave, { passive: true });
       return () => {
         el.removeEventListener("pointermove", move);
         el.removeEventListener("pointerenter", enter);
@@ -57,7 +61,7 @@ export function TiltCard({ children, className, max = 7, glass = true, style }: 
     <div
       ref={ref}
       style={style}
-      className={clsx("spotlight relative will-change-transform [transform-style:preserve-3d] transition-shadow duration-500 hover:shadow-[var(--shadow-card-hover)]", glass && "glass", className)}
+      className={clsx("spotlight relative [transform-style:preserve-3d] transition-shadow duration-500 hover:shadow-[var(--shadow-card-hover)]", glass && "glass", className)}
     >
       {children}
     </div>

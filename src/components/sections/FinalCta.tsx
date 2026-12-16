@@ -9,7 +9,7 @@ export function FinalCta() {
     <div className="relative flex min-h-[100svh] items-center justify-center overflow-hidden py-28 text-center">
       {/* glowing gradient background */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="cta-orbit absolute left-1/2 top-1/2 size-[140vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[conic-gradient(from_0deg,transparent,var(--color-cloud),transparent_30%,var(--color-sand),transparent_60%,var(--color-mist),transparent)] blur-3xl" />
+        <div className="absolute inset-0 bg-[radial-gradient(45%_55%_at_20%_30%,var(--color-mist),transparent_70%),radial-gradient(40%_50%_at_80%_70%,var(--color-cloud),transparent_70%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_55%,rgb(221_231_255/0.7),transparent_70%)]" />
         <div className="absolute inset-0 opacity-30 [background-image:linear-gradient(rgb(15_23_42/0.05)_1px,transparent_1px),linear-gradient(90deg,rgb(15_23_42/0.05)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,#000,transparent_70%)]" />
       </div>
@@ -40,10 +40,7 @@ export function FinalCta() {
         </Reveal>
       </div>
       <style>{`
-        .cta-orbit { animation: cta-orbit 18s linear infinite; }
-        @keyframes cta-orbit { to { transform: translate(-50%, -50%) rotate(360deg); } }
         .cta-glow a, .cta-glow button { box-shadow: 0 0 0 1px rgb(255 255 255 / .2) inset, 0 30px 80px -24px rgb(15 23 42 / .28); }
-        @media (prefers-reduced-motion: reduce) { .cta-orbit { animation: none; } }
       `}</style>
     </div>
   );

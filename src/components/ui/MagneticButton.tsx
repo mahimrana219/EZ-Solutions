@@ -77,8 +77,8 @@ export function MagneticButton({
       const leave = () => {
         gsap.to([btn, label], { x: 0, y: 0, duration: 1, ease: "elastic.out(1, 0.35)" });
       };
-      el.addEventListener("pointermove", move);
-      el.addEventListener("pointerleave", leave);
+      el.addEventListener("pointermove", move, { passive: true });
+      el.addEventListener("pointerleave", leave, { passive: true });
       return () => {
         el.removeEventListener("pointermove", move);
         el.removeEventListener("pointerleave", leave);
@@ -88,7 +88,7 @@ export function MagneticButton({
   );
 
   const cls = clsx(
-    "btn-shine relative inline-flex items-center justify-center overflow-hidden rounded-full font-medium tracking-[-0.01em] whitespace-nowrap transition-[background-color,box-shadow] duration-300 will-change-transform",
+    "btn-shine relative inline-flex items-center justify-center overflow-hidden rounded-full font-medium tracking-[-0.01em] whitespace-nowrap transition-[background-color,box-shadow] duration-300",
     sizes[size],
     variants[variant],
   );
