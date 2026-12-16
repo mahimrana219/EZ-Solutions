@@ -12,7 +12,7 @@ export function Faq() {
         <div className="lg:col-span-5">
           <SectionHeader id="faq-title" eyebrow={faqSection.label} title={faqSection.heading} body={faqSection.body} size="md" />
           <Reveal index={3} className="mt-8">
-            <SmartLink href={faqSection.link.href} className="group inline-flex items-center gap-2 text-sm text-ink/70 hover:text-ink">
+            <SmartLink href={faqSection.link.href} className="group -my-3 inline-flex min-h-11 items-center gap-2 text-sm text-ink/70 hover:text-ink">
               {faqSection.link.label}
               <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
             </SmartLink>

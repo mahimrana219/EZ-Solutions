@@ -75,7 +75,7 @@ export default function PricingPage() {
                 </div>
                 <p className="relative z-10 mt-4 text-muted">{plan.description}</p>
                 <p className="relative z-10 mt-8 flex items-baseline gap-2">
-                  <span className="font-display text-6xl font-semibold tracking-[-0.05em]">{plan.price}</span>
+                  <span className="font-display text-[clamp(2.75rem,6vw,3.75rem)] font-semibold tracking-[-0.05em]">{plan.price}</span>
                   <span className="text-muted">{plan.period}</span>
                 </p>
                 <ul className="relative z-10 mt-8 space-y-3 border-t border-line pt-8">

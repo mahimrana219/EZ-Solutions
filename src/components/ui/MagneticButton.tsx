@@ -23,7 +23,7 @@ type Props = {
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-10 px-4 text-sm gap-1.5",
+  sm: "h-11 px-4 text-sm gap-1.5",
   md: "h-12 px-6 text-[0.95rem] gap-2",
   lg: "h-14 px-8 text-base gap-2.5",
   xl: "h-[clamp(4.5rem,9vw,7.5rem)] px-[clamp(2rem,5vw,4.5rem)] text-[clamp(1.15rem,2.2vw,2rem)] gap-4",

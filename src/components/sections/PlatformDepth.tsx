@@ -26,7 +26,7 @@ export function PlatformDepth() {
                     <div aria-hidden className="absolute inset-0 bg-[linear-gradient(200deg,transparent_40%,rgb(221_231_255/0.9))] mix-blend-screen" />
                   </div>
                 </div>
-                <div aria-hidden className="absolute -inset-8 -z-10 bg-[radial-gradient(closest-side,rgb(221_231_255/0.9),transparent)]" />
+                <div aria-hidden className="absolute -inset-4 -z-10 lg:-inset-8 bg-[radial-gradient(closest-side,rgb(221_231_255/0.9),transparent)]" />
               </Reveal>
               <Reveal index={1}>
                 <span className="font-display text-sm text-accent-bright">0{i + 1} / 0{platform.items.length}</span>

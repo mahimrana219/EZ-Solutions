@@ -28,7 +28,7 @@ export default function SolutionsPage() {
             <a
               key={s.slug}
               href={`#${s.slug}`}
-              className="rounded-full border border-line bg-ink/[0.03] px-4 py-2 text-sm text-ink/70 transition-colors hover:border-accent hover:text-ink"
+              className="inline-flex min-h-11 items-center rounded-full border border-line bg-ink/[0.03] px-4 py-2 text-sm text-ink/70 transition-colors hover:border-accent hover:text-ink"
             >
               <span className="mr-2 text-accent-bright">{s.num}</span>
               {s.title}

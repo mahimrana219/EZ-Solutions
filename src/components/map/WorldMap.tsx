@@ -65,7 +65,7 @@ export function WorldMap({ className }: { className?: string }) {
             key={`${l.city}-${i}`}
             type="button"
             aria-label={`${l.city}, ${l.country}${l.industry ? ` — ${l.industry}` : ""}`}
-            className="wm-marker absolute z-10 size-8 -translate-x-1/2 -translate-y-1/2 rounded-full"
+            className="wm-marker absolute z-10 size-8 -translate-x-1/2 -translate-y-1/2 rounded-full before:absolute before:-inset-1.5 before:rounded-full before:content-['']"
             style={{ left: `${(x / MAP.width) * 100}%`, top: `${(y / MAP_HEIGHT) * 100}%`, "--i": i } as CSSProperties}
             onPointerEnter={() => setActive(i)}
             onPointerLeave={() => setActive(null)}

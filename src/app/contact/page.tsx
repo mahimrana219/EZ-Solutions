@@ -45,7 +45,7 @@ export default function ContactPage() {
               <div className="relative z-10">
                 <p className="text-xs tracking-[0.14em] text-muted uppercase">{d.label}</p>
                 {d.href ? (
-                  <a href={d.href} className="mt-1 block text-lg hover:text-accent-bright">{d.value}</a>
+                  <a href={d.href} className="mt-1 flex min-h-11 items-center text-lg hover:text-accent-bright">{d.value}</a>
                 ) : (
                   <p className="mt-1 text-lg">{d.value}</p>
                 )}

@@ -60,19 +60,19 @@ export function Footer() {
         <div className="md:col-span-3">
           <h2 className="eyebrow mb-5">{footer.newsletter.title}</h2>
           <p className="text-sm text-muted">{footer.newsletter.description}</p>
-          <form onSubmit={onSubmit} className="glass mt-5 flex items-center gap-2 rounded-full p-1.5 pl-5">
+          <form onSubmit={onSubmit} className="glass mt-5 flex items-center gap-2 rounded-full p-1 pl-5">
             <label htmlFor="newsletter-email" className="sr-only">Email address</label>
             <input
               id="newsletter-email"
               type="email"
               required
               placeholder={footer.newsletter.placeholder}
-              className="relative z-10 min-w-0 flex-1 bg-transparent text-sm text-ink placeholder:text-subtle focus:outline-none"
+              className="relative z-10 h-11 min-w-0 flex-1 bg-transparent text-sm text-ink placeholder:text-subtle focus:outline-none"
             />
             <button
               type="submit"
               aria-label={footer.newsletter.button}
-              className="relative z-10 grid size-10 shrink-0 place-items-center rounded-full bg-accent text-white transition-colors hover:bg-accent-hover"
+              className="relative z-10 grid size-11 shrink-0 place-items-center rounded-full bg-accent text-white transition-colors hover:bg-accent-hover"
             >
               {sent ? <Check className="size-4" aria-hidden /> : <ArrowRight className="size-4" aria-hidden />}
             </button>
@@ -101,7 +101,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="grid size-10 place-items-center rounded-full bg-ink/[0.05] text-ink/70 transition-colors hover:bg-accent hover:text-white"
+                className="grid size-11 place-items-center rounded-full bg-ink/[0.05] text-ink/70 transition-colors hover:bg-accent hover:text-white"
               >
                 <SocialIcon name={s.label} />
               </a>

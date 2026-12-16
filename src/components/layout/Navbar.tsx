@@ -82,7 +82,7 @@ export function Navbar() {
                 : "bg-transparent",
             )}
           >
-            <SmartLink href="/" aria-label="EZ Solutions — home" className="shrink-0">
+            <SmartLink href="/" aria-label="EZ Solutions — home" className="flex min-h-11 shrink-0 items-center">
               <Logo />
             </SmartLink>
 
@@ -196,8 +196,8 @@ export function Navbar() {
               <MagneticButton href={nav.cta.href} size="lg" arrow className="self-start">
                 {nav.cta.label}
               </MagneticButton>
-              <a href={`mailto:${contact.email}`}>{contact.email}</a>
-              <a href={contact.phoneHref}>{contact.phone}</a>
+              <a href={`mailto:${contact.email}`} className="flex min-h-11 items-center">{contact.email}</a>
+              <a href={contact.phoneHref} className="flex min-h-11 items-center">{contact.phone}</a>
             </motion.div>
           </motion.div>
         )}
