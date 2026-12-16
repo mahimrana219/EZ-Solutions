@@ -8,7 +8,9 @@ export type Product = {
   industry: string;
   description: string;
   chips: [string, string, string];
-  /** Lucide icon key, mapped in the Products section. */
+  /** Official logo from the product's own website (in /public/brand/products). Falls back to `icon`. */
+  logo?: { src: string; width: number; height: number };
+  /** Lucide icon key, mapped in the Products section; used when there is no clean logo. */
   icon: "gem" | "package" | "stethoscope" | "network";
   links: ProductLink[];
   /** Shows a "Coming soon" badge instead of buttons while there is no public link. */
@@ -22,6 +24,7 @@ export const products: Product[] = [
     industry: "Jewellery, diamonds & gemstones",
     description: "Track every piece, stone and sale across shops, vaults and trade shows.",
     chips: ["Inventory", "Trade shows", "POS"],
+    // No clean logo on jems-and-jewels.vercel.app (its header uses a gem icon; logo-ez.jpg is a 3D render on black).
     icon: "gem",
     links: [
       { label: "Visit Website", href: "https://jems-and-jewels.vercel.app", kind: "primary" },
@@ -46,6 +49,7 @@ export const products: Product[] = [
     industry: "Medical & surgical supply",
     description: "B2B medical ordering for healthcare professionals.",
     chips: ["300,000+ products", "Next-day delivery", "Contract pricing"],
+    logo: { src: "/brand/products/diagnouza.png", width: 284, height: 90 },
     icon: "stethoscope",
     links: [{ label: "Visit Website", href: "https://diagnouza.com", kind: "primary" }],
   },
@@ -55,6 +59,7 @@ export const products: Product[] = [
     industry: "Supply chain",
     description: "Connecting vendors, makers and logistics in one place.",
     chips: ["Vendor matching", "Live shipment tracking", "Quotes"],
+    logo: { src: "/brand/products/raw-2-real.png", width: 408, height: 114 },
     icon: "network",
     links: [{ label: "Visit Website", href: "https://raw2real.co", kind: "primary" }],
   },

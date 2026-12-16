@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Gem, Network, Package, Stethoscope, type LucideIcon } from "lucide-react";
 import { products, productsSection, type Product } from "@/data/products";
 import { MagneticButton } from "@/components/ui/MagneticButton";
@@ -15,12 +16,23 @@ function ProductCard({ p }: { p: Product }) {
   const Icon = ICONS[p.icon];
   return (
     <article className="card lift group flex h-full flex-col p-6" aria-labelledby={`product-${p.slug}`}>
-      <div className="flex items-start justify-between gap-3">
-        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-accent/[0.07] text-accent ring-1 ring-accent/15 transition-shadow duration-500 group-hover:shadow-[0_0_0_6px_rgb(212_31_66/0.06),0_8px_24px_-8px_rgb(212_31_66/0.45)]">
-          <Icon className="size-[22px]" aria-hidden />
+      <div className="flex items-start">
+        <span className="grid h-14 w-36 shrink-0 place-items-center rounded-2xl bg-white px-3 ring-1 ring-ink/[0.08] shadow-[0_1px_2px_rgb(15_23_42/0.05)] transition-shadow duration-500 group-hover:shadow-[0_0_0_5px_rgb(212_31_66/0.06),0_8px_22px_-10px_rgb(212_31_66/0.4)]">
+          {p.logo ? (
+            <Image
+              src={p.logo.src}
+              alt={`${p.name} logo`}
+              width={p.logo.width}
+              height={p.logo.height}
+              sizes="120px"
+              className="max-h-9 w-auto max-w-full object-contain"
+            />
+          ) : (
+            <Icon className="size-6 text-accent" aria-hidden />
+          )}
         </span>
         {p.comingSoon && (
-          <span className="rounded-full border border-accent/25 bg-accent/[0.06] px-2.5 py-1 text-[0.68rem] font-semibold tracking-[0.12em] text-accent uppercase">
+          <span className="absolute -top-3 right-5 rounded-full border border-accent/25 bg-[#fdf1f4] px-2.5 py-1 text-[0.68rem] font-semibold tracking-[0.12em] text-accent uppercase">
             Coming soon
           </span>
         )}
