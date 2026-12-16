@@ -56,10 +56,10 @@ export function Hero() {
     <div ref={root} className="relative flex min-h-[100svh] flex-col overflow-hidden">
       {/* ambient glows */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -right-[20%] top-[-10%] size-[80vw] max-w-[1200px] rounded-full bg-[radial-gradient(closest-side,rgb(212_31_66/0.22),transparent)]" />
-        <div className="absolute -left-[20%] bottom-[-30%] size-[70vw] rounded-full bg-[radial-gradient(closest-side,rgb(99_149_255/0.08),transparent)]" />
+        <div className="absolute -right-[20%] top-[-10%] size-[80vw] max-w-[1200px] rounded-full bg-[radial-gradient(closest-side,var(--color-cloud),transparent)] opacity-90" />
+        <div className="absolute -left-[20%] bottom-[-30%] size-[70vw] rounded-full bg-[radial-gradient(closest-side,var(--color-mist),transparent)]" />
         <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_60%,var(--color-bg))]" />
-        <div className="absolute inset-0 opacity-[0.25] [background-image:linear-gradient(rgb(255_255_255/0.05)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.05)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_70%_40%,#000,transparent_70%)]" />
+        <div className="absolute inset-0 opacity-[0.25] [background-image:linear-gradient(rgb(15_23_42/0.05)_1px,transparent_1px),linear-gradient(90deg,rgb(15_23_42/0.05)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_70%_40%,#000,transparent_70%)]" />
       </div>
 
       {/* globe */}
@@ -84,7 +84,7 @@ export function Hero() {
         className="container-x relative z-10 flex flex-1 flex-col justify-end pb-10 pt-[calc(var(--nav-h)+6rem)] md:pb-14"
       >
         <p className="eyebrow fade-up" style={{ "--d": "0.05s" } as CSSProperties}>
-          <span aria-hidden className="size-1.5 rounded-full bg-accent-bright shadow-[0_0_12px_2px_rgb(255_61_92/0.7)]" />
+          <span aria-hidden className="size-1.5 rounded-full bg-accent-bright" />
           {hero.eyebrow}
         </p>
 
@@ -134,14 +134,14 @@ export function Hero() {
 
         <ul className="fade-up mt-10 flex flex-wrap gap-2" style={{ "--d": "1.05s" } as CSSProperties} aria-label="Focus areas">
           {hero.tags.map((t) => (
-            <li key={t} className="rounded-full border border-line bg-white/[0.03] px-3.5 py-1.5 text-xs tracking-[0.14em] text-ink/70 uppercase">
+            <li key={t} className="rounded-full border border-line bg-ink/[0.03] px-3.5 py-1.5 text-xs tracking-[0.14em] text-ink/70 uppercase">
               {t}
             </li>
           ))}
         </ul>
       </div>
 
-      <div className="fade-up relative z-10 border-y border-line bg-bg/40 py-5 backdrop-blur-sm" style={{ "--d": "1.2s" } as CSSProperties}>
+      <div className="fade-up relative z-10 border-y border-line bg-white/60 py-5 backdrop-blur-md" style={{ "--d": "1.2s" } as CSSProperties}>
         <Marquee duration={36}>
           {hero.marquee.map((m) => (
             <span key={m} className="flex items-center gap-8 pr-8 font-display text-sm font-medium tracking-[0.2em] text-ink/55 uppercase">

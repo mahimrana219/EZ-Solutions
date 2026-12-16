@@ -23,8 +23,8 @@ export function Industries() {
                 sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                 className="object-cover opacity-60 grayscale-[35%] transition-all duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-110 group-hover:opacity-80 group-hover:grayscale-0"
               />
-              <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgb(7_8_11/0.1)_20%,rgb(7_8_11/0.92)_80%)]" />
-              <div aria-hidden className="absolute inset-0 bg-[radial-gradient(120%_70%_at_50%_120%,rgb(212_31_66/0.55),transparent_60%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+              <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgb(255_255_255/0.1)_20%,rgb(255_255_255/0.92)_80%)]" />
+              <div aria-hidden className="absolute inset-0 bg-[radial-gradient(120%_70%_at_50%_120%,rgb(15_23_42/0.14),transparent_60%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
               <div className="absolute inset-x-0 bottom-0 p-6">
                 <span className="font-display text-xs text-ink/40">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-2 font-display text-xl font-semibold leading-tight tracking-[-0.02em]">{ind.name}</h3>

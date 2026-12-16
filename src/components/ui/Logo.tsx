@@ -17,7 +17,7 @@ export function LogoMark({ className, title = "EZ Solutions" }: { className?: st
               cx={x * STEP + 5}
               cy={y * STEP + 5}
               r={R}
-              fill={c === "r" ? "var(--color-accent, #d41f42)" : "var(--logo-muted, #9a9a9a)"}
+              fill={c === "r" ? "var(--color-accent, #d41f42)" : "var(--logo-muted, #0f172a)"}
             />
           ),
         ),

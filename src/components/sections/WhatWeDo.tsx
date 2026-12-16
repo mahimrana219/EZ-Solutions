@@ -61,8 +61,8 @@ export function WhatWeDo() {
                           className={clsx(
                             "absolute inset-0",
                             i === 0
-                              ? "bg-[linear-gradient(180deg,rgb(7_8_11/0.2),rgb(7_8_11/0.95)_75%)]"
-                              : "bg-[linear-gradient(90deg,rgb(7_8_11/0.97)_35%,rgb(7_8_11/0.4))]",
+                              ? "bg-[linear-gradient(180deg,rgb(255_255_255/0.2),rgb(255_255_255/0.95)_75%)]"
+                              : "bg-[linear-gradient(90deg,rgb(255_255_255/0.97)_35%,rgb(255_255_255/0.4))]",
                           )}
                         />
                       </>
@@ -75,7 +75,7 @@ export function WhatWeDo() {
                       )}
                     >
                       <div className={clsx("flex items-start justify-between", i === 0 && "mb-auto", i === 8 && "lg:order-2")}>
-                        <span className="grid size-12 place-items-center rounded-2xl bg-white/[0.06] text-accent-bright shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)] transition-colors duration-500 group-hover:bg-accent group-hover:text-white">
+                        <span className="grid size-12 place-items-center rounded-2xl bg-ink/[0.06] text-accent-bright shadow-[inset_0_0_0_1px_rgb(15_23_42/0.08)] transition-colors duration-500 group-hover:bg-accent group-hover:text-white">
                           <Icon className="size-5" aria-hidden />
                         </span>
                         {i !== 8 && <span className="font-display text-sm text-ink/30">{s.num}</span>}

@@ -45,13 +45,13 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
     <article className="pb-28">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <header className="relative overflow-hidden pb-16 pt-[calc(var(--nav-h)+6rem)]">
-        <div aria-hidden className="pointer-events-none absolute -right-[15%] -top-[30%] size-[70vw] rounded-full bg-[radial-gradient(closest-side,rgb(212_31_66/0.2),transparent)]" />
+        <div aria-hidden className="pointer-events-none absolute -right-[15%] -top-[30%] size-[70vw] rounded-full bg-[radial-gradient(closest-side,rgb(221_231_255/0.9),transparent)]" />
         <div className="container-x relative max-w-4xl">
           <SmartLink href="/blog" className="fade-up inline-flex items-center gap-2 text-sm text-muted hover:text-ink" style={{ "--d": "0s" } as CSSProperties}>
             <ArrowLeft className="size-4" aria-hidden /> All articles
           </SmartLink>
           <div className="fade-up mt-10 flex flex-wrap items-center gap-4 text-xs tracking-[0.14em] text-muted uppercase" style={{ "--d": "0.1s" } as CSSProperties}>
-            <span className="rounded-full bg-accent/15 px-3 py-1 text-accent-bright">{post.category}</span>
+            <span className="rounded-full bg-ink/[0.05] px-3 py-1 text-accent-bright">{post.category}</span>
             <time dateTime={post.date}>{formatDate(post.date)}</time>
             <span>{post.readTime}</span>
           </div>
@@ -99,7 +99,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         <ul className="mt-6 grid gap-4 md:grid-cols-2">
           {more.map((p) => (
             <li key={p.slug}>
-              <SmartLink href={`/blog/${p.slug}`} className="glass group block rounded-3xl p-7 transition-colors hover:bg-white/[0.06]">
+              <SmartLink href={`/blog/${p.slug}`} className="glass group block rounded-3xl p-7 transition-colors hover:bg-ink/[0.06]">
                 <span className="relative z-10 text-xs tracking-[0.14em] text-accent-bright uppercase">{p.category}</span>
                 <h3 className="relative z-10 mt-3 font-display text-xl font-semibold tracking-[-0.02em]">{p.title}</h3>
                 <time dateTime={p.date} className="relative z-10 mt-4 block text-sm text-muted">{formatDate(p.date)}</time>

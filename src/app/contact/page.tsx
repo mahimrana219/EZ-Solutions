@@ -39,7 +39,7 @@ export default function ContactPage() {
           <h2 className="eyebrow">{contact.formHeading}</h2>
           {details.map((d, i) => (
             <Reveal key={d.label} index={i} className="glass flex items-center gap-5 rounded-3xl p-6">
-              <span className="relative z-10 grid size-12 shrink-0 place-items-center rounded-2xl bg-accent/15 text-accent-bright">
+              <span className="relative z-10 grid size-12 shrink-0 place-items-center rounded-2xl bg-ink/[0.05] text-accent-bright">
                 <d.icon className="size-5" aria-hidden />
               </span>
               <div className="relative z-10">
@@ -62,7 +62,7 @@ export default function ContactPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="grid size-11 place-items-center rounded-full bg-white/[0.06] text-ink/75 transition-colors hover:bg-accent hover:text-white"
+                    className="grid size-11 place-items-center rounded-full bg-ink/[0.06] text-ink/75 transition-colors hover:bg-accent hover:text-white"
                   >
                     <SocialIcon name={s.label} />
                   </a>

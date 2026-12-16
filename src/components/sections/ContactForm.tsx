@@ -21,7 +21,7 @@ function Field({ id, label, children, className }: { id: string; label: string; 
 }
 
 const input =
-  "peer w-full rounded-2xl border border-line bg-white/[0.03] px-5 pb-3 pt-7 text-ink outline-none transition-colors placeholder:text-transparent focus:border-accent focus:bg-white/[0.05]";
+  "peer w-full rounded-2xl border border-line bg-ink/[0.03] px-5 pb-3 pt-7 text-ink outline-none transition-colors placeholder:text-transparent focus:border-accent focus:bg-ink/[0.05]";
 
 /** Contact form — UI only (no backend yet). */
 export function ContactForm() {
@@ -38,7 +38,7 @@ export function ContactForm() {
   if (sent) {
     return (
       <div className="glass flex min-h-[32rem] flex-col items-center justify-center rounded-[2rem] p-10 text-center" role="status">
-        <span className="relative z-10 grid size-16 place-items-center rounded-full bg-accent text-white shadow-[0_0_60px_rgb(212_31_66/0.6)]">
+        <span className="relative z-10 grid size-16 place-items-center rounded-full bg-accent text-white shadow-[0_0_60px_rgb(15_23_42/0.25)]">
           <Check className="size-7" aria-hidden />
         </span>
         <h2 className="relative z-10 mt-8 font-display text-3xl font-semibold tracking-[-0.03em]">Thanks — we&apos;ll be in touch.</h2>
@@ -80,7 +80,7 @@ export function ContactForm() {
             name="industry"
             required
             defaultValue=""
-            className="h-full min-h-[3.75rem] w-full appearance-none rounded-2xl border border-line bg-white/[0.03] px-5 text-ink outline-none focus:border-accent [&:invalid]:text-muted"
+            className="h-full min-h-[3.75rem] w-full appearance-none rounded-2xl border border-line bg-ink/[0.03] px-5 text-ink outline-none focus:border-accent [&:invalid]:text-muted"
           >
             <option value="" disabled>Industry</option>
             {contact.form.industries.map((i) => (
@@ -101,7 +101,7 @@ export function ContactForm() {
                 key={s}
                 className={clsx(
                   "cursor-pointer rounded-full border px-4 py-2 text-sm transition-all duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent-bright",
-                  on ? "border-accent bg-accent text-white" : "border-line bg-white/[0.03] text-ink/75 hover:border-white/25",
+                  on ? "border-accent bg-accent text-white" : "border-line bg-ink/[0.03] text-ink/75 hover:border-ink/25",
                 )}
               >
                 <input type="checkbox" name="services" value={s} checked={on} onChange={() => toggle(s)} className="sr-only" />

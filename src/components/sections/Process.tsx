@@ -65,7 +65,7 @@ export function Process() {
               <span className="size-2 rounded-full bg-accent" />
             </span>
             <article className="card mt-0 flex h-full flex-col p-8 xl:mt-6">
-              <span aria-hidden className="font-display text-5xl font-bold leading-none tracking-[-0.05em] text-accent/25">
+              <span aria-hidden className="font-display text-5xl font-bold leading-none tracking-[-0.05em] text-ink/10">
                 {s.step}
               </span>
               <h3 className="mt-10 font-display text-2xl font-semibold leading-tight tracking-[-0.02em]">

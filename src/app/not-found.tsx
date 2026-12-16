@@ -3,7 +3,7 @@ import { MagneticButton } from "@/components/ui/MagneticButton";
 export default function NotFound() {
   return (
     <section className="relative flex min-h-[100svh] items-center overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 size-[80vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(212_31_66/0.2),transparent)]" />
+      <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 size-[80vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(221_231_255/0.9),transparent)]" />
       <div className="container-x relative text-center">
         <p className="eyebrow justify-center">Error 404</p>
         <h1 className="display-xl mt-6 text-accent-gradient">Not found.</h1>

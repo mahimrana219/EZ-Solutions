@@ -18,7 +18,7 @@ export function Clients() {
         <Marquee duration={30} hoverTimeScale={0.15}>
           {loop.map((c, i) => (
             <span key={i} className="group flex items-center gap-5 px-[clamp(2rem,5vw,5rem)]">
-              <span aria-hidden className="grid size-11 place-items-center rounded-xl border border-line bg-white/[0.03] font-display text-sm font-bold text-accent-bright">
+              <span aria-hidden className="grid size-11 place-items-center rounded-xl border border-line bg-ink/[0.03] font-display text-sm font-bold text-accent-bright">
                 {c.name
                   .split(" ")
                   .map((w) => w[0])

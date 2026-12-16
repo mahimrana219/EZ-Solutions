@@ -13,12 +13,12 @@ export function PageHero({ eyebrow, title, description, children }: Props) {
   return (
     <header className="relative overflow-hidden pb-20 pt-[calc(var(--nav-h)+7rem)] md:pb-28 md:pt-[calc(var(--nav-h)+9rem)]">
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -right-[15%] -top-[30%] size-[70vw] rounded-full bg-[radial-gradient(closest-side,rgb(212_31_66/0.22),transparent)]" />
-        <div className="absolute inset-0 opacity-25 [background-image:linear-gradient(rgb(255_255_255/0.05)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.05)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_70%_20%,#000,transparent_65%)]" />
+        <div className="absolute -right-[15%] -top-[30%] size-[70vw] rounded-full bg-[radial-gradient(closest-side,rgb(221_231_255/0.9),transparent)]" />
+        <div className="absolute inset-0 opacity-25 [background-image:linear-gradient(rgb(15_23_42/0.05)_1px,transparent_1px),linear-gradient(90deg,rgb(15_23_42/0.05)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_70%_20%,#000,transparent_65%)]" />
       </div>
       <div className="container-x relative">
         <p className="eyebrow fade-up" style={{ "--d": "0.05s" } as CSSProperties}>
-          <span aria-hidden className="size-1.5 rounded-full bg-accent-bright shadow-[0_0_12px_2px_rgb(255_61_92/0.7)]" />
+          <span aria-hidden className="size-1.5 rounded-full bg-accent-bright" />
           {eyebrow}
         </p>
         <h1 className="display-lg mt-6 max-w-[18ch]" aria-label={title}>

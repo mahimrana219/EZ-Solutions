@@ -18,7 +18,7 @@ export function WhoWeAre() {
               const Icon = valueIcons[i];
               return (
                 <Reveal as="li" key={v} index={i + 3} className="glass flex items-center gap-4 rounded-2xl p-4 md:p-5">
-                  <span className="relative z-10 grid size-10 shrink-0 place-items-center rounded-xl bg-accent/15 text-accent-bright">
+                  <span className="relative z-10 grid size-10 shrink-0 place-items-center rounded-xl bg-ink/[0.05] text-accent-bright">
                     <Icon className="size-[18px]" aria-hidden />
                   </span>
                   <span className="relative z-10 font-display text-[0.95rem] font-medium tracking-[-0.01em] md:text-base">{v}</span>
@@ -54,11 +54,11 @@ export function WhoWeAre() {
                   sizes="(min-width: 1024px) 30vw, 70vw"
                   className="object-cover opacity-85 transition-transform duration-[1.6s] ease-[var(--ease-out-expo)] hover:scale-105"
                 />
-                <div aria-hidden className="absolute inset-0 bg-[linear-gradient(160deg,transparent_40%,rgb(7_8_11/0.7))]" />
+                <div aria-hidden className="absolute inset-0 bg-[linear-gradient(160deg,transparent_40%,rgb(255_255_255/0.7))]" />
               </Reveal>
             ))}
           </div>
-          <div aria-hidden className="pointer-events-none absolute -inset-10 -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(212_31_66/0.18),transparent)]" />
+          <div aria-hidden className="pointer-events-none absolute -inset-10 -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(221_231_255/0.9),transparent)]" />
         </div>
       </div>
     </div>

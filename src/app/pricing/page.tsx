@@ -33,7 +33,7 @@ export default function PricingPage() {
       {/* Trial banner */}
       <section aria-labelledby="trial-title" className="container-x">
         <Reveal className="glass relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-[2rem] p-8 md:flex-row md:items-center md:p-10">
-          <div aria-hidden className="absolute -left-20 -top-20 size-72 rounded-full bg-[radial-gradient(closest-side,rgb(212_31_66/0.35),transparent)]" />
+          <div aria-hidden className="absolute -left-20 -top-20 size-72 rounded-full bg-[radial-gradient(closest-side,rgb(221_231_255/0.9),transparent)]" />
           <div className="relative z-10 flex gap-5">
             <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-accent text-white">
               <Sparkles className="size-5" aria-hidden />
@@ -59,7 +59,7 @@ export default function PricingPage() {
                 max={4}
                 className={clsx(
                   "flex h-full flex-col rounded-[2rem] p-8 md:p-10",
-                  plan.highlighted && "bg-[linear-gradient(180deg,rgb(212_31_66/0.18),rgb(255_255_255/0.02))] shadow-[0_30px_100px_-30px_rgb(212_31_66/0.7)]",
+                  plan.highlighted && "bg-[linear-gradient(180deg,rgb(221_231_255/0.9),rgb(15_23_42/0.02))] shadow-[0_30px_70px_-30px_rgb(15_23_42/0.22)]",
                 )}
               >
                 <div className="relative z-10 flex items-center justify-between">

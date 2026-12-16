@@ -38,7 +38,7 @@ export function Accordion({ items, defaultOpen = 0 }: { items: FaqItem[]; defaul
                 <span
                   className={clsx(
                     "grid size-10 shrink-0 place-items-center rounded-full border transition-all duration-500 ease-[var(--ease-out-expo)]",
-                    isOpen ? "rotate-45 border-accent bg-accent text-white" : "border-white/15 text-ink/70",
+                    isOpen ? "rotate-45 border-accent bg-accent text-white" : "border-ink/15 text-ink/70",
                   )}
                 >
                   <Plus aria-hidden className="size-4" />

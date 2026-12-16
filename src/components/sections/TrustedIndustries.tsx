@@ -9,10 +9,10 @@ export function TrustedIndustries() {
 
   return (
     <div className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden py-28">
-      <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 size-[90vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(212_31_66/0.12),transparent)]" />
+      <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 size-[90vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(221_231_255/0.9),transparent)]" />
       <div className="container-x relative">
         <Reveal as="p" className="eyebrow">
-          <span aria-hidden className="size-1.5 rounded-full bg-accent-bright shadow-[0_0_12px_2px_rgb(255_61_92/0.7)]" />
+          <span aria-hidden className="size-1.5 rounded-full bg-accent-bright" />
           {trustBar.items.length} industries · one platform
         </Reveal>
         <SplitText as="h2" id="trusted-title" className="display-lg mt-6 max-w-[12ch] text-ink">
@@ -31,13 +31,13 @@ export function TrustedIndustries() {
                 <span
                   className={
                     (i + r) % 2
-                      ? "text-transparent [-webkit-text-stroke:1px_rgb(255_255_255/0.35)]"
+                      ? "text-transparent [-webkit-text-stroke:1px_rgb(15_23_42/0.35)]"
                       : "text-ink/90"
                   }
                 >
                   {item}
                 </span>
-                <span aria-hidden className="inline-block size-[0.22em] rounded-full bg-accent shadow-[0_0_24px_4px_rgb(212_31_66/0.6)]" />
+                <span aria-hidden className="inline-block size-[0.22em] rounded-full bg-accent " />
               </span>
             ))}
           </Marquee>

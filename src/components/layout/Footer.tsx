@@ -18,7 +18,7 @@ export function Footer() {
     <footer className="relative overflow-hidden border-t border-line bg-bg">
       <div
         aria-hidden
-        className="pointer-events-none absolute -bottom-1/2 left-1/2 h-[80%] w-[120%] -translate-x-1/2 rounded-[100%] bg-[radial-gradient(closest-side,rgb(212_31_66/0.18),transparent)]"
+        className="pointer-events-none absolute -bottom-1/2 left-1/2 h-[80%] w-[120%] -translate-x-1/2 rounded-[100%] bg-[radial-gradient(closest-side,rgb(221_231_255/0.9),transparent)]"
       />
       <div className="container-x relative grid gap-14 py-20 md:grid-cols-12 md:py-24">
         <div className="md:col-span-5">
@@ -101,7 +101,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="grid size-10 place-items-center rounded-full bg-white/[0.05] text-ink/70 transition-colors hover:bg-accent hover:text-white"
+                className="grid size-10 place-items-center rounded-full bg-ink/[0.05] text-ink/70 transition-colors hover:bg-accent hover:text-white"
               >
                 <SocialIcon name={s.label} />
               </a>
@@ -112,7 +112,7 @@ export function Footer() {
 
       {/* Oversized wordmark */}
       <div aria-hidden className="pointer-events-none select-none overflow-hidden">
-        <p className="translate-y-[18%] whitespace-nowrap text-center font-display text-[14.5vw] font-bold leading-none tracking-[-0.06em] text-white/[0.035]">
+        <p className="translate-y-[18%] whitespace-nowrap text-center font-display text-[14.5vw] font-bold leading-none tracking-[-0.06em] text-ink/[0.035]">
           EZ SOLUTIONS
         </p>
       </div>

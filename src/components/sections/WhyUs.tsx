@@ -9,7 +9,7 @@ const icons = [Rocket, Plug, LineChart, Cloud, ShieldCheck, Layers];
 export function WhyUs() {
   return (
     <div className="relative flex min-h-[100svh] flex-col justify-center py-28">
-      <div aria-hidden className="pointer-events-none absolute right-0 top-0 h-[60%] w-[60%] bg-[radial-gradient(closest-side,rgb(212_31_66/0.12),transparent)]" />
+      <div aria-hidden className="pointer-events-none absolute right-0 top-0 h-[60%] w-[60%] bg-[radial-gradient(closest-side,rgb(221_231_255/0.9),transparent)]" />
       <div className="container-x relative">
         <SectionHeader id="why-title" eyebrow={whyUs.label} title={whyUs.heading} body={whyUs.body} />
         <ul className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -20,7 +20,7 @@ export function WhyUs() {
                 <TiltCard className="h-full rounded-3xl p-7 md:p-8">
                   <div className="relative z-10 flex h-full flex-col">
                     <div className="flex items-center justify-between">
-                      <span className="grid size-12 place-items-center rounded-2xl bg-[linear-gradient(135deg,rgb(255_61_92/0.25),rgb(212_31_66/0.05))] text-accent-bright shadow-[inset_0_0_0_1px_rgb(255_61_92/0.25)]">
+                      <span className="grid size-12 place-items-center rounded-2xl bg-ink/[0.04] text-accent shadow-[inset_0_0_0_1px_var(--color-line)]">
                         <Icon className="size-5" aria-hidden />
                       </span>
                       <span className="font-display text-sm text-ink/30">0{i + 1}</span>

@@ -74,7 +74,7 @@ export function Navbar() {
             className={clsx(
               "flex h-[60px] items-center justify-between gap-6 rounded-full pl-5 pr-2 transition-[background-color,box-shadow,backdrop-filter] duration-500",
               scrolled || menuOpen
-                ? "bg-[rgb(12_13_17/0.62)] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08),0_20px_50px_-20px_rgb(0_0_0/0.8)] backdrop-blur-xl"
+                ? "bg-white/72 shadow-[inset_0_0_0_1px_rgb(15_23_42/0.07),0_12px_36px_-14px_rgb(15_23_42/0.16)] backdrop-blur-xl backdrop-saturate-150"
                 : "bg-transparent",
             )}
           >
@@ -98,7 +98,7 @@ export function Navbar() {
                       {active && (
                         <motion.span
                           layoutId="nav-pill"
-                          className="absolute inset-0 -z-10 rounded-full bg-white/[0.07]"
+                          className="absolute inset-0 -z-10 rounded-full bg-ink/[0.07]"
                           transition={{ type: "spring", stiffness: 380, damping: 32 }}
                         />
                       )}
@@ -121,7 +121,7 @@ export function Navbar() {
                 aria-expanded={menuOpen}
                 aria-controls="mobile-menu"
                 aria-label={menuOpen ? "Close menu" : "Open menu"}
-                className="relative grid size-11 place-items-center rounded-full bg-white/[0.06] lg:hidden"
+                className="relative grid size-11 place-items-center rounded-full bg-ink/[0.06] lg:hidden"
               >
                 <span
                   className={clsx(
@@ -156,7 +156,7 @@ export function Navbar() {
           >
             <div
               aria-hidden
-              className="pointer-events-none absolute -right-1/3 top-1/4 size-[120vw] rounded-full bg-[radial-gradient(circle,rgb(212_31_66/0.25),transparent_60%)]"
+              className="pointer-events-none absolute -right-1/3 top-1/4 size-[120vw] rounded-full bg-[radial-gradient(circle,rgb(221_231_255/0.9),transparent_60%)]"
             />
             <nav aria-label="Mobile" className="container-x relative flex flex-1 flex-col justify-center pt-24">
               <ul className="space-y-1">

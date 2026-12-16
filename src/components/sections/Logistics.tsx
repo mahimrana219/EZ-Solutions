@@ -15,7 +15,7 @@ export function Logistics() {
 
         <div className="relative mt-20">
           {/* flow line with travelling pulse (desktop) */}
-          <div aria-hidden className="absolute left-[12.5%] right-[12.5%] top-8 hidden h-px bg-[linear-gradient(90deg,transparent,rgb(255_255_255/0.18),transparent)] lg:block">
+          <div aria-hidden className="absolute left-[12.5%] right-[12.5%] top-8 hidden h-px bg-[linear-gradient(90deg,transparent,rgb(15_23_42/0.18),transparent)] lg:block">
             <div className="flow-pulse absolute -top-[3px] left-0 h-[7px] w-24 rounded-full bg-[linear-gradient(90deg,transparent,#ff3d5c,#fff)] blur-[1px]" />
           </div>
 
@@ -24,13 +24,13 @@ export function Logistics() {
               const Icon = icons[i];
               return (
                 <Reveal as="li" key={item.title} index={i} className="relative">
-                  <div className="relative z-10 mx-auto mb-6 hidden size-16 place-items-center rounded-full border border-line bg-bg-elevated text-accent-bright shadow-[0_0_0_8px_var(--color-bg),0_0_40px_-6px_rgb(212_31_66/0.7)] lg:grid">
+                  <div className="relative z-10 mx-auto mb-6 hidden size-16 place-items-center rounded-full border border-line bg-bg-elevated text-accent-bright shadow-[0_0_0_8px_var(--color-bg),0_10px_30px_-10px_rgb(15_23_42/0.18)] lg:grid">
                     <Icon className="size-6" aria-hidden />
                   </div>
                   <TiltCard className="h-full rounded-3xl p-7">
                     <div className="relative z-10">
                       <div className="flex items-center gap-3">
-                        <span className="grid size-10 place-items-center rounded-xl bg-accent/15 text-accent-bright lg:hidden">
+                        <span className="grid size-10 place-items-center rounded-xl bg-ink/[0.05] text-accent-bright lg:hidden">
                           <Icon className="size-5" aria-hidden />
                         </span>
                         <span className="eyebrow">Stage 0{i + 1}</span>

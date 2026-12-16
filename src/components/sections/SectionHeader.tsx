@@ -18,7 +18,7 @@ export function SectionHeader({ id, eyebrow, title, body, align = "left", size =
   return (
     <div className={clsx(align === "center" && "mx-auto text-center", className)}>
       <Reveal as="p" className={clsx("eyebrow", align === "center" && "justify-center")}>
-        <span aria-hidden className="size-1.5 rounded-full bg-accent-bright shadow-[0_0_12px_2px_rgb(255_61_92/0.7)]" />
+        <span aria-hidden className="size-1.5 rounded-full bg-accent-bright" />
         {eyebrow}
       </Reveal>
       <SplitText

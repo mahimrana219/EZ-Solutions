@@ -19,9 +19,11 @@ import {
   rimVert,
 } from "./shaders";
 
-const ACCENT = new THREE.Color("#ff3d5c");
+const ACCENT = new THREE.Color("#e11d48");
 const CRIMSON = new THREE.Color("#d41f42");
-const MUTED = new THREE.Color("#b7bcc8");
+const MUTED = new THREE.Color("#7c8799");
+const ROSE = new THREE.Color("#cbd5e1");
+const HALO = new THREE.Color("#e2e8f0");
 
 // Uniform objects must stay stable: three.js binds a material's uniforms when its program is
 // first built, so a re-created object would silently stop reaching the shader. Only one globe
@@ -45,11 +47,11 @@ const u = {
     uTime: { value: 0 },
     uDissolve: { value: 0 },
     uOpacity: { value: 0 },
-    uColor: { value: CRIMSON },
-    uHead: { value: new THREE.Color("#ffe3e8") },
+    uColor: { value: new THREE.Color("#a3adbd") },
+    uHead: { value: CRIMSON },
   },
-  rim: { uColor: { value: CRIMSON }, uOpacity: { value: 0 } },
-  halo: { uColor: { value: CRIMSON }, uOpacity: { value: 0 } },
+  rim: { uColor: { value: ROSE }, uOpacity: { value: 0 } },
+  halo: { uColor: { value: HALO }, uOpacity: { value: 0 } },
 };
 
 function Network() {
@@ -145,7 +147,6 @@ function Network() {
           side={THREE.BackSide}
           transparent
           depthWrite={false}
-          blending={THREE.AdditiveBlending}
         />
       </mesh>
       <group ref={spin}>
@@ -163,7 +164,6 @@ function Network() {
             uniforms={u.arcs}
             transparent
             depthWrite={false}
-            blending={THREE.AdditiveBlending}
           />
         </mesh>
         <points geometry={nodeGeo} renderOrder={4}>
@@ -173,7 +173,6 @@ function Network() {
             uniforms={u.nodes}
             transparent
             depthWrite={false}
-            blending={THREE.AdditiveBlending}
           />
         </points>
       </group>

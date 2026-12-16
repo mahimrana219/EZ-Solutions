@@ -3,20 +3,27 @@
 
 /* ───────────── Design tokens (see brand-notes.md) ───────────── */
 @theme {
-  --color-bg: #07080b;
-  --color-bg-elevated: #0e1015;
-  --color-bg-soft: #12141a;
-  --color-ink: #f2f2f2;
-  --color-muted: #9a9a9a;
-  --color-subtle: #6b7280;
-  --color-line: rgb(255 255 255 / 0.08);
+  /* Bright theme — every colour in the site derives from these tokens */
+  --color-bg: #fafaf8;
+  --color-bg-elevated: #ffffff;
+  --color-bg-soft: #f3f4f1;
+  --color-surface: #ffffff;
+  --color-ink: #0f172a;
+  --color-muted: #475569;
+  --color-subtle: #64748b;
+  --color-line: rgb(15 23 42 / 0.09);
   --color-accent: #d41f42;
   --color-accent-hover: #b81835;
-  --color-accent-bright: #ff3d5c;
+  --color-accent-bright: #e11d48;
   --color-logo: #b91c3c;
   --color-sky: #6395ff;
-  --color-surface: rgb(255 255 255 / 0.03);
-  --shadow-card: none;
+  /* soft neutral/cool companions for blobs (no pink) */
+  --color-cloud: #eceff4;
+  --color-sand: #f3f1ec;
+  --color-mist: #dde7ff;
+
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 6px 16px -6px rgb(15 23 42 / 0.06), 0 22px 44px -20px rgb(15 23 42 / 0.1);
+  --shadow-card-hover: 0 2px 4px rgb(15 23 42 / 0.04), 0 14px 28px -10px rgb(15 23 42 / 0.1), 0 36px 70px -28px rgb(15 23 42 / 0.16);
 
   --font-display: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -28,9 +35,9 @@
 }
 
 :root {
-  --logo-muted: #9a9a9a;
+  --logo-muted: #0f172a;
   --nav-h: 76px;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html {
@@ -63,7 +70,8 @@ body {
   position: fixed;
   inset: -50%;
   z-index: 90;
-  opacity: 0.06;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   animation: grain 1.2s steps(6) infinite;
 }
@@ -120,26 +128,27 @@ body {
 }
 
 @utility text-gradient {
-  background: linear-gradient(180deg, #fff 20%, rgb(255 255 255 / 0.55));
+  background: linear-gradient(180deg, var(--color-ink) 30%, #475569);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 @utility text-accent-gradient {
-  background: linear-gradient(100deg, var(--color-accent-bright), var(--color-accent) 55%, #ff7a8f);
+  background: linear-gradient(100deg, var(--color-accent-bright), var(--color-accent) 50%, #9f1239);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Glass surface with 1px gradient border */
+/* White frosted glass with a 1px gradient border */
 @utility glass {
   position: relative;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.055), rgb(255 255 255 / 0.015));
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border-radius: 1.25rem;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.86), rgb(255 255 255 / 0.66));
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border-radius: 1.375rem;
+  box-shadow: var(--shadow-card);
   isolation: isolate;
   &::before {
     content: "";
@@ -149,16 +158,34 @@ body {
     border-radius: inherit;
     background: linear-gradient(
       140deg,
-      rgb(255 255 255 / 0.22),
-      rgb(255 255 255 / 0.04) 35%,
-      rgb(212 31 66 / 0.08) 70%,
-      rgb(255 61 92 / 0.45)
+      rgb(15 23 42 / 0.1),
+      rgb(15 23 42 / 0.05) 40%,
+      rgb(15 23 42 / 0.06) 75%,
+      rgb(15 23 42 / 0.12)
     );
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
     pointer-events: none;
     z-index: 1;
+  }
+}
+
+/* Soft pastel blob (position/size via classes) */
+@utility blob {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(60px);
+  opacity: 0.9;
+}
+
+/* Lift on hover for cards */
+@utility lift {
+  transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo);
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
   }
 }
 
@@ -184,7 +211,7 @@ body {
     transition: opacity 0.4s var(--ease-out-expo);
     background: radial-gradient(
       420px circle at var(--mx, 50%) var(--my, 50%),
-      rgb(255 61 92 / 0.16),
+      rgb(15 23 42 / 0.035),
       transparent 60%
     );
     z-index: 0;
@@ -237,7 +264,7 @@ body {
   content: "";
   position: absolute;
   inset: -2px;
-  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.38) 50%, transparent 65%);
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%);
   transform: translate3d(-120%, 0, 0);
   transition: transform 0.9s var(--ease-out-expo);
   pointer-events: none;

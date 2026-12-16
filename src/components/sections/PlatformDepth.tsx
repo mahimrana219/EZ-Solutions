@@ -23,10 +23,10 @@ export function PlatformDepth() {
                       sizes="(min-width: 1024px) 45vw, 100vw"
                       className="object-cover opacity-80 transition-transform duration-[1.6s] ease-[var(--ease-out-expo)] hover:scale-105"
                     />
-                    <div aria-hidden className="absolute inset-0 bg-[linear-gradient(200deg,transparent_40%,rgb(212_31_66/0.35))] mix-blend-screen" />
+                    <div aria-hidden className="absolute inset-0 bg-[linear-gradient(200deg,transparent_40%,rgb(221_231_255/0.9))] mix-blend-screen" />
                   </div>
                 </div>
-                <div aria-hidden className="absolute -inset-8 -z-10 bg-[radial-gradient(closest-side,rgb(212_31_66/0.2),transparent)]" />
+                <div aria-hidden className="absolute -inset-8 -z-10 bg-[radial-gradient(closest-side,rgb(221_231_255/0.9),transparent)]" />
               </Reveal>
               <Reveal index={1}>
                 <span className="font-display text-sm text-accent-bright">0{i + 1} / 0{platform.items.length}</span>
@@ -35,7 +35,7 @@ export function PlatformDepth() {
                 <ul className="mt-8 space-y-3">
                   {item.bullets.map((b) => (
                     <li key={b} className="flex items-center gap-3 text-ink/85">
-                      <span className="grid size-6 place-items-center rounded-full bg-accent/15 text-accent-bright">
+                      <span className="grid size-6 place-items-center rounded-full bg-ink/[0.05] text-accent-bright">
                         <Check className="size-3.5" aria-hidden />
                       </span>
                       {b}

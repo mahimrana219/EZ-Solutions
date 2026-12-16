@@ -23,7 +23,7 @@ export const dotsFrag = /* glsl */ `
     if (d > 0.5) discard;
     float a = smoothstep(0.5, 0.1, d);
     float face = smoothstep(-0.4, 0.7, vFacing);
-    gl_FragColor = vec4(uColor, a * mix(0.08, 0.85, face) * uOpacity);
+    gl_FragColor = vec4(uColor, a * mix(0.06, 0.9, face) * uOpacity);
   }
 `;
 
@@ -58,9 +58,10 @@ export const nodesFrag = /* glsl */ `
     if (d > 0.5) discard;
     float core = smoothstep(0.11, 0.02, d);
     float glow = exp(-d * d * 22.0);
-    vec3 col = mix(uAccent, vec3(1.0, 0.93, 0.95), core * (0.6 + 0.4 * vHub));
+    // neutral slate halo around a solid brand-red core (low-alpha red would read pink)
+    vec3 col = mix(vec3(0.58, 0.64, 0.72), mix(uAccent, vec3(0.62, 0.05, 0.18), vHub * 0.5), clamp(core * 1.6, 0.0, 1.0));
     float face = smoothstep(-0.25, 0.5, vFacing);
-    gl_FragColor = vec4(col, (glow * 0.85 + core) * face * uOpacity);
+    gl_FragColor = vec4(col, (glow * 0.28 + core) * face * uOpacity);
   }
 `;
 
@@ -96,9 +97,10 @@ export const arcsFrag = /* glsl */ `
     float head = fract(uTime * vSpeed + vSeed) * 1.5 - 0.25;
     float d = head - vT;
     float trail = (d >= 0.0 && d < 0.3) ? pow(1.0 - d / 0.3, 2.2) : 0.0;
-    vec3 col = mix(uColor, uHead, pow(trail, 4.0));
-    float face = mix(0.12, 1.0, smoothstep(-0.3, 0.45, vFacing));
-    gl_FragColor = vec4(col, (0.09 + trail * 0.95) * face * uOpacity);
+    // slate base line, solid brand-red light trail
+    vec3 col = mix(uColor, uHead, smoothstep(0.02, 0.2, trail));
+    float face = mix(0.08, 1.0, smoothstep(-0.3, 0.45, vFacing));
+    gl_FragColor = vec4(col, (0.3 + trail * 0.7) * face * uOpacity);
   }
 `;
 
@@ -113,16 +115,20 @@ export const rimVert = /* glsl */ `
   }
 `;
 
-/** Front-face fresnel rim — gives the globe a body. */
+/** Front-face body: light porcelain sphere with a soft tinted rim. */
 export const rimFrag = /* glsl */ `
   uniform vec3 uColor;
   uniform float uOpacity;
   varying vec3 vNormal;
   varying vec3 vView;
   void main() {
-    float f = pow(1.0 - max(dot(vNormal, vView), 0.0), 3.0);
-    vec3 body = vec3(0.03, 0.035, 0.05);
-    gl_FragColor = vec4(mix(body, uColor, f), (0.55 + f * 0.45) * uOpacity);
+    float ndv = max(dot(vNormal, vView), 0.0);
+    float f = pow(1.0 - ndv, 2.4);
+    // soft key light from the upper left
+    float light = clamp(dot(vNormal, normalize(vec3(-0.45, 0.6, 0.65))), 0.0, 1.0);
+    vec3 body = mix(vec3(0.9, 0.915, 0.94), vec3(1.0), light);
+    vec3 col = mix(body, uColor, f * 0.55);
+    gl_FragColor = vec4(col, (0.82 + f * 0.18) * uOpacity);
   }
 `;
 
@@ -136,6 +142,6 @@ export const haloFrag = /* glsl */ `
     // back faces: d = 0 at the halo's outer edge, ~0.57 where it meets the globe's silhouette
     float d = clamp(-dot(vNormal, vView), 0.0, 1.0);
     float i = smoothstep(0.0, 0.55, d) * (1.0 - smoothstep(0.55, 0.85, d));
-    gl_FragColor = vec4(uColor, i * i * 0.55 * uOpacity);
+    gl_FragColor = vec4(uColor, i * i * 0.6 * uOpacity);
   }
 `;

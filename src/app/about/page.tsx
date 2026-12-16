@@ -34,7 +34,7 @@ export default function AboutPage() {
               return (
                 <Reveal key={v} index={i}>
                   <TiltCard className="flex h-full flex-col justify-between gap-12 rounded-3xl p-7">
-                    <span className="relative z-10 grid size-12 place-items-center rounded-2xl bg-accent/15 text-accent-bright">
+                    <span className="relative z-10 grid size-12 place-items-center rounded-2xl bg-ink/[0.05] text-accent-bright">
                       <Icon className="size-5" aria-hidden />
                     </span>
                     <h2 className="relative z-10 font-display text-xl font-semibold tracking-[-0.02em] md:text-2xl">{v}</h2>
@@ -45,7 +45,7 @@ export default function AboutPage() {
           </div>
           <Reveal index={2} className="relative min-h-[22rem] overflow-hidden rounded-3xl border border-line lg:col-span-5">
             <Image src={about.images[1].src} alt={about.images[1].alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover opacity-85" />
-            <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgb(7_8_11/0.85))]" />
+            <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgb(255_255_255/0.85))]" />
           </Reveal>
         </div>
 

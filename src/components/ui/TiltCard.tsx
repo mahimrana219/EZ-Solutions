@@ -57,7 +57,7 @@ export function TiltCard({ children, className, max = 7, glass = true, style }: 
     <div
       ref={ref}
       style={style}
-      className={clsx("spotlight relative will-change-transform [transform-style:preserve-3d]", glass && "glass", className)}
+      className={clsx("spotlight relative will-change-transform [transform-style:preserve-3d] transition-shadow duration-500 hover:shadow-[var(--shadow-card-hover)]", glass && "glass", className)}
     >
       {children}
     </div>

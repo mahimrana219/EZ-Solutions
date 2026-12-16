@@ -27,7 +27,7 @@ export default function SolutionsPage() {
             <a
               key={s.slug}
               href={`#${s.slug}`}
-              className="rounded-full border border-line bg-white/[0.03] px-4 py-2 text-sm text-ink/70 transition-colors hover:border-accent hover:text-ink"
+              className="rounded-full border border-line bg-ink/[0.03] px-4 py-2 text-sm text-ink/70 transition-colors hover:border-accent hover:text-ink"
             >
               <span className="mr-2 text-accent-bright">{s.num}</span>
               {s.title}
@@ -47,7 +47,7 @@ export default function SolutionsPage() {
             <span id={s.slug} className="sr-only" />
             <div className={clsx("relative min-h-[16rem] lg:min-h-[24rem]", i % 2 && "lg:order-2")}>
               <Image src={s.image} alt={s.title} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover opacity-75" />
-              <div aria-hidden className="absolute inset-0 bg-[linear-gradient(140deg,transparent_50%,rgb(212_31_66/0.35))]" />
+              <div aria-hidden className="absolute inset-0 bg-[linear-gradient(140deg,transparent_50%,rgb(221_231_255/0.9))]" />
             </div>
             <div className="relative z-10 flex flex-col justify-center p-8 md:p-12">
               <span className="font-display text-sm text-accent-bright">{s.num} / 09</span>

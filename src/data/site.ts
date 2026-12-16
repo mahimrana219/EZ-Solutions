@@ -26,7 +26,7 @@ export const nav: { links: NavLink[]; cta: Cta } = {
 
 export const hero = {
   eyebrow: "EST. 2019 · LOS ANGELES, USA",
-  lines: ["One ERP.", "All Industries.", "Seamlessly Connected."],
+  lines: ["One ERP.", "All Industries.", "Seamlessly", "Connected."],
   description: [
     { text: "A SaaS company bringing tremendous value with " },
     { text: "one-of-a-kind software", bold: true },

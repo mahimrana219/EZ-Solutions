@@ -75,7 +75,7 @@ function CursorInner() {
     <div aria-hidden className="pointer-events-none fixed inset-0 z-[300]">
       <div
         ref={ring}
-        className="fixed left-0 top-0 flex size-9 items-center justify-center rounded-full border border-white/45"
+        className="fixed left-0 top-0 flex size-9 items-center justify-center rounded-full border border-ink/45"
       >
         <span ref={label} className="text-[0.32rem] font-semibold uppercase tracking-[0.2em] text-white opacity-0" />
       </div>

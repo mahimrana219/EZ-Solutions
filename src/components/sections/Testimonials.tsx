@@ -21,7 +21,7 @@ export function Testimonials() {
 
   return (
     <div className="relative flex min-h-[100svh] items-center overflow-hidden py-28">
-      <div aria-hidden className="pointer-events-none absolute right-[-10%] top-1/2 size-[70vw] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(212_31_66/0.14),transparent)]" />
+      <div aria-hidden className="pointer-events-none absolute right-[-10%] top-1/2 size-[70vw] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(221_231_255/0.9),transparent)]" />
       <div className="container-x relative grid items-center gap-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <SectionHeader id="testimonials-title" eyebrow={testimonialsSection.label} title={testimonialsSection.heading} />
@@ -31,7 +31,7 @@ export function Testimonials() {
                 type="button"
                 onClick={() => go(-1)}
                 aria-label="Previous testimonial"
-                className="grid size-12 place-items-center rounded-full border border-white/15 transition-colors hover:border-accent hover:bg-accent"
+                className="grid size-12 place-items-center rounded-full border border-ink/15 transition-colors hover:border-accent hover:bg-accent"
               >
                 <ArrowLeft className="size-4" aria-hidden />
               </button>
@@ -39,7 +39,7 @@ export function Testimonials() {
                 type="button"
                 onClick={() => go(1)}
                 aria-label="Next testimonial"
-                className="grid size-12 place-items-center rounded-full border border-white/15 transition-colors hover:border-accent hover:bg-accent"
+                className="grid size-12 place-items-center rounded-full border border-ink/15 transition-colors hover:border-accent hover:bg-accent"
               >
                 <ArrowRight className="size-4" aria-hidden />
               </button>

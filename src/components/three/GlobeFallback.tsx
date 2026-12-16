@@ -44,16 +44,16 @@ export function GlobeFallback({ className }: { className?: string }) {
     <svg viewBox="0 0 600 600" className={className} aria-hidden>
       <defs>
         <radialGradient id="gf-body" cx="40%" cy="35%" r="70%">
-          <stop offset="0%" stopColor="#151821" />
-          <stop offset="70%" stopColor="#0a0b10" />
-          <stop offset="100%" stopColor="#d41f42" stopOpacity="0.55" />
+          <stop offset="0%" stopColor="#ffffff" />
+          <stop offset="72%" stopColor="#eef0f4" />
+          <stop offset="100%" stopColor="#cbd5e1" stopOpacity="0.8" />
         </radialGradient>
         <radialGradient id="gf-halo" r="50%">
-          <stop offset="62%" stopColor="#d41f42" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="#d41f42" stopOpacity="0" />
+          <stop offset="62%" stopColor="#e2e8f0" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="#e2e8f0" stopOpacity="0" />
         </radialGradient>
         <pattern id="gf-dots" width="9" height="9" patternUnits="userSpaceOnUse">
-          <circle cx="4.5" cy="4.5" r="1" fill="#b7bcc8" fillOpacity="0.35" />
+          <circle cx="4.5" cy="4.5" r="1" fill="#7c8799" fillOpacity="0.45" />
         </pattern>
         <clipPath id="gf-clip">
           <circle cx="300" cy="300" r="220" />
@@ -64,19 +64,19 @@ export function GlobeFallback({ className }: { className?: string }) {
       <g clipPath="url(#gf-clip)">
         <rect className="gf-drift" x="-300" y="80" width="1200" height="440" fill="url(#gf-dots)" />
         {[60, 120, 180].map((ry) => (
-          <ellipse key={ry} cx="300" cy="300" rx="220" ry={ry} fill="none" stroke="#fff" strokeOpacity="0.05" />
+          <ellipse key={ry} cx="300" cy="300" rx="220" ry={ry} fill="none" stroke="#0f172a" strokeOpacity="0.06" />
         ))}
         {[60, 130, 200].map((rx) => (
-          <ellipse key={rx} cx="300" cy="300" rx={rx} ry="220" fill="none" stroke="#fff" strokeOpacity="0.05" />
+          <ellipse key={rx} cx="300" cy="300" rx={rx} ry="220" fill="none" stroke="#0f172a" strokeOpacity="0.06" />
         ))}
       </g>
       <g fill="none" strokeLinecap="round">
         {arcs.map(([a, b, l], i) => (
           <g key={i}>
-            <path d={arcPath(a, b, l)} stroke="#d41f42" strokeOpacity="0.28" strokeWidth="1" />
+            <path d={arcPath(a, b, l)} stroke="#94a3b8" strokeOpacity="0.55" strokeWidth="1" />
             <path
               d={arcPath(a, b, l)}
-              stroke="#ffd2da"
+              stroke="#e11d48"
               strokeWidth="1.6"
               pathLength={100}
               strokeDasharray="14 86"
@@ -92,12 +92,12 @@ export function GlobeFallback({ className }: { className?: string }) {
             cx={x}
             cy={y}
             r={hub ? 13 : 8}
-            fill="#ff3d5c"
-            fillOpacity="0.25"
+            fill="#94a3b8"
+            fillOpacity="0.22"
             className="gf-pulse"
             style={{ animationDelay: `${i * 0.21}s`, transformOrigin: `${x}px ${y}px` }}
           />
-          <circle cx={x} cy={y} r={hub ? 3.6 : 2.2} fill={hub ? "#fff" : "#ff8fa3"} />
+          <circle cx={x} cy={y} r={hub ? 3.6 : 2.2} fill={hub ? "#b0153a" : "#e11d48"} />
         </g>
       ))}
       <style>{`
