@@ -16,6 +16,7 @@ export const nav: { links: NavLink[]; cta: Cta } = {
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
     { label: "Solutions", href: "/solutions" },
+    { label: "Portfolio", href: "/portfolio" },
     { label: "Pricing", href: "/pricing" },
     { label: "Blog", href: "/blog" },
     { label: "Contact", href: "/contact" },
