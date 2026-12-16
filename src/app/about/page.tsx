@@ -64,7 +64,7 @@ export default function AboutPage() {
       <div className="border-t border-line bg-bg-elevated">
         <WhyUs />
       </div>
-      <Process allowHorizontal={false} />
+      <Process />
       <div className="border-t border-line bg-bg-elevated">
         <PlatformDepth />
       </div>

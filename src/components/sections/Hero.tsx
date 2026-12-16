@@ -5,7 +5,8 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { hero } from "@/data/site";
 import { useMotionTier } from "@/lib/device";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { heroScroll } from "@/lib/scroll-store";
 import { GlobeFallback } from "@/components/three/GlobeFallback";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { Marquee } from "@/components/ui/Marquee";
@@ -16,7 +17,7 @@ export function Hero() {
   const tier = useMotionTier();
   const [load3D, setLoad3D] = useState(false);
   const [ready, setReady] = useState(false);
-  const content = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLDivElement>(null);
 
   // Lazy-load the WebGL globe after the page is idle (keeps LCP fast)
   useEffect(() => {
@@ -33,16 +34,17 @@ export function Hero() {
     return () => window.clearTimeout(id);
   }, [tier]);
 
-  // Copy drifts up & fades as the next panel pushes in
+  // Feed hero scroll progress (natural scroll, no pinning) to the globe's zoom/dissolve
   useGSAP(
     () => {
-      if (tier !== "full" || !content.current) return;
-      gsap.to(content.current, {
-        yPercent: -14,
-        opacity: 0,
-        ease: "none",
-        scrollTrigger: { start: 0, end: () => window.innerHeight * 0.9, scrub: true },
+      if (tier !== "full" || !root.current) return;
+      ScrollTrigger.create({
+        trigger: root.current,
+        start: "top top",
+        end: "bottom top",
+        onUpdate: (self) => heroScroll.set(self.progress),
       });
+      return () => heroScroll.set(0);
     },
     { dependencies: [tier], revertOnUpdate: true },
   );
@@ -51,7 +53,7 @@ export function Hero() {
   let wordIndex = 0;
 
   return (
-    <div className="relative flex min-h-[100svh] flex-col overflow-hidden">
+    <div ref={root} className="relative flex min-h-[100svh] flex-col overflow-hidden">
       {/* ambient glows */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute -right-[20%] top-[-10%] size-[80vw] max-w-[1200px] rounded-full bg-[radial-gradient(closest-side,rgb(212_31_66/0.22),transparent)]" />
@@ -79,7 +81,6 @@ export function Hero() {
       </div>
 
       <div
-        ref={content}
         className="container-x relative z-10 flex flex-1 flex-col justify-end pb-10 pt-[calc(var(--nav-h)+6rem)] md:pb-14"
       >
         <p className="eyebrow fade-up" style={{ "--d": "0.05s" } as CSSProperties}>
