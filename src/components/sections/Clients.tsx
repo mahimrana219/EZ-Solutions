@@ -1,16 +1,46 @@
-import { BriefcaseMedical, Truck } from "lucide-react";
-import { clients, clientsSection } from "@/data/testimonials";
+import Image from "next/image";
+import { clientsSection } from "@/data/testimonials";
+import { portfolio, type PortfolioItem } from "@/data/portfolio";
 import { heroStats } from "@/data/site";
 import { Counter } from "@/components/ui/Counter";
 import { Marquee } from "@/components/ui/Marquee";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "./SectionHeader";
 
-const ICONS = { medical: BriefcaseMedical, freight: Truck } as const;
+/** Below this many real logos the strip is a static centred row (no repeating loop). */
+const MIN_LOGOS_FOR_MARQUEE = 6;
 
-/** Real client logos on the live site don't match their names (see brand-notes.md), so names are set as wordmarks for now. */
+/** Real logo in a white tile with a soft red glow, or the client's name as a wordmark. Never a fake icon. */
+function ClientMark({ c, i }: { c: PortfolioItem; i: number }) {
+  if (!c.logo) {
+    return (
+      <span className="font-display text-[clamp(1.25rem,2.2vw,1.9rem)] font-semibold tracking-[-0.03em] text-ink/55 transition-colors duration-500 group-hover:text-ink">
+        {c.name}
+      </span>
+    );
+  }
+  return (
+    <span className="client-badge relative grid h-16 w-40 shrink-0 place-items-center">
+      <span
+        aria-hidden
+        className="client-badge__glow absolute -inset-4 rounded-full bg-[radial-gradient(closest-side,rgb(225_29_72/0.22),transparent)]"
+        style={{ animationDelay: `${(i % 2) * -1.6}s` }}
+      />
+      <span className="relative grid h-16 w-40 place-items-center rounded-2xl bg-white px-4 shadow-[0_0_0_1px_rgb(212_31_66/0.14),0_0_0_6px_rgb(212_31_66/0.04),0_10px_28px_-10px_rgb(212_31_66/0.45)]">
+        <Image
+          src={c.logo}
+          alt={`${c.name} logo`}
+          width={160}
+          height={64}
+          className="max-h-10 w-auto max-w-full object-contain grayscale transition-[filter] duration-500 group-hover:grayscale-0"
+        />
+      </span>
+    </span>
+  );
+}
+
 export function Clients() {
-  const loop = [...clients, ...clients, ...clients];
+  const logoCount = portfolio.filter((c) => c.logo).length;
   return (
     <div className="relative flex min-h-[100svh] flex-col justify-center gap-16 py-28 md:gap-24">
       <div className="container-x">
@@ -18,24 +48,23 @@ export function Clients() {
       </div>
 
       <div className="border-y border-line py-3">
-        <Marquee duration={30} hoverTimeScale={0.15}>
-          {loop.map((c, i) => (
-            <span key={i} className="group flex items-center gap-5 px-[clamp(2rem,5vw,5rem)] py-8">
-              <span aria-hidden className="client-badge relative grid size-14 shrink-0 place-items-center">
-                <span className="client-badge__glow absolute -inset-4 rounded-full bg-[radial-gradient(closest-side,rgb(225_29_72/0.32),transparent)]" style={{ animationDelay: `${(i % 2) * -1.6}s` }} />
-                <span className="relative grid size-14 place-items-center rounded-2xl bg-white text-accent shadow-[0_0_0_1px_rgb(212_31_66/0.18),0_0_0_6px_rgb(212_31_66/0.05),0_10px_28px_-8px_rgb(212_31_66/0.5)] transition-colors duration-500 group-hover:bg-accent group-hover:text-white">
-                  {(() => {
-                    const Icon = ICONS[c.icon];
-                    return <Icon className="size-6" strokeWidth={1.75} />;
-                  })()}
-                </span>
+        {logoCount >= MIN_LOGOS_FOR_MARQUEE ? (
+          <Marquee duration={30} hoverTimeScale={0.15}>
+            {[...portfolio, ...portfolio].map((c, i) => (
+              <span key={i} className="group flex items-center px-[clamp(2rem,4vw,4rem)] py-8">
+                <ClientMark c={c} i={i} />
               </span>
-              <span className="font-display text-[clamp(1.4rem,2.6vw,2.4rem)] font-semibold tracking-[-0.03em] text-ink/60 transition-colors duration-500 group-hover:text-ink">
-                {c.name}
-              </span>
-            </span>
-          ))}
-        </Marquee>
+            ))}
+          </Marquee>
+        ) : (
+          <ul className="container-x flex flex-wrap items-center justify-center gap-x-[clamp(2rem,5vw,4.5rem)] gap-y-6 py-8">
+            {portfolio.map((c, i) => (
+              <li key={c.slug} className="group flex items-center">
+                <ClientMark c={c} i={i} />
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       <div className="container-x">

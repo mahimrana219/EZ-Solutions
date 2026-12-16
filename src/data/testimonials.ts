@@ -1,4 +1,4 @@
-import type { Client, Testimonial } from "./types";
+import type { Testimonial } from "./types";
 
 export const testimonialsSection = {
   label: "Client Testimonials",
@@ -16,13 +16,3 @@ export const clientsSection = {
   label: "Our Clients",
   heading: "Trusted by growing brands and operators",
 };
-
-/**
- * Exactly as listed on the live CMS. The logo files do NOT match the names
- * (Harbor Medical Supply = soda-can art, Atlas Freight Group = "Sparkling Jewelry Inc." logo),
- * and the third entry is a placeholder. Needs real logos before launch.
- */
-export const clients: Client[] = [
-  { name: "Harbor Medical Supply", logo: "/clients/harbor-medical-supply.jpg", icon: "medical", needsReview: true },
-  { name: "Atlas Freight Group", logo: "/clients/atlas-freight-group.webp", icon: "freight", needsReview: true },
-];
