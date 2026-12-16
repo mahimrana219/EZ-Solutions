@@ -56,6 +56,16 @@ export const heroStats: Stat[] = [
   { value: 2019, label: "Founded" },
 ];
 
+/** Home stats strip: client-confirmed figures only. */
+export const companyStats: (Stat & { icon: "clients" | "products" | "industries" | "years" | "locations" | "languages"; note?: string })[] = [
+  { value: 24, suffix: "+", label: "Happy Clients", icon: "clients" },
+  { value: 4, label: "SaaS Products", icon: "products" },
+  { value: 8, label: "Industries Served", icon: "industries" },
+  { value: 7, suffix: "+", label: "Years in Business", icon: "years", note: "Since 2019" },
+  { value: 4, label: "US Locations", icon: "locations" },
+  { value: 9, label: "Languages Supported", icon: "languages", note: "EZ Gems & Jewels platform" },
+];
+
 /**
  * Counter block from the live CMS (renders as 0 on the live site before animation).
  * NOTE: CMS says 25+ Happy Clients here vs 24+ in the hero — confirm with the client.

@@ -1,11 +1,25 @@
 import Image from "next/image";
 import { clientsSection } from "@/data/testimonials";
 import { portfolio, type PortfolioItem } from "@/data/portfolio";
-import { heroStats } from "@/data/site";
-import { Counter } from "@/components/ui/Counter";
+import { CalendarCheck, Factory, Languages, MapPin, Package, Users, type LucideIcon } from "lucide-react";
+import { companyStats } from "@/data/site";
+import { MAP, MAP_HEIGHT, landDotsPath } from "@/components/map/geo";
+import { StatCounter } from "@/components/ui/StatCounter";
 import { Marquee } from "@/components/ui/Marquee";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "./SectionHeader";
+
+const STAT_ICONS: Record<(typeof companyStats)[number]["icon"], LucideIcon> = {
+  clients: Users,
+  products: Package,
+  industries: Factory,
+  years: CalendarCheck,
+  locations: MapPin,
+  languages: Languages,
+};
+
+/** Coarse (4°) dot grid: a light background texture, much smaller than the hero map. */
+const STATS_MAP = landDotsPath(4);
 
 /** Below this many real logos the strip is a static centred row (no repeating loop). */
 const MIN_LOGOS_FOR_MARQUEE = 6;
@@ -70,16 +84,30 @@ export function Clients() {
       </div>
 
       <div className="container-x">
-        <dl className="grid grid-cols-3 gap-2 sm:gap-4">
-          {heroStats.map((s, i) => (
-            <Reveal key={s.label} index={i} className="glass rounded-2xl p-3.5 sm:rounded-3xl sm:p-6 md:p-8">
-              <dt className="text-[0.6rem] leading-tight font-medium tracking-[0.08em] text-subtle uppercase sm:eyebrow">{s.label}</dt>
-              <dd className="mt-2 font-display text-[clamp(1.6rem,5vw,4.25rem)] sm:mt-4 font-semibold leading-none tracking-[-0.05em]">
-                <Counter value={s.value} suffix={s.suffix} from={s.value > 1000 ? 1990 : 0} className="text-gradient" />
-              </dd>
-            </Reveal>
-          ))}
-        </dl>
+        <div className="relative overflow-hidden rounded-[1.75rem] border border-line bg-white shadow-[var(--shadow-card)]">
+          {/* faint dotted world map behind the stats */}
+          <svg aria-hidden viewBox={`0 0 ${MAP.width} ${MAP_HEIGHT}`} preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.22]">
+            <path d={STATS_MAP} fill="none" stroke="#c9cfd9" strokeWidth="4" strokeLinecap="round" />
+          </svg>
+          {/* thin dividers: every cell draws its right/bottom border; the -1px margin hides the outer edges */}
+          <ul aria-label="EZ Solutions in numbers" className="relative -mb-px -mr-px grid grid-cols-2 lg:grid-cols-3">
+            {companyStats.map((s, i) => {
+              const Icon = STAT_ICONS[s.icon];
+              return (
+                <Reveal as="li" key={s.label} index={i} className="flex flex-col items-center border-b border-r border-line px-3 py-7 text-center sm:px-6 sm:py-9">
+                  <span aria-hidden className="grid size-11 place-items-center rounded-full bg-accent/[0.08] text-accent ring-1 ring-accent/15 sm:size-12">
+                    <Icon className="size-5" />
+                  </span>
+                  <p className="mt-4 font-display text-[clamp(2.4rem,6vw,3.75rem)] font-semibold leading-none tracking-[-0.04em]">
+                    <StatCounter value={s.value} suffix={s.suffix} textClassName="text-accent-gradient" />
+                  </p>
+                  <p className="mt-2 text-sm font-medium text-ink sm:text-[0.95rem]">{s.label}</p>
+                  {s.note && <p className="mt-0.5 text-xs text-subtle">{s.note}</p>}
+                </Reveal>
+              );
+            })}
+          </ul>
+        </div>
       </div>
     </div>
   );

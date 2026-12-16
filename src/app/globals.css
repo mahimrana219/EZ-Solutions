@@ -261,6 +261,8 @@ body {
 @media (max-width: 767px) {
   .route-node { --size: 18px; }
   .route-node--final { --size: 24px; }
+  /* phones: no floating "empty" checkpoints at the screen edge; each one appears once the line reaches it */
+  .route-node[data-placed="true"][data-reached="false"] { opacity: 0; }
 }
 .route-node__dot {
   position: absolute;
@@ -300,6 +302,9 @@ body {
   background: var(--color-accent);
   transform-origin: 50% 0;
   will-change: transform;
+}
+@media (max-width: 767px) {
+  .route-dot { display: none; } /* the drawn line already shows progress on phones */
 }
 .route-dot {
   width: 0;
@@ -473,4 +478,13 @@ html.has-cursor select {
   .process-step__fill {
     transition: none;
   }
+}
+
+/* Stats strip: "+" pops in after the count-up */
+.stat-suffix[data-state="hidden"] { opacity: 0; transform: scale(0.4); }
+.stat-suffix[data-state="pop"] { animation: stat-pop 0.45s var(--ease-out-expo) both; }
+@keyframes stat-pop {
+  0% { opacity: 0; transform: scale(0.4); }
+  60% { opacity: 1; transform: scale(1.25); }
+  100% { opacity: 1; transform: scale(1); }
 }
