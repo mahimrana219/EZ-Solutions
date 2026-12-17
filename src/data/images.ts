@@ -1,5 +1,5 @@
 /** Licensed stock photos (Pexels, free licence). Sources listed in CREDITS.md. */
-export type StockImageKey = "jewellery" | "cpg" | "medical" | "supply-chain";
+export type StockImageKey = "jewellery" | "cpg" | "medical" | "supply-chain" | "integration" | "analytics";
 
 export type StockImage = { src: string; width: number; height: number; alt: string; blurDataURL: string; source: string };
 
@@ -35,5 +35,21 @@ export const stockImages: Record<StockImageKey, StockImage> = {
     alt: "Stacked red shipping containers",
     blurDataURL: "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAQCdASoQAAoAA4BaJbACdADDlgHsAAD5bGXwSNhQuoHlqlLc+5YebsFvnrv2aiSwwvK8yk/LOO7jOvu9EPe4oZs911SH9PfzbkXSp9+1Pys81wrhLAAA",
     source: "https://www.pexels.com/photo/13443134/",
+  },
+  "integration": {
+    src: "/images/products/integration.webp",
+    width: 1488,
+    height: 930,
+    alt: "Red network cable with an RJ45 plug next to a black cable",
+    blurDataURL: "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoQAAoAA4BaJYwC7ADL5abEgAAA+XmiWzC58kEmzyvqpWeK9lPWEaAh7lSU59gX0qZd2olTuw/7x9320kPvF+oJsn8f0mx8AGNzRfXbgAA=",
+    source: "https://www.pexels.com/photo/4779730/",
+  },
+  "analytics": {
+    src: "/images/products/dashboard.webp",
+    width: 1040,
+    height: 780,
+    alt: "Laptop screen showing an analytics dashboard with charts and a world map",
+    blurDataURL: "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAwAgCdASoQAAwAA4BaJYwCsADHo5HkdUnUwAD+8lcTvGxO4DMFkFoH5//E99YbEMlNcUjW6nXY+9skn7fiN1r61aJb3VFNyfOY48k7ni2ZAhtrQYAAAA==",
+    source: "https://www.pexels.com/photo/577210/",
   },
 };

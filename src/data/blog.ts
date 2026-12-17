@@ -47,6 +47,7 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "platform-integrations-seamless-workflows",
+    cover: "integration",
     title: "Platform Integrations That Make Work Seamlessly Possible",
     excerpt: "Your ERP should connect with the tools you already use. We break down how API integrations reduce manual work across logistics, e-commerce, and more.",
     category: "Integration", date: "2026-05-15", readTime: "4 min read",

@@ -5,8 +5,10 @@ Product and blog photos are from [Pexels](https://www.pexels.com) and used under
 | File | Used for | Source |
 |---|---|---|
 | `public/images/products/jewellery.webp` | EZ Gems & Jewels card | https://www.pexels.com/photo/5737315/ |
-| `public/images/products/cpg.webp` | EZ Velocity CPG card, CPG / food & beverage blog covers, About platform section | https://www.pexels.com/photo/8877378/ |
+| `public/images/products/cpg.webp` | EZ Velocity CPG card, CPG / food & beverage blog covers, About "Industry modules" | https://www.pexels.com/photo/8877378/ |
 | `public/images/products/medical.webp` | Diagnouza card | https://www.pexels.com/photo/5149759/ |
-| `public/images/products/supply-chain.webp` | Raw 2 Real card, supply chain blog cover, About platform section | https://www.pexels.com/photo/13443134/ (cropped to leave out container branding) |
+| `public/images/products/supply-chain.webp` | Raw 2 Real card, supply chain blog cover, About "End-to-end visibility" | https://www.pexels.com/photo/13443134/ (cropped to leave out container branding) |
+| `public/images/products/integration.webp` | Platform integrations blog cover, About "Built for integration" | https://www.pexels.com/photo/4779730/ (cropped to leave out device branding) |
+| `public/images/products/dashboard.webp` | Home "Platform" section, About values tile | https://www.pexels.com/photo/577210/ (cropped to the charts, leaving out the browser address bar) |
 
 Client logos and website screenshots in `public/clients/` belong to their respective owners and are shown as portfolio work.

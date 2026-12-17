@@ -4,7 +4,7 @@ import { about, heroStats } from "@/data/site";
 import { Counter } from "@/components/ui/Counter";
 import { Reveal } from "@/components/ui/Reveal";
 import { TiltCard } from "@/components/ui/TiltCard";
-import { DashboardMockup } from "@/components/ui/DashboardMockup";
+import { StockPhoto } from "@/components/ui/StockPhoto";
 import { PageHero } from "@/components/sections/PageHero";
 import { WhyUs } from "@/components/sections/WhyUs";
 import { Process } from "@/components/sections/Process";
@@ -43,8 +43,8 @@ export default function AboutPage() {
               );
             })}
           </div>
-          <Reveal index={2} className="relative grid min-h-[22rem] place-items-center overflow-hidden rounded-3xl border border-line bg-bg-soft p-5 sm:p-8 lg:col-span-5">
-            <DashboardMockup className="w-full max-w-md" />
+          <Reveal index={2} className="flex min-h-[22rem] overflow-hidden rounded-3xl border border-line lg:col-span-5">
+            <StockPhoto image="analytics" className="flex-1" sizes="(min-width: 1024px) 40vw, 100vw" />
           </Reveal>
         </div>
 

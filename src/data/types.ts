@@ -44,8 +44,8 @@ export interface PlatformHighlight {
   title: string;
   description: string;
   bullets: string[];
-  /** A stock photo, or the CSS dashboard mockup. */
-  visual: StockImageKey | "dashboard";
+  /** Stock photo shown beside the text. */
+  visual: StockImageKey;
 }
 
 export interface Testimonial {

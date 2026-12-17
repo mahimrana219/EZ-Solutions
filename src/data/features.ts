@@ -56,7 +56,7 @@ export const platform = {
       title: "Built for integration with your existing tools",
       description: "EZ Solutions connects with e-commerce platforms, accounting software, shipping carriers, and vendor portals. No more manual exports or duplicate data entry across disconnected systems.",
       bullets: ["REST API access", "Pre-built connectors", "Custom workflow automation"],
-      visual: "dashboard",
+      visual: "integration",
     },
     {
       title: "Industry modules for specialized operations",

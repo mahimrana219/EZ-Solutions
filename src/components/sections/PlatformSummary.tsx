@@ -2,7 +2,7 @@ import { Cable, Layers, ScanSearch } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { SectionHeader } from "./SectionHeader";
-import { DashboardMockup } from "@/components/ui/DashboardMockup";
+import { StockPhoto } from "@/components/ui/StockPhoto";
 
 const POINTS = [
   { icon: ScanSearch, title: "End-to-end visibility", line: "Procurement, warehouse and delivery in one dashboard." },
@@ -37,7 +37,9 @@ export function PlatformSummary() {
           </Reveal>
         </div>
         <Reveal index={2}>
-          <DashboardMockup />
+          <div className="rounded-[1.75rem] border border-line bg-white p-2 shadow-[var(--shadow-card)]">
+            <StockPhoto image="analytics" className="aspect-[4/3] rounded-[1.35rem]" sizes="(min-width: 1024px) 45vw, 100vw" />
+          </div>
         </Reveal>
       </div>
     </div>
