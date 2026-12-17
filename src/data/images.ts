@@ -1,5 +1,5 @@
 /** Licensed stock photos (Pexels, free licence). Sources listed in CREDITS.md. */
-export type StockImageKey = "jewellery" | "cpg" | "medical" | "supply-chain" | "integration" | "analytics";
+export type StockImageKey = "jewellery" | "cpg" | "medical" | "supply-chain" | "integration" | "analytics" | "procurement" | "spreadsheets" | "food-production";
 
 export type StockImage = { src: string; width: number; height: number; alt: string; blurDataURL: string; source: string };
 
@@ -51,5 +51,29 @@ export const stockImages: Record<StockImageKey, StockImage> = {
     alt: "Laptop screen showing an analytics dashboard with charts and a world map",
     blurDataURL: "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAwAgCdASoQAAwAA4BaJYwCsADHo5HkdUnUwAD+8lcTvGxO4DMFkFoH5//E99YbEMlNcUjW6nXY+9skn7fiN1r61aJb3VFNyfOY48k7ni2ZAhtrQYAAAA==",
     source: "https://www.pexels.com/photo/577210/",
+  },
+  "procurement": {
+    src: "/images/products/procurement.webp",
+    width: 1600,
+    height: 1200,
+    alt: "Hand pointing at the line items of an invoice on a clipboard",
+    blurDataURL: "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoQAAwAA4BaJbACdAEesFcJXAAA/gkpt03hhi4qmUu2g6WFSnhul75+hyzh7ErdQm87OT3tfZAFu+lse5GeqGZJjTXwbNIE+9zTwDTfDgAAAA==",
+    source: "https://www.pexels.com/photo/7688187/",
+  },
+  "spreadsheets": {
+    src: "/images/products/spreadsheets.webp",
+    width: 1600,
+    height: 1056,
+    alt: "Person working on a colour-coded spreadsheet on a laptop beside office binders",
+    blurDataURL: "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAwAgCdASoQAAsAA4BaJZgCdAYwnwJLMZ+kAAD8Iud2pgumI0+pWWqw25CMN2+XpRO8brHfwMM18DjZUR32akg4/GpIDnPc4ddtgihLWHL0Af38mUsSpNiU0pybGZXYInRhQAAA",
+    source: "https://www.pexels.com/photo/8296982/",
+  },
+  "food-production": {
+    src: "/images/products/food-production.webp",
+    width: 1600,
+    height: 828,
+    alt: "Workers sorting fresh fruit on conveyor belts in a packing facility",
+    blurDataURL: "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQAgCdASoQAAgAA4BaJbACdAEf1x/xCp0AAOItm45XGSv6F91rFzyzYcK/t5zz5UdDx6DpsfOkjtHsWYvVGrfV7glzPm7EODWPrXEpZE76BsC3zTLll5pytSaz/JHfsoqID1Kl6+AAAA==",
+    source: "https://www.pexels.com/photo/32578355/",
   },
 };

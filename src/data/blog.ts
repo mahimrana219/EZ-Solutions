@@ -61,6 +61,7 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "procurement-software-for-growing-businesses",
+    cover: "procurement",
     title: "Procurement Software for Growing Businesses",
     excerpt: "From vendor management to purchase orders, modern procurement modules help teams move faster with fewer errors and better spend visibility.",
     category: "Procurement", date: "2026-04-30", readTime: "5 min read",
@@ -74,7 +75,7 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "food-beverage-erp-challenges",
-    cover: "cpg",
+    cover: "food-production",
     title: "ERP Challenges in Food & Beverage — and How to Solve Them",
     excerpt: "Chill, frozen, and perishable operations need software built for compliance, traceability, and real-time inventory. Here's what to look for.",
     category: "Industries", date: "2026-04-12", readTime: "7 min read",
@@ -88,6 +89,7 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "saas-vs-spreadsheets",
+    cover: "spreadsheets",
     title: "SaaS vs. Spreadsheets: When It's Time to Upgrade",
     excerpt: "Spreadsheets work until they don't. Signs your business has outgrown manual processes — and how a unified ERP platform changes the game.",
     category: "SaaS", date: "2026-03-22", readTime: "4 min read",
