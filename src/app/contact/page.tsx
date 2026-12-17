@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogImage } from "@/lib/og";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { contact, footer } from "@/data/site";
 import { MagneticButton } from "@/components/ui/MagneticButton";
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   title: "Contact Us",
   description: contact.body,
   alternates: { canonical: "/contact" },
-  openGraph: { title: "Contact EZ Solutions", description: contact.body, url: "/contact" },
+  openGraph: { title: "Contact EZ Solutions", description: contact.body, url: "/contact", images: [ogImage] },
 };
 
 const details = [

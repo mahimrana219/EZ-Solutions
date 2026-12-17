@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogImage } from "@/lib/og";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, Plus, Rocket } from "lucide-react";
 import { digitalServices, getDigitalService, serviceSteps } from "@/data/services";
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
     title: service.title,
     description: service.intro,
     alternates: { canonical: `/services/${service.slug}` },
-    openGraph: { title: `${service.title} | EZ Solutions`, description: service.intro, url: `/services/${service.slug}` },
+    openGraph: { title: `${service.title} | EZ Solutions`, description: service.intro, url: `/services/${service.slug}`, images: [ogImage] },
   };
 }
 

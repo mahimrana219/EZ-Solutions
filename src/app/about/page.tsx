@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogImage } from "@/lib/og";
 import { BarChart3, Globe, ShieldCheck, Users } from "lucide-react";
 import { about, heroStats } from "@/data/site";
 import { Counter } from "@/components/ui/Counter";
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   title: "About Us",
   description: about.body,
   alternates: { canonical: "/about" },
-  openGraph: { title: "About EZ Solutions", description: about.heading, url: "/about" },
+  openGraph: { title: "About EZ Solutions", description: about.heading, url: "/about", images: [ogImage] },
 };
 
 const icons = [BarChart3, ShieldCheck, Globe, Users];

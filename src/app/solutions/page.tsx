@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogImage } from "@/lib/og";
 import clsx from "clsx";
 import { services, servicesSection } from "@/data/services";
 import { MagneticButton } from "@/components/ui/MagneticButton";
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   description:
     "Startup CPG, supply chain & logistics, warehousing, freight, e-commerce, integrations, analytics and industry modules — one unified ERP platform.",
   alternates: { canonical: "/solutions" },
-  openGraph: { title: "ERP Software Solutions & Services | EZ Solutions", url: "/solutions" },
+  openGraph: { title: "ERP Software Solutions & Services | EZ Solutions", url: "/solutions", images: [ogImage] },
 };
 
 export default function SolutionsPage() {

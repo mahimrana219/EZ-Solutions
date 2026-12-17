@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogImage } from "@/lib/og";
 import clsx from "clsx";
 import { Check, Sparkles } from "lucide-react";
 import { plans, pricingFaq, pricingModels, pricingPage } from "@/data/pricing";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   title: "Pricing",
   description: pricingPage.description,
   alternates: { canonical: "/pricing" },
-  openGraph: { title: "Pricing | EZ Solutions", description: pricingPage.description, url: "/pricing" },
+  openGraph: { title: "Pricing | EZ Solutions", description: pricingPage.description, url: "/pricing", images: [ogImage] },
 };
 
 export default function PricingPage() {

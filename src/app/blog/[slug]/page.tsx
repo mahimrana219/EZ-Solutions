@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogImage } from "@/lib/og";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { ArrowLeft } from "lucide-react";
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
     title: post.title,
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
-    openGraph: { type: "article", title: post.title, description: post.excerpt, publishedTime: post.date, url: `/blog/${post.slug}` },
+    openGraph: { type: "article", title: post.title, description: post.excerpt, publishedTime: post.date, url: `/blog/${post.slug}`, images: [ogImage] },
   };
 }
 

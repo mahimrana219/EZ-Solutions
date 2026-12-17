@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogImage } from "@/lib/og";
 import { ArrowUpRight } from "lucide-react";
 import { blogPage, posts } from "@/data/blog";
 import { formatDate } from "@/lib/format";
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title: "Blog",
   description: blogPage.description,
   alternates: { canonical: "/blog" },
-  openGraph: { title: "Blog | EZ Solutions", description: blogPage.description, url: "/blog" },
+  openGraph: { title: "Blog | EZ Solutions", description: blogPage.description, url: "/blog", images: [ogImage] },
 };
 
 export default function BlogPage() {

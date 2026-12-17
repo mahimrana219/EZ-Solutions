@@ -19,8 +19,14 @@ const satoshi = localFont({
   display: "swap",
 });
 
+// Link previews (WhatsApp, LinkedIn, X) need absolute image URLs on the domain actually serving
+// the site. On Vercel this is the production domain (the custom domain once one is added).
+const baseUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : site.url;
+
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(baseUrl),
   title: { default: `${site.name} — ${site.title}`, template: `%s | ${site.name}` },
   description: site.description,
   applicationName: site.name,
