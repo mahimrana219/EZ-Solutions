@@ -25,43 +25,61 @@ export function SplitText({ children, as: Tag = "h2", className, by = "words", d
 
       let played = false;
       let tween: gsap.core.Tween | undefined;
+      let play: IntersectionObserver | undefined;
 
-      GSAPSplitText.create(el, {
-        type: "lines,words",
-        mask: "lines",
-        linesClass: "split-line",
-        autoSplit: true,
-        onSplit(self) {
-          const targets = by === "lines" ? self.lines : self.words;
-          tween = gsap.fromTo(
-            targets,
-            { yPercent: 115, rotate: by === "words" ? 3 : 0 },
-            {
-              yPercent: 0,
-              rotate: 0,
-              duration: by === "lines" ? 1.2 : 1.05,
-              ease: "expo.out",
-              stagger: by === "lines" ? 0.1 : 0.04,
-              delay,
-              paused: !played,
-            },
-          );
-          if (played) tween.progress(1);
-          return tween;
-        },
-      });
+      // Splitting measures every line (forces layout), so only split a heading once it is
+      // about a screen away from the viewport, not for every heading on the page at load.
+      const split = () => {
+        GSAPSplitText.create(el, {
+          type: "lines,words",
+          mask: "lines",
+          linesClass: "split-line",
+          autoSplit: true,
+          onSplit(self) {
+            const targets = by === "lines" ? self.lines : self.words;
+            tween = gsap.fromTo(
+              targets,
+              { yPercent: 115, rotate: by === "words" ? 3 : 0 },
+              {
+                yPercent: 0,
+                rotate: 0,
+                duration: by === "lines" ? 1.2 : 1.05,
+                ease: "expo.out",
+                stagger: by === "lines" ? 0.1 : 0.04,
+                delay,
+                paused: !played,
+              },
+            );
+            if (played) tween.progress(1);
+            return tween;
+          },
+        });
 
-      const io = new IntersectionObserver(
+        play = new IntersectionObserver(
+          ([entry]) => {
+            if (!entry.isIntersecting) return;
+            played = true;
+            tween?.play();
+            play?.disconnect();
+          },
+          { rootMargin: "0px 0px -10% 0px" },
+        );
+        play.observe(el);
+      };
+
+      const near = new IntersectionObserver(
         ([entry]) => {
           if (!entry.isIntersecting) return;
-          played = true;
-          tween?.play();
-          io.disconnect();
+          near.disconnect();
+          split();
         },
-        { rootMargin: "0px 0px -10% 0px" },
+        { rootMargin: "0px 0px 100% 0px" },
       );
-      io.observe(el);
-      return () => io.disconnect();
+      near.observe(el);
+      return () => {
+        near.disconnect();
+        play?.disconnect();
+      };
     },
     { scope: ref },
   );

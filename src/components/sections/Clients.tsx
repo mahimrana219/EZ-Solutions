@@ -3,7 +3,6 @@ import { clientsSection } from "@/data/testimonials";
 import { portfolio, type PortfolioItem } from "@/data/portfolio";
 import { CalendarCheck, Factory, Languages, MapPin, Package, Users, type LucideIcon } from "lucide-react";
 import { companyStats } from "@/data/site";
-import { MAP, MAP_HEIGHT, landDotsPath } from "@/components/map/geo";
 import { StatCounter } from "@/components/ui/StatCounter";
 import { Marquee } from "@/components/ui/Marquee";
 import { Reveal } from "@/components/ui/Reveal";
@@ -19,7 +18,6 @@ const STAT_ICONS: Record<(typeof companyStats)[number]["icon"], LucideIcon> = {
 };
 
 /** Coarse (4°) dot grid: a light background texture, much smaller than the hero map. */
-const STATS_MAP = landDotsPath(4);
 
 /** Below this many real logos the strip is a static centred row (no repeating loop). */
 const MIN_LOGOS_FOR_MARQUEE = 6;
@@ -86,9 +84,7 @@ export function Clients() {
       <div className="container-x">
         <div className="relative overflow-hidden rounded-[1.75rem] border border-line bg-white shadow-[var(--shadow-card)]">
           {/* faint dotted world map behind the stats */}
-          <svg aria-hidden viewBox={`0 0 ${MAP.width} ${MAP_HEIGHT}`} preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.22]">
-            <path d={STATS_MAP} fill="none" stroke="#c9cfd9" strokeWidth="4" strokeLinecap="round" />
-          </svg>
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[url(/maps/land-dots-sparse.webp)] bg-cover bg-center opacity-[0.22]" />
           {/* thin dividers: every cell draws its right/bottom border; the -1px margin hides the outer edges */}
           <ul aria-label="EZ Solutions in numbers" className="relative -mb-px -mr-px grid grid-cols-2 lg:grid-cols-3">
             {companyStats.map((s, i) => {

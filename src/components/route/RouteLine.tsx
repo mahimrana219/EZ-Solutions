@@ -67,6 +67,9 @@ export function RouteLine() {
   const nodes = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
+    let dispose: (() => void) | undefined;
+    // Measuring the route is layout-heavy: do it once the browser is idle after load, not during hydration.
+    const init = () => {
     const ov = overlay.current;
     const root = ov?.parentElement;
     if (!ov || !root || !svg.current || !base.current || !reds.current || !dot.current || !fill.current) return;
@@ -164,7 +167,7 @@ export function RouteLine() {
       });
 
       // length ↔ y lookup table (y grows monotonically along the route)
-      const n = Math.min(2400, Math.max(200, Math.ceil(total / 6)));
+      const n = Math.min(1200, Math.max(200, Math.ceil(total / 12)));
       const lens = new Float32Array(n + 1);
       const xs = new Float32Array(n + 1);
       const ys = new Float32Array(n + 1);
@@ -282,7 +285,12 @@ export function RouteLine() {
 
     // Re-measure when anything above/inside the route changes size (debounced)
     let t = 0;
+    let first = true; // ResizeObserver always fires once on observe(): we just measured, so skip it
     const ro = new ResizeObserver(() => {
+      if (first) {
+        first = false;
+        return;
+      }
       window.clearTimeout(t);
       t = window.setTimeout(() => {
         build();
@@ -291,16 +299,27 @@ export function RouteLine() {
       }, 150);
     });
     ro.observe(root);
-    document.fonts?.ready.then(() => {
-      build();
-      update(proxy.p * root.offsetHeight);
-    });
+    if (document.fonts && document.fonts.status !== "loaded") {
+      document.fonts.ready.then(() => {
+        build();
+        update(proxy.p * root.offsetHeight);
+      });
+    }
 
-    return () => {
+    dispose = () => {
       ro.disconnect();
       window.clearTimeout(t);
       tween.scrollTrigger?.kill();
       tween.kill();
+    };
+    };
+
+    const idle = typeof window.requestIdleCallback === "function";
+    const handle = idle ? window.requestIdleCallback(init, { timeout: 1500 }) : window.setTimeout(init, 200);
+    return () => {
+      if (idle) window.cancelIdleCallback(handle);
+      else window.clearTimeout(handle);
+      dispose?.();
     };
   }, []);
 

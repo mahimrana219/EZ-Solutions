@@ -4,11 +4,10 @@ import clsx from "clsx";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { customerLocations } from "@/data/customer-locations";
 import { heroStats } from "@/data/site";
-import { MAP, MAP_HEIGHT, arcPath, landDotsPath, project } from "./geo";
+import { MAP, MAP_HEIGHT, arcPath, project } from "./geo";
 import { MarkerTooltip } from "./MarkerTooltip";
 
 // Built once per module load (server + client produce identical markup).
-const LAND = landDotsPath(2);
 const MARKERS = customerLocations.map((l) => ({ l, ...project(l.lat, l.lng) }));
 const ARCS = MARKERS.flatMap((a, i) =>
   MARKERS.slice(i + 1)
@@ -42,8 +41,9 @@ export function WorldMap({ className }: { className?: string }) {
   return (
     <div ref={root} id="hero-map" className={clsx("world-map relative", className)}>
       <div className="relative" style={{ aspectRatio: `${MAP.width} / ${MAP_HEIGHT}` }}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- pre-rendered WebP, already optimised */}
+        <img src="/maps/land-dots.webp" alt="" aria-hidden width={MAP.width} height={MAP_HEIGHT} fetchPriority="high" className="absolute inset-0 h-full w-full" />
         <svg viewBox={`0 0 ${MAP.width} ${MAP_HEIGHT}`} className="absolute inset-0 h-full w-full" aria-hidden>
-          <path d={LAND} fill="none" stroke="#b3bbc8" strokeWidth="3.6" strokeLinecap="round" />
           {ARCS.map((d, i) => (
             <g key={i} fill="none" strokeLinecap="round">
               <path d={d} stroke="#c5ccd6" strokeWidth="1.2" />

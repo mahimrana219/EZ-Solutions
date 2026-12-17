@@ -75,8 +75,8 @@ export function Hero() {
         {/* ── Right (below on mobile): animated world map + caption ── */}
         <aside
           aria-labelledby="map-title"
-          className="fade-up min-w-0 rounded-[1.75rem] border border-line bg-white/75 p-3 shadow-[var(--shadow-card)] sm:p-5"
-          style={{ "--d": "0.45s" } as CSSProperties}
+          className="rise-in min-w-0 rounded-[1.75rem] border border-line bg-white/75 p-3 shadow-[var(--shadow-card)] sm:p-5"
+          style={{ "--d": "0.15s" } as CSSProperties}
         >
           <WorldMap />
           <div className="mt-3 border-t border-line px-1 pt-3 text-center sm:mt-4 sm:pt-4 sm:text-left">

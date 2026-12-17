@@ -233,6 +233,14 @@ body {
 @keyframes fade-up {
   from { opacity: 0; transform: translate3d(0, 24px, 0); }
 }
+/* Like fade-up but never invisible: the hero map is the LCP element, so it must paint in the first frame. */
+.rise-in {
+  animation: rise-in 1.1s var(--ease-out-expo) backwards;
+  animation-delay: var(--d, 0s);
+}
+@keyframes rise-in {
+  from { transform: translate3d(0, 28px, 0) scale(0.985); }
+}
 
 /* ───────────── Hero world map ───────────── */
 .wm-pop {
@@ -400,6 +408,7 @@ html.has-cursor select {
   }
   .kinetic-word,
   .fade-up,
+  .rise-in,
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
