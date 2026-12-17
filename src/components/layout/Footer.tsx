@@ -111,8 +111,8 @@ export function Footer() {
       </div>
 
       {/* Oversized wordmark */}
-      <div aria-hidden className="pointer-events-none select-none overflow-hidden">
-        <p className="translate-y-[18%] whitespace-nowrap text-center font-display text-[14.5vw] font-bold leading-none tracking-[-0.06em] text-ink/[0.09]">
+      <div aria-hidden className="pointer-events-none select-none overflow-hidden pt-[7vw]">
+        <p className="origin-bottom translate-y-[14%] scale-y-[1.35] whitespace-nowrap text-center font-display text-[14.5vw] font-bold leading-none tracking-[-0.06em] text-transparent bg-clip-text bg-[linear-gradient(180deg,rgb(225_29_72/0.95)_0%,rgb(212_31_66/0.88)_40%,rgb(159_18_57/0.6)_75%,rgb(159_18_57/0.3)_100%)] [filter:drop-shadow(0_8px_36px_rgb(212_31_66/0.3))]">
           EZ SOLUTIONS
         </p>
       </div>

@@ -13,5 +13,11 @@ Product and blog photos are from [Pexels](https://www.pexels.com) and used under
 | `public/images/products/procurement.webp` | Procurement software blog cover | https://www.pexels.com/photo/7688187/ |
 | `public/images/products/spreadsheets.webp` | SaaS vs spreadsheets blog cover | https://www.pexels.com/photo/8296982/ (cropped to the laptop) |
 | `public/images/products/food-production.webp` | Food & beverage blog cover | https://www.pexels.com/photo/32578355/ (cropped to leave out machine branding) |
+| `public/images/services/website-v2.webp` | Website Development service page | https://www.pexels.com/photo/326512/ (cropped to the screen, leaving out the device logo and app menus) |
+| `public/images/services/custom-software-saas.webp` | Custom Software & SaaS service page | https://www.pexels.com/photo/7988080/ |
+| `public/images/services/ui-ux-design.webp` | UI/UX Design service page | https://www.pexels.com/photo/196645/ |
+| `public/images/services/social-media-management.webp` | Social Media Management service page | https://www.pexels.com/photo/7480538/ |
+| `public/images/services/video-editing.webp` | Video Editing service page | https://www.pexels.com/photo/31718971/ (cropped to the timeline, leaving out app icons) |
+| `public/images/services/seo-v2.webp` | SEO service page | https://www.pexels.com/photo/12813050/ |
 
 Client logos and website screenshots in `public/clients/` belong to their respective owners and are shown as portfolio work.

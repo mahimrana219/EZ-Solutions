@@ -77,3 +77,55 @@ export const stockImages: Record<StockImageKey, StockImage> = {
     source: "https://www.pexels.com/photo/32578355/",
   },
 };
+
+/** Hero photos of the service pages, keyed by service slug (Pexels, see CREDITS.md). */
+export const serviceImages: Record<string, StockImage> = {
+  "website-development": {
+    src: "/images/services/website-v2.webp",
+    width: 1220,
+    height: 750,
+    alt: "Website page layouts being designed on a large monitor",
+    blurDataURL: "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADQAQCdASoQAAoAA4BaJaQAApKItl0bQAD+reihPdyYPM88mg89zuA6hH5htHUI3fjqHsSQ3PQwVtNVRLh7zwhnnHY2Chvk4/oJtM2OlA7FwJporFdxHoUAAAA=",
+    source: "https://www.pexels.com/photo/326512/",
+  },
+  "custom-software-saas": {
+    src: "/images/services/custom-software-saas.webp",
+    width: 1600,
+    height: 1068,
+    alt: "Developer typing code at a desk in a bright, colourful office",
+    blurDataURL: "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAwAgCdASoQAAsAA4BaJYwC7AYrw4UPiThcAAD+8ItXs2Oa3yoIr+PCb/YZxdUhd4GqlvUmCv+vbC4mzLbQ2EdJ/67PhVo6k1f0pnHv3zVBsZX/Jc2K+CitPmBEMAYDzHtP7fBzBpU7PfroFPjFJ/JnPWw2QmrMe0AyoGUzAU4GAA==",
+    source: "https://www.pexels.com/photo/7988080/",
+  },
+  "ui-ux-design": {
+    src: "/images/services/ui-ux-design.webp",
+    width: 1600,
+    height: 1067,
+    alt: "Hand-drawn website wireframe sketches on paper",
+    blurDataURL: "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAADQAQCdASoQAAsAA4BaJaQAAudpbguAAAD+8dRlmIORC2ZpqEWhBwAA",
+    source: "https://www.pexels.com/photo/196645/",
+  },
+  "social-media-management": {
+    src: "/images/services/social-media-management.webp",
+    width: 1600,
+    height: 1066,
+    alt: "Creator recording a short video on a phone inside a ring light",
+    blurDataURL: "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAwAgCdASoQAAsAA4BaJZACdAYt9zcyuSk4aADdBLPO9DY6yj8dR6qBism36lQ0v1oaOhnHEyxsy97QpbMga2E/TS7yqcKoI+kho5cwcw6TJc4Rm35XPlJW467VwAAA",
+    source: "https://www.pexels.com/photo/7480538/",
+  },
+  "video-editing": {
+    src: "/images/services/video-editing.webp",
+    width: 1600,
+    height: 880,
+    alt: "Colourful video editing timeline on a monitor",
+    blurDataURL: "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAQCdASoQAAkAA4BaJYgCsAEN1WvYAAD+9rBIbleYcwl5m7Jfm4drZ1Jzut3DEYpe6qlXKLP1RUf0VUDu+Fu+jv11BFCMpyiwoxtVf7psUsH3usRp65oA",
+    source: "https://www.pexels.com/photo/31718971/",
+  },
+  "seo": {
+    src: "/images/services/seo-v2.webp",
+    width: 1400,
+    height: 942,
+    alt: "Wooden letter tiles spelling SEO on a table",
+    blurDataURL: "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQAgCdASoQAAsAA4BaJZwAD4zQ1zuK/pdgAP2/zbSZhC7Gpv5T5LDudHB851qAMOc6R9oCDMtDMQv6nw17UP1Zkmv/sgBc6pOpCSECRx0FilDbgJYhuwvheB4AAA==",
+    source: "https://www.pexels.com/photo/12813050/",
+  },
+};

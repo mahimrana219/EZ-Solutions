@@ -64,7 +64,7 @@ export default function SolutionsPage() {
       </section>
 
       <section id="digital-services" aria-labelledby="digital-services-title" className="scroll-mt-20 border-t border-line bg-bg-soft">
-        <DigitalServices onSolutions />
+        <DigitalServices />
       </section>
 
       <div className="border-t border-line bg-bg-elevated">

@@ -497,3 +497,25 @@ html.has-cursor select {
   60% { opacity: 1; transform: scale(1.25); }
   100% { opacity: 1; transform: scale(1); }
 }
+
+/* ── Service page signature visuals ── */
+.svc-float { animation: svc-float 5s ease-in-out infinite; }
+@keyframes svc-float { 50% { transform: translate3d(0, -8px, 0); } }
+.svc-blink { animation: svc-blink 1s steps(1) infinite; }
+@keyframes svc-blink { 50% { opacity: 0; } }
+.svc-playhead { animation: svc-playhead 6s linear infinite; }
+@keyframes svc-playhead { from { transform: translateX(0); } to { transform: translateX(100%); } }
+.svc-heart { opacity: 0; animation: svc-heart 3.3s ease-out infinite; }
+@keyframes svc-heart {
+  0% { opacity: 0; transform: translateY(0) scale(0.6); }
+  15% { opacity: 1; transform: translateY(-6px) scale(1); }
+  100% { opacity: 0; transform: translateY(-56px) scale(0.9); }
+}
+/* SEO: "Your business" climbs from third to first; the others step down */
+.svc-climb-up { animation: svc-climb-up 1.2s var(--ease-out-expo) 1.1s both; }
+@keyframes svc-climb-up { from { transform: translateY(6.5rem); } }
+.svc-climb-down { animation: svc-climb-down 1.2s var(--ease-out-expo) 1.1s both; }
+@keyframes svc-climb-down { from { transform: translateY(-3.25rem); } }
+@media (prefers-reduced-motion: reduce) {
+  .svc-float, .svc-blink, .svc-playhead, .svc-heart { animation: none; }
+}

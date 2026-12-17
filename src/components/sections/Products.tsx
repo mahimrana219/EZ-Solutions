@@ -17,7 +17,7 @@ function ProductCard({ p }: { p: Product }) {
   const Icon = ICONS[p.icon];
   const photo = stockImages[p.image];
   return (
-    <article className="card lift group flex h-full flex-col p-3 pb-6" aria-labelledby={`product-${p.slug}`}>
+    <article className="card lift group row-span-7 grid grid-rows-subgrid gap-y-0 p-3 pb-6" aria-labelledby={`product-${p.slug}`}>
       <div className="relative aspect-[16/10] overflow-hidden rounded-[1rem] bg-bg-soft shadow-[0_10px_28px_-14px_rgb(15_23_42/0.35)]">
         <Image
           src={photo.src}
@@ -51,14 +51,13 @@ function ProductCard({ p }: { p: Product }) {
         )}
       </div>
 
-      <div className="flex flex-1 flex-col px-3">
-      <h3 id={`product-${p.slug}`} className="mt-5 font-display text-xl font-semibold tracking-[-0.02em] text-ink">
+      <h3 id={`product-${p.slug}`} className="mt-5 px-3 font-display text-xl font-semibold tracking-[-0.02em] text-ink">
         {p.name}
       </h3>
-      <p className="mt-1 text-xs font-medium tracking-[0.12em] text-subtle uppercase">{p.industry}</p>
-      <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{p.description}</p>
+      <p className="mt-1 px-3 text-xs font-medium tracking-[0.12em] text-subtle uppercase">{p.industry}</p>
+      <p className="mt-3 px-3 text-[0.95rem] leading-relaxed text-muted">{p.description}</p>
 
-      <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={`${p.name} features`}>
+      <ul className="mt-4 flex flex-wrap content-start gap-1.5 px-3" aria-label={`${p.name} features`}>
         {p.chips.map((c) => (
           <li key={c} className="rounded-full bg-ink/[0.045] px-2.5 py-1 text-xs font-medium text-ink/75">
             {c}
@@ -66,7 +65,7 @@ function ProductCard({ p }: { p: Product }) {
         ))}
       </ul>
 
-      <div className="mt-auto flex flex-wrap gap-2 pt-6">
+      <div className="flex flex-wrap items-end gap-2 px-3 pt-6">
         {p.links.length > 0 ? (
           p.links.map((l) => (
             <MagneticButton
@@ -87,7 +86,6 @@ function ProductCard({ p }: { p: Product }) {
           </span>
         )}
       </div>
-      </div>
     </article>
   );
 }
@@ -101,7 +99,7 @@ export function Products() {
 
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {products.map((p, i) => (
-            <Reveal as="li" key={p.slug} index={i + 2} className="h-full">
+            <Reveal as="li" key={p.slug} index={i + 2} className="row-span-7 grid grid-rows-subgrid gap-y-0">
               <ProductCard p={p} />
             </Reveal>
           ))}
@@ -112,15 +110,15 @@ export function Products() {
           className="relative mt-8 overflow-hidden rounded-[1.75rem] border border-line bg-[radial-gradient(120%_140%_at_0%_0%,var(--color-mist),transparent_55%),radial-gradient(90%_120%_at_100%_100%,rgb(212_31_66/0.08),transparent_60%),#fff] p-7 shadow-[var(--shadow-card)] md:p-10"
         >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl">
+            <div className="max-w-xl">
               <p className="font-display text-[clamp(1.25rem,2.2vw,1.75rem)] font-semibold leading-tight tracking-[-0.02em] text-ink">{banner.title}</p>
               <p className="mt-2 text-base text-muted md:text-lg">{banner.body}</p>
             </div>
-            <div className="flex flex-wrap gap-3">
-              <MagneticButton href={banner.ctas[0].href} size="lg" arrow aria-label={`${banner.ctas[0].label} (opens in a new tab)`}>
+            <div className="flex flex-col gap-3 sm:flex-row lg:shrink-0">
+              <MagneticButton href={banner.ctas[0].href} size="lg" arrow className="sm:w-60 [&>*]:w-full" aria-label={`${banner.ctas[0].label} (opens in a new tab)`}>
                 {banner.ctas[0].label}
               </MagneticButton>
-              <MagneticButton href={banner.ctas[1].href} size="lg" variant="ghost">
+              <MagneticButton href={banner.ctas[1].href} size="lg" variant="ghost" className="sm:w-60 [&>*]:w-full">
                 {banner.ctas[1].label}
               </MagneticButton>
             </div>
