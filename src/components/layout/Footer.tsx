@@ -113,9 +113,9 @@ export function Footer() {
         </ul>
       </div>
 
-      {/* Oversized wordmark (brand colours: EZ Crimson → Signal Red) */}
+      {/* Oversized wordmark: solid EZ Crimson deepening downward */}
       <div aria-hidden className="pointer-events-none select-none overflow-hidden pt-[7vw]">
-        <p className="origin-bottom translate-y-[14%] scale-y-[1.35] whitespace-nowrap text-center font-display text-[14.5vw] font-bold leading-none tracking-[-0.06em] text-transparent bg-clip-text bg-[linear-gradient(180deg,rgb(224_48_59/0.95)_0%,rgb(179_18_31/0.88)_40%,rgb(179_18_31/0.6)_75%,rgb(179_18_31/0.3)_100%)] [filter:drop-shadow(0_8px_36px_rgb(179_18_31/0.3))]">
+        <p className="origin-bottom translate-y-[14%] scale-y-[1.35] whitespace-nowrap text-center font-display text-[14.5vw] font-bold leading-none tracking-[-0.06em] text-transparent bg-clip-text bg-[linear-gradient(180deg,#b3121f_0%,#9a0f1a_45%,#7d0c15_80%,rgb(125_12_21/0.85)_100%)] [filter:drop-shadow(0_10px_30px_rgb(125_12_21/0.35))]">
           EZ SOLUTIONS
         </p>
       </div>
