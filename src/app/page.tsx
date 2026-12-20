@@ -10,6 +10,7 @@ import { Insights } from "@/components/sections/Insights";
 import { PlatformSummary } from "@/components/sections/PlatformSummary";
 import { Portfolio } from "@/components/sections/Portfolio";
 import { Process } from "@/components/sections/Process";
+import { Team } from "@/components/sections/Team";
 import { Products } from "@/components/sections/Products";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { RouteLine } from "@/components/route/RouteLine";
@@ -64,6 +65,9 @@ export default function Home() {
         <Section id="process" labelledBy="process-title" soft>
           <Process routed />
         </Section>
+        <div className="bg-bg-soft">
+          <Team />
+        </div>
         <Section id="platform" labelledBy="platform-title">
           <PlatformSummary />
         </Section>

@@ -20,8 +20,8 @@ export function Footer() {
         aria-hidden
         className="pointer-events-none absolute -bottom-1/2 left-1/2 h-[80%] w-[120%] -translate-x-1/2 rounded-[100%] bg-[radial-gradient(closest-side,rgb(236_236_238/0.9),transparent)]"
       />
-      <div className="container-x relative grid gap-14 py-20 md:grid-cols-12 md:py-24">
-        <div className="md:col-span-4">
+      <div className="container-x relative grid gap-x-10 gap-y-14 py-20 md:grid-cols-2 md:py-24 xl:grid-cols-[minmax(0,1.15fr)_auto_auto_minmax(0,1fr)] xl:gap-x-14">
+        <div>
           <Logo />
           <p className="mt-6 max-w-sm text-muted">{footer.tagline}</p>
           <ul className="mt-8 space-y-2 text-sm text-ink/80">
@@ -38,18 +38,19 @@ export function Footer() {
           </p>
         </div>
 
-        <nav aria-label="Services" className="md:col-span-3">
+        <nav aria-label="Services">
           <h2 className="eyebrow mb-5">{footer.servicesHeading}</h2>
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
+          {/* two columns sized to their longest label, so no service name breaks onto two lines */}
+          <ul className="grid grid-cols-1 gap-x-10 gap-y-3 text-sm sm:grid-cols-[repeat(2,max-content)] md:grid-cols-1 lg:grid-cols-[repeat(2,max-content)]">
             {footer.services.map((l) => (
-              <li key={l.label}>
+              <li key={l.label} className="whitespace-nowrap">
                 <SmartLink href={l.href} className="text-ink/70 transition-colors hover:text-ink">{l.label}</SmartLink>
               </li>
             ))}
           </ul>
         </nav>
 
-        <nav aria-label="Company" className="md:col-span-2">
+        <nav aria-label="Company">
           <h2 className="eyebrow mb-5">{footer.companyHeading}</h2>
           <ul className="space-y-3 text-sm">
             {footer.company.map((l) => (
@@ -60,7 +61,7 @@ export function Footer() {
           </ul>
         </nav>
 
-        <div className="md:col-span-3">
+        <div>
           <h2 className="eyebrow mb-5">{footer.newsletter.title}</h2>
           <p className="text-sm text-muted">{footer.newsletter.description}</p>
           <form onSubmit={onSubmit} className="glass mt-5 flex items-center gap-2 rounded-full p-1 pl-5">
