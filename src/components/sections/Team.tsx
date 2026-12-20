@@ -1,9 +1,11 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { team, teamSection } from "@/data/team";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "./SectionHeader";
 
-/** Team grid: 3 × 2 on desktop, photo in a crimson ring, role, short line and focus tags. */
+/** Team grid: 3 × 2 on desktop, photo in a crimson ring, role, short line and focus tags.
+ * A crimson light runs around each card border on a loop (.team-card in globals.css). */
 export function Team() {
   return (
     <section id="team" aria-labelledby="team-title" className="container-x scroll-mt-20 py-24 md:py-28">
@@ -18,7 +20,9 @@ export function Team() {
 
       <ul className="mx-auto mt-14 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {team.map((m, i) => (
-          <Reveal as="li" key={m.name} index={i % 3} className="group card relative flex h-full flex-col items-center p-7 text-center transition-shadow duration-300 hover:shadow-[var(--shadow-card-hover)]">
+          <Reveal as="li" key={m.name} index={i % 3} className="team-card group card relative flex h-full flex-col items-center p-7 text-center transition-shadow duration-300 hover:shadow-[var(--shadow-card-hover)]"
+            style={{ "--team-i": i } as CSSProperties}
+          >
             <span aria-hidden className="absolute top-5 right-6 font-display text-xs font-semibold tracking-[0.15em] text-subtle">
               {String(i + 1).padStart(2, "0")}
             </span>

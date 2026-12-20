@@ -55,6 +55,6 @@ export const team: TeamMember[] = [
     role: "Designer & Editor",
     bio: "Crafts marketing and product experiences on the live site, and edits the visuals and content behind them.",
     tags: ["Designing", "Editing"],
-    photo: "/images/team/mahim.webp",
+    photo: "/images/team/mahim-v2.webp",
   },
 ];

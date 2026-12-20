@@ -494,6 +494,27 @@ html.has-cursor select {
   box-shadow: 0 0 0 7px rgb(224 48 59 / 0.16), 0 0 34px 2px rgb(224 48 59 / 0.55);
 }
 .process--dark .process-step__track { background: rgb(255 255 255 / 0.1); }
+/* after step 04: the line continues to the end of the row and finishes in a glowing dot */
+.process-step__track--end,
+.process-step__end { display: none; }
+@media (min-width: 64rem) {
+  .process-step__track--end { display: block; width: calc(100% - 3rem); }
+  .process-step__end {
+    display: block;
+    position: absolute;
+    right: -5px;
+    top: 19px;
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.2);
+    transition: background-color 0.45s calc(var(--step-delay) + 0.5s), box-shadow 0.45s calc(var(--step-delay) + 0.5s);
+  }
+  .process--dark .process-step[data-reached="true"] .process-step__end {
+    background: var(--color-accent-bright);
+    box-shadow: 0 0 0 5px rgb(224 48 59 / 0.18), 0 0 18px 2px rgb(224 48 59 / 0.7);
+  }
+}
 .process--dark .process-step__fill {
   background: linear-gradient(90deg, var(--color-accent), var(--color-accent-bright));
   box-shadow: 0 0 12px rgb(224 48 59 / 0.7);
@@ -580,4 +601,31 @@ a:focus-visible > .logo .logo-dot {
 }
 @media (prefers-reduced-motion: reduce) {
   .logo-dot, .logo:hover .logo-dot, a:hover > .logo .logo-dot, .logo-mark--loop .logo-dot, .logo-mark--soft .logo-dot { animation: none; }
+}
+
+/* Team cards: a crimson light travels around the border on a loop, each card offset in time */
+@property --team-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.team-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--team-angle), transparent 0deg 250deg, rgb(224 48 59 / 0.15) 280deg, var(--color-accent-bright) 330deg, var(--color-accent) 350deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: team-border 4.5s linear infinite;
+  animation-delay: calc(var(--team-i, 0) * -0.75s);
+  pointer-events: none;
+}
+@keyframes team-border {
+  to { --team-angle: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .team-card::before { animation: none; background: rgb(179 18 31 / 0.18); }
 }

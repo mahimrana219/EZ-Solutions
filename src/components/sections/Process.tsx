@@ -69,11 +69,11 @@ export function Process({ routed = false }: { routed?: boolean }) {
                 className="process-step relative grid grid-cols-[3rem_minmax(0,1fr)] gap-x-5 lg:flex lg:flex-col"
                 style={{ "--i": i } as CSSProperties}
               >
-                {i < steps.length - 1 && (
-                  <span aria-hidden className="process-step__track">
-                    <span className="process-step__fill" />
-                  </span>
-                )}
+                {/* connector to the next step; after the last step it runs on to the row's end (desktop) */}
+                <span aria-hidden className={i < steps.length - 1 ? "process-step__track" : "process-step__track process-step__track--end"}>
+                  <span className="process-step__fill" />
+                </span>
+                {i === steps.length - 1 && <span aria-hidden className="process-step__end" />}
                 <span aria-hidden className="process-step__marker relative z-10 grid size-12 place-items-center rounded-full font-display text-sm font-semibold">
                   {s.step}
                 </span>

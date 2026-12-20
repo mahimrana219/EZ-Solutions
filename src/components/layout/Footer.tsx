@@ -1,12 +1,19 @@
 "use client";
 
-import { ArrowRight, Check, Headset } from "lucide-react";
+import { ArrowRight, Check, Headset, Mail, MapPin, Phone } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { contact, footer, site } from "@/data/site";
 import { Logo } from "@/components/ui/Logo";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 
+const heading = "mb-6 text-xs font-semibold tracking-[0.28em] text-white/45 uppercase";
+const link = "text-[0.95rem] text-white/70 transition-colors hover:text-white";
+
+/**
+ * Dark footer (Night #141416), one idea per row:
+ * 1. brand + newsletter · 2. services / company / contact · 3. legal + social · 4. oversized wordmark
+ */
 export function Footer() {
   const [sent, setSent] = useState(false);
   const onSubmit = (e: FormEvent) => {
@@ -15,85 +22,101 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-bg">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -bottom-1/2 left-1/2 h-[80%] w-[120%] -translate-x-1/2 rounded-[100%] bg-[radial-gradient(closest-side,rgb(236_236_238/0.9),transparent)]"
-      />
-      <div className="container-x relative grid gap-x-10 gap-y-14 py-20 md:grid-cols-2 md:py-24 xl:grid-cols-[minmax(0,1.15fr)_auto_auto_minmax(0,1fr)] xl:gap-x-14">
+    <footer className="relative isolate overflow-hidden bg-[#141416] text-[#f4f4f5]">
+      <div aria-hidden className="pointer-events-none absolute -top-48 left-1/2 -z-10 h-96 w-[70%] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(224_48_59/0.14),transparent)]" />
+
+      {/* Row 1: brand + newsletter */}
+      <div className="container-x grid gap-10 pt-20 pb-14 md:pt-24 lg:grid-cols-2 lg:items-end">
         <div>
-          <Logo />
-          <p className="mt-6 max-w-sm text-muted">{footer.tagline}</p>
-          <ul className="mt-8 space-y-2 text-sm text-ink/80">
-            <li>
-              <a className="hover:text-accent-bright" href={`mailto:${contact.email}`}>{contact.email}</a>
-            </li>
-            <li>
-              <a className="hover:text-accent-bright" href={contact.phoneHref}>{contact.phone}</a>
-            </li>
-            <li className="text-muted">{contact.address}</li>
-          </ul>
-          <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent/10 px-3.5 py-2 text-xs font-semibold tracking-[0.12em] text-accent uppercase">
-            <Headset className="size-4" aria-hidden /> {footer.support}
-          </p>
+          <Logo tone="dark" />
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-white/60">{footer.tagline}</p>
         </div>
-
-        <nav aria-label="Services">
-          <h2 className="eyebrow mb-5">{footer.servicesHeading}</h2>
-          {/* two columns sized to their longest label, so no service name breaks onto two lines */}
-          <ul className="grid grid-cols-1 gap-x-10 gap-y-3 text-sm sm:grid-cols-[repeat(2,max-content)] md:grid-cols-1 lg:grid-cols-[repeat(2,max-content)]">
-            {footer.services.map((l) => (
-              <li key={l.label} className="whitespace-nowrap">
-                <SmartLink href={l.href} className="text-ink/70 transition-colors hover:text-ink">{l.label}</SmartLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <nav aria-label="Company">
-          <h2 className="eyebrow mb-5">{footer.companyHeading}</h2>
-          <ul className="space-y-3 text-sm">
-            {footer.company.map((l) => (
-              <li key={l.label}>
-                <SmartLink href={l.href} className="text-ink/70 transition-colors hover:text-ink">{l.label}</SmartLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div>
-          <h2 className="eyebrow mb-5">{footer.newsletter.title}</h2>
-          <p className="text-sm text-muted">{footer.newsletter.description}</p>
-          <form onSubmit={onSubmit} className="glass mt-5 flex items-center gap-2 rounded-full p-1 pl-5">
+        <div className="lg:justify-self-end lg:w-full lg:max-w-md">
+          <h2 className={heading}>{footer.newsletter.title}</h2>
+          <p className="-mt-3 text-sm text-white/55">{footer.newsletter.description}</p>
+          <form onSubmit={onSubmit} className="mt-5 flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] p-1 pl-5 focus-within:border-accent-bright/60">
             <label htmlFor="newsletter-email" className="sr-only">Email address</label>
             <input
               id="newsletter-email"
               type="email"
               required
               placeholder={footer.newsletter.placeholder}
-              className="relative z-10 h-11 min-w-0 flex-1 bg-transparent text-sm text-ink placeholder:text-subtle focus:outline-none"
+              className="h-11 min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-white/35 focus:outline-none"
             />
             <button
               type="submit"
               aria-label={footer.newsletter.button}
-              className="relative z-10 grid size-11 shrink-0 place-items-center rounded-full bg-accent text-white transition-colors hover:bg-accent-hover"
+              className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-white transition-colors hover:bg-accent-bright"
             >
               {sent ? <Check className="size-4" aria-hidden /> : <ArrowRight className="size-4" aria-hidden />}
             </button>
           </form>
-          <p className="mt-3 text-xs text-subtle" aria-live="polite">
+          <p className="mt-3 text-xs text-white/40" aria-live="polite">
             {sent ? "Thanks — you're on the list." : footer.newsletter.note}
           </p>
         </div>
       </div>
 
-      <div className="container-x relative flex flex-col gap-6 border-t border-line py-8 text-xs text-subtle md:flex-row md:items-center md:justify-between">
+      {/* Row 2: services · company · contact */}
+      <div className="container-x">
+        <div className="grid gap-12 border-y border-white/10 py-14 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-16">
+          <nav aria-label="Services" className="sm:col-span-2 lg:col-span-1">
+            <h2 className={heading}>{footer.servicesHeading}</h2>
+            <ul className="grid gap-x-10 gap-y-3.5 sm:grid-cols-2">
+              {footer.services.map((l) => (
+                <li key={l.label}>
+                  <SmartLink href={l.href} className={link}>{l.label}</SmartLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Company">
+            <h2 className={heading}>{footer.companyHeading}</h2>
+            <ul className="space-y-3.5">
+              {footer.company.map((l) => (
+                <li key={l.label}>
+                  <SmartLink href={l.href} className={link}>{l.label}</SmartLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div>
+            <h2 className={heading}>Contact</h2>
+            <ul className="space-y-4 text-[0.95rem] text-white/70">
+              <li>
+                <a className="flex items-start gap-3 transition-colors hover:text-white" href={`mailto:${contact.email}`}>
+                  <Mail className="mt-0.5 size-4 shrink-0 text-accent-bright" aria-hidden />
+                  {contact.email}
+                </a>
+              </li>
+              <li>
+                <a className="flex items-start gap-3 transition-colors hover:text-white" href={contact.phoneHref}>
+                  <Phone className="mt-0.5 size-4 shrink-0 text-accent-bright" aria-hidden />
+                  {contact.phone}
+                </a>
+              </li>
+              <li className="flex items-start gap-3">
+                <MapPin className="mt-0.5 size-4 shrink-0 text-accent-bright" aria-hidden />
+                {contact.address}
+              </li>
+            </ul>
+            <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-accent-bright/30 bg-accent-bright/10 px-3.5 py-2 text-xs font-semibold tracking-[0.12em] text-accent-bright uppercase">
+              <Headset className="size-4" aria-hidden /> {footer.support}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Row 3: legal + social */}
+      <div className="container-x flex flex-col gap-6 py-8 text-xs text-white/45 md:flex-row md:items-center md:justify-between">
         <p>
           © {site.copyrightYear} {footer.copyright}
           {footer.legal.map((l) => (
             <span key={l.href}>
               {" · "}
-              <SmartLink href={l.href} className="hover:text-ink">{l.label}</SmartLink>
+              <SmartLink href={l.href} className="hover:text-white">{l.label}</SmartLink>
             </span>
           ))}
         </p>
@@ -105,7 +128,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="grid size-11 place-items-center rounded-full bg-ink/[0.05] text-ink/70 transition-colors hover:bg-accent hover:text-white"
+                className="grid size-11 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-white/70 transition-colors hover:border-accent hover:bg-accent hover:text-white"
               >
                 <SocialIcon name={s.label} />
               </a>
@@ -114,11 +137,29 @@ export function Footer() {
         </ul>
       </div>
 
-      {/* Oversized wordmark: solid EZ Crimson deepening downward */}
-      <div aria-hidden className="pointer-events-none select-none overflow-hidden pt-[7vw]">
-        <p className="origin-bottom translate-y-[14%] scale-y-[1.35] whitespace-nowrap text-center font-display text-[14.5vw] font-bold leading-none tracking-[-0.06em] text-transparent bg-clip-text bg-[linear-gradient(180deg,#b3121f_0%,#9a0f1a_45%,#7d0c15_80%,rgb(125_12_21/0.85)_100%)] [filter:drop-shadow(0_10px_30px_rgb(125_12_21/0.35))]">
-          EZ SOLUTIONS
-        </p>
+      {/* Row 4: oversized wordmark. SVG textLength makes it span the width exactly, so no letter is ever cut. */}
+      <div aria-hidden className="pointer-events-none select-none px-[clamp(0.5rem,1.5vw,1.5rem)] pt-4">
+        <svg viewBox="0 0 1200 200" className="block h-auto w-full translate-y-[8%]">
+          <defs>
+            <linearGradient id="footer-wordmark" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#e0303b" />
+              <stop offset="0.5" stopColor="#b3121f" />
+              <stop offset="1" stopColor="#b3121f" stopOpacity="0.2" />
+            </linearGradient>
+          </defs>
+          <text
+            x="600"
+            y="200"
+            textAnchor="middle"
+            textLength="1196"
+            lengthAdjust="spacingAndGlyphs"
+            transform="matrix(1 0 0 1.3 0 -60)"
+            fill="url(#footer-wordmark)"
+            style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 200 }}
+          >
+            EZ SOLUTIONS
+          </text>
+        </svg>
       </div>
     </footer>
   );
