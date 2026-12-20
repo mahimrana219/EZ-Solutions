@@ -7,7 +7,9 @@ import { Logo } from "@/components/ui/Logo";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 
-const heading = "mb-6 text-xs font-semibold tracking-[0.28em] text-white/45 uppercase";
+// column headings: white, larger, with a short crimson bar so they stand apart from the links
+const heading =
+  "mb-6 flex items-center gap-3 font-display text-base font-bold tracking-[0.2em] text-white uppercase before:h-5 before:w-1 before:rounded-full before:bg-accent-bright before:content-['']";
 const link = "text-[0.95rem] text-white/70 transition-colors hover:text-white";
 
 /**
