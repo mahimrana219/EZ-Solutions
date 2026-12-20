@@ -4,7 +4,7 @@ import { team, teamSection } from "@/data/team";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "./SectionHeader";
 
-/** Team grid: 3 × 2 on desktop, photo in a crimson ring, role, short line and focus tags.
+/** Team grid: rows of 4 on desktop (last row centred), photo in a crimson ring, role, short line and focus tags.
  * A crimson light runs around each card border on a loop (.team-card in globals.css). */
 export function Team() {
   return (
@@ -18,9 +18,10 @@ export function Team() {
         </Reveal>
       </SectionHeader>
 
-      <ul className="mx-auto mt-14 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {/* wrapping rows (4 + 3 on desktop), the last row centred */}
+      <ul className="mx-auto mt-14 flex max-w-7xl flex-wrap justify-center gap-5">
         {team.map((m, i) => (
-          <Reveal as="li" key={m.name} index={i % 3} className="team-card group card relative flex h-full flex-col items-center p-7 text-center transition-shadow duration-300 hover:shadow-[var(--shadow-card-hover)]"
+          <Reveal as="li" key={m.name} index={i % 3} className="team-card group card relative flex w-full flex-col sm:w-[calc(50%-0.625rem)] lg:w-[calc(25%-0.9375rem)] items-center p-7 text-center transition-shadow duration-300 hover:shadow-[var(--shadow-card-hover)]"
             style={{ "--team-i": i } as CSSProperties}
           >
             <span aria-hidden className="absolute top-5 right-6 font-display text-xs font-semibold tracking-[0.15em] text-subtle">

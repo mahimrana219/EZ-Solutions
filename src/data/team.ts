@@ -11,7 +11,7 @@ export interface TeamMember {
 export const teamSection = {
   label: "Our Team",
   heading: "The people behind EZ Solutions",
-  body: "Leadership, logistics, engineering, quality assurance and design: one team building a connected platform for growing businesses.",
+  body: "Leadership, logistics, engineering, quality assurance, design and marketing: one team building a connected platform for growing businesses.",
 };
 
 export const team: TeamMember[] = [
@@ -56,5 +56,12 @@ export const team: TeamMember[] = [
     bio: "Crafts marketing and product experiences on the live site, and edits the visuals and content behind them.",
     tags: ["Designing", "Editing"],
     photo: "/images/team/mahim-v2.webp",
+  },
+  {
+    name: "Areeb Ahmed",
+    role: "Social Media Manager & SEO",
+    bio: "Runs our social channels and search visibility, so the right businesses find EZ Solutions online.",
+    tags: ["Social media", "SEO"],
+    photo: "/images/team/areeb.webp",
   },
 ];
