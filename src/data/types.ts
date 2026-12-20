@@ -59,34 +59,6 @@ export interface FaqItem {
   answer: string;
 }
 
-export interface PricingPlan {
-  id: string;
-  name: string;
-  badge: string;
-  description: string;
-  price: string;
-  period: string;
-  highlighted?: boolean;
-  features: string[];
-  cta: Cta;
-  ctaSecondary?: Cta;
-}
-
-export interface PricingModel {
-  id: string;
-  badge: string;
-  name: string;
-  description: string;
-  basePrice: string;
-  basePeriod: string;
-  extraLabel: string;
-  extraPrice: string;
-  note: string;
-  features: string[];
-  cta: Cta;
-  ctaSecondary?: Cta;
-}
-
 export interface BlogPost {
   slug: string;
   title: string;

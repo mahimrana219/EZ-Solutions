@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
-import localFont from "next/font/local";
+import { Montserrat } from "next/font/google";
 import { site } from "@/data/site";
 import { SmoothScroll } from "@/lib/lenis";
 import { RevealBatch } from "@/lib/reveal";
@@ -10,14 +9,8 @@ import { PageTransition } from "@/components/layout/PageTransition";
 import { Cursor } from "@/components/ui/Cursor";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-
-const satoshi = localFont({
-  src: "./fonts/Satoshi-Variable.woff2",
-  variable: "--font-satoshi",
-  weight: "300 900",
-  display: "swap",
-});
+// Brand typeface (brand guidelines p.06): Montserrat for everything — 300/400/500/600/700.
+const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat", display: "swap" });
 
 // Link previews (WhatsApp, LinkedIn, X) need absolute image URLs on the domain actually serving
 // the site. On Vercel this is the production domain (the custom domain once one is added).
@@ -49,7 +42,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fafaf8",
+  themeColor: "#f7f7f8",
   colorScheme: "dark",
 };
 
@@ -62,12 +55,12 @@ const orgJsonLd = {
   foundingDate: "2019",
   email: "info@ez-solutions.co",
   telephone: "+1 424 321 6945",
-  address: { "@type": "PostalAddress", addressLocality: "Simi Valley", postalCode: "93065", addressCountry: "US" },
+  address: { "@type": "PostalAddress", streetAddress: "550 S Hill St", addressLocality: "Los Angeles", addressRegion: "CA", postalCode: "90013", addressCountry: "US" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${satoshi.variable} antialiased`}>
+    <html lang="en" className={`${montserrat.variable} antialiased`}>
       <body>
         <script
           type="application/ld+json"

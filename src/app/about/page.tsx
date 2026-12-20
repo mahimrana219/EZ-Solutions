@@ -53,7 +53,7 @@ export default function AboutPage() {
           {heroStats.map((s, i) => (
             <Reveal key={s.label} index={i} className="glass rounded-3xl p-8">
               <dt className="eyebrow">{s.label}</dt>
-              <dd className="mt-5 font-display text-[clamp(2.75rem,6vw,3.75rem)] font-semibold tracking-[-0.05em]">
+              <dd className="mt-5 font-display text-[clamp(2.75rem,6vw,3.75rem)] font-semibold tracking-[-0.03em]">
                 <Counter value={s.value} suffix={s.suffix} from={s.value > 1000 ? 1990 : 0} className="text-gradient" />
               </dd>
             </Reveal>

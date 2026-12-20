@@ -18,7 +18,7 @@ function ProductCard({ p }: { p: Product }) {
   const photo = stockImages[p.image];
   return (
     <article className="card lift group row-span-7 grid grid-rows-subgrid gap-y-0 p-3 pb-6" aria-labelledby={`product-${p.slug}`}>
-      <div className="relative aspect-[16/10] overflow-hidden rounded-[1rem] bg-bg-soft shadow-[0_10px_28px_-14px_rgb(15_23_42/0.35)]">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-[1rem] bg-bg-soft shadow-[0_10px_28px_-14px_rgb(28_28_30/0.35)]">
         <Image
           src={photo.src}
           alt={photo.alt}
@@ -30,7 +30,7 @@ function ProductCard({ p }: { p: Product }) {
         />
       </div>
       <div className="relative z-10 -mt-7 flex items-start px-3">
-        <span className="grid h-14 w-36 shrink-0 place-items-center rounded-2xl bg-white px-3 ring-1 ring-ink/[0.08] shadow-[0_1px_2px_rgb(15_23_42/0.05)] transition-shadow duration-500 group-hover:shadow-[0_0_0_5px_rgb(212_31_66/0.06),0_8px_22px_-10px_rgb(212_31_66/0.4)]">
+        <span className="grid h-14 w-36 shrink-0 place-items-center rounded-2xl bg-white px-3 ring-1 ring-ink/[0.08] shadow-[0_1px_2px_rgb(28_28_30/0.05)] transition-shadow duration-500 group-hover:shadow-[0_0_0_5px_rgb(179_18_31/0.06),0_8px_22px_-10px_rgb(179_18_31/0.4)]">
           {p.logo ? (
             <Image
               src={p.logo.src}
@@ -45,7 +45,7 @@ function ProductCard({ p }: { p: Product }) {
           )}
         </span>
         {p.comingSoon && (
-          <span className="absolute -top-3 right-5 rounded-full border border-accent/25 bg-[#fdf1f4] px-2.5 py-1 text-[0.68rem] font-semibold tracking-[0.12em] text-accent uppercase">
+          <span className="absolute -top-3 right-5 rounded-full border border-accent/25 bg-[#fbeeef] px-2.5 py-1 text-[0.68rem] font-semibold tracking-[0.12em] text-accent uppercase">
             Coming soon
           </span>
         )}
@@ -107,7 +107,7 @@ export function Products() {
 
         <Reveal
           index={6}
-          className="relative mt-8 overflow-hidden rounded-[1.75rem] border border-line bg-[radial-gradient(120%_140%_at_0%_0%,var(--color-mist),transparent_55%),radial-gradient(90%_120%_at_100%_100%,rgb(212_31_66/0.08),transparent_60%),#fff] p-7 shadow-[var(--shadow-card)] md:p-10"
+          className="relative mt-8 overflow-hidden rounded-[1.75rem] border border-line bg-[radial-gradient(120%_140%_at_0%_0%,var(--color-mist),transparent_55%),radial-gradient(90%_120%_at_100%_100%,rgb(179_18_31/0.08),transparent_60%),#fff] p-7 shadow-[var(--shadow-card)] md:p-10"
         >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-xl">

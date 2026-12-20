@@ -28,7 +28,7 @@ export const posts: BlogPost[] = [
       "An ERP built for CPG startups connects procurement, warehousing, distribution, and e-commerce in one place. That means fewer manual handoffs, fewer costly errors, and real-time visibility from your first SKU to national rollout.",
       "EZ Solutions helps startup CPG brands implement software that grows with them — so you can compete with larger players without building a logistics or IT department from scratch.",
     ],
-    cta: { label: "Explore Startup Offer", href: "/startup" },
+    cta: { label: "Start Free Trial", href: "https://ez-solutions.co/trial/signup" },
     ctaSecondary: { label: "More articles", href: "/blog" },
   },
   {
@@ -43,7 +43,7 @@ export const posts: BlogPost[] = [
       "With EZ Solutions, optimization becomes a continuous process: analytics highlight trends, integrations keep data flowing, and teams spend less time reconciling spreadsheets.",
     ],
     cta: { label: "Start Free Trial", href: "https://ez-solutions.co/trial/signup" },
-    ctaSecondary: { label: "View Pricing", href: "/pricing" },
+    ctaSecondary: { label: "Schedule a Demo", href: "/schedule-demo" },
   },
   {
     slug: "platform-integrations-seamless-workflows",
@@ -57,7 +57,7 @@ export const posts: BlogPost[] = [
       "EZ Solutions focuses on seamless integration so your team works in one connected workflow instead of jumping between disconnected systems.",
     ],
     cta: { label: "Contact Us", href: "/contact" },
-    ctaSecondary: { label: "Schedule a Demo", href: "/contact#contact-form" },
+    ctaSecondary: { label: "Schedule a Demo", href: "/schedule-demo" },
   },
   {
     slug: "procurement-software-for-growing-businesses",
@@ -70,7 +70,7 @@ export const posts: BlogPost[] = [
       "Procurement software centralizes vendor onboarding, purchase orders, approvals, and spend tracking. Teams gain visibility into who they're buying from, what they're paying, and where savings opportunities exist.",
       "EZ Solutions procurement modules integrate with inventory and finance so purchasing decisions align with real stock levels and budget goals.",
     ],
-    cta: { label: "View Pricing", href: "/pricing" },
+    cta: { label: "Schedule a Demo", href: "/schedule-demo" },
     ctaSecondary: { label: "Start Free Trial", href: "https://ez-solutions.co/trial/signup" },
   },
   {

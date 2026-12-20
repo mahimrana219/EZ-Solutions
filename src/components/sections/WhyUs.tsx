@@ -9,7 +9,7 @@ const icons = [Rocket, Plug, LineChart, Cloud, ShieldCheck, Layers];
 export function WhyUs() {
   return (
     <div className="relative flex min-h-[100svh] flex-col justify-center py-28">
-      <div aria-hidden className="pointer-events-none absolute right-0 top-0 h-[60%] w-[60%] bg-[radial-gradient(closest-side,rgb(221_231_255/0.9),transparent)]" />
+      <div aria-hidden className="pointer-events-none absolute right-0 top-0 h-[60%] w-[60%] bg-[radial-gradient(closest-side,rgb(236_236_238/0.9),transparent)]" />
       <div className="container-x relative">
         <SectionHeader id="why-title" eyebrow={whyUs.label} title={whyUs.heading} body={whyUs.body} />
         <ul className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

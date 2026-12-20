@@ -9,14 +9,14 @@ const icons = [ClipboardList, Warehouse, Truck, Radar];
 export function Logistics() {
   return (
     <div className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden py-28">
-      <div aria-hidden className="pointer-events-none absolute -left-1/4 bottom-0 h-[70%] w-[80%] bg-[radial-gradient(closest-side,rgb(99_149_255/0.07),transparent)]" />
+      <div aria-hidden className="pointer-events-none absolute -left-1/4 bottom-0 h-[70%] w-[80%] bg-[radial-gradient(closest-side,rgb(224_48_59/0.07),transparent)]" />
       <div className="container-x relative">
         <SectionHeader id="logistics-title" eyebrow={logistics.label} title={logistics.heading} body={logistics.body} />
 
         <div className="relative mt-20">
           {/* flow line with travelling pulse (desktop) */}
-          <div aria-hidden className="absolute left-[12.5%] right-[12.5%] top-8 hidden h-px bg-[linear-gradient(90deg,transparent,rgb(15_23_42/0.18),transparent)] lg:block">
-            <div className="flow-pulse absolute -top-[3px] left-0 h-[7px] w-24 rounded-full bg-[linear-gradient(90deg,transparent,#ff3d5c,#fff)] blur-[1px]" />
+          <div aria-hidden className="absolute left-[12.5%] right-[12.5%] top-8 hidden h-px bg-[linear-gradient(90deg,transparent,rgb(28_28_30/0.18),transparent)] lg:block">
+            <div className="flow-pulse absolute -top-[3px] left-0 h-[7px] w-24 rounded-full bg-[linear-gradient(90deg,transparent,#e0303b,#fff)] blur-[1px]" />
           </div>
 
           <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -24,7 +24,7 @@ export function Logistics() {
               const Icon = icons[i];
               return (
                 <Reveal as="li" key={item.title} index={i} className="relative">
-                  <div className="relative z-10 mx-auto mb-6 hidden size-16 place-items-center rounded-full border border-line bg-bg-elevated text-accent-bright shadow-[0_0_0_8px_var(--color-bg),0_10px_30px_-10px_rgb(15_23_42/0.18)] lg:grid">
+                  <div className="relative z-10 mx-auto mb-6 hidden size-16 place-items-center rounded-full border border-line bg-bg-elevated text-accent-bright shadow-[0_0_0_8px_var(--color-bg),0_10px_30px_-10px_rgb(28_28_30/0.18)] lg:grid">
                     <Icon className="size-6" aria-hidden />
                   </div>
                   <TiltCard className="h-full rounded-3xl p-7">

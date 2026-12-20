@@ -16,7 +16,7 @@ export const services: Service[] = [
   { num: "05", slug: "e-commerce-omni-channel", title: "E-Commerce & Omni-Channel", description: "Sync orders across DTC, marketplace, and retail channels in one operational workflow." },
   { num: "06", slug: "platform-api-integrations", title: "Platform & API Integrations", description: "Connect accounting, e-commerce, shipping, and vendor tools through APIs and pre-built connectors." },
   { num: "07", slug: "analytics-optimization", title: "Analytics & Optimization", description: "Dashboards and reports on inventory, orders, and vendor performance to drive smarter decisions." },
-  { num: "08", slug: "industry-specific-modules", title: "Industry-Specific Modules", description: "Pre-configured workflows for food & beverage, healthcare, CPG, electronics, procurement, and more." },
+  { num: "08", slug: "industry-specific-modules", title: "Industry-Specific Modules", description: "Pre-configured workflows for food & beverage, healthcare, CPG, logistics, procurement, jewelry, and more." },
   { num: "09", slug: "end-to-end-erp-platform", title: "End-to-End ERP Platform", description: "Launch-ready tools for founders — from first SKU validation and vendor setup to retail expansion." },
 ];
 
@@ -43,7 +43,12 @@ export type DigitalService = {
 export const digitalServicesSection = {
   eyebrow: "Our Services",
   heading: "Beyond software, we grow your brand",
-  sub: "Digital services that put your business in front of the right customers.",
+  sub: "Digital services that put your business in front of the right customers, next to the logistics and supply chain software that runs it.",
+  logistics: {
+    title: "Logistics & Supply Chain",
+    line: "Sourcing, procurement, warehousing, logistics and inventory traceability in one ERP, with 24/7 support.",
+    href: "/solutions#supply-chain-logistics-software",
+  },
 };
 
 export const digitalServices: DigitalService[] = [

@@ -3,7 +3,7 @@
  *
  * TODO(client): replace with the REAL customer cities/countries (and industry if known).
  * Until that list arrives, this only contains the one place the live site states:
- * the EZ Solutions headquarters (Simi Valley, Los Angeles area, CA, USA).
+ * the EZ Solutions headquarters (550 S Hill St, Los Angeles, CA 90013, USA).
  * The "4 US locations" are not named anywhere on the live site, so they are NOT plotted.
  * Do not add guessed locations here.
  */
@@ -18,5 +18,5 @@ export type CustomerLocation = {
 };
 
 export const customerLocations: CustomerLocation[] = [
-  { city: "Simi Valley, Los Angeles", country: "United States", lat: 34.2694, lng: -118.7815, kind: "hq", industry: "EZ Solutions HQ" },
+  { city: "Los Angeles", country: "United States", lat: 34.0477, lng: -118.251, kind: "hq", industry: "EZ Solutions HQ" },
 ];

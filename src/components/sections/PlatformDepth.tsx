@@ -17,7 +17,7 @@ export function PlatformDepth() {
                 <div className="glass relative aspect-[4/3] overflow-hidden rounded-[2rem] p-2">
                   <StockPhoto image={item.visual} className="h-full w-full rounded-[1.6rem]" sizes="(min-width: 1024px) 45vw, 100vw" />
                 </div>
-                <div aria-hidden className="absolute -inset-4 -z-10 lg:-inset-8 bg-[radial-gradient(closest-side,rgb(221_231_255/0.9),transparent)]" />
+                <div aria-hidden className="absolute -inset-4 -z-10 lg:-inset-8 bg-[radial-gradient(closest-side,rgb(236_236_238/0.9),transparent)]" />
               </Reveal>
               <Reveal index={1}>
                 <span className="font-display text-sm text-accent-bright">0{i + 1} / 0{platform.items.length}</span>

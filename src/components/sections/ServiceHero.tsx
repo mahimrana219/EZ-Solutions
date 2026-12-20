@@ -12,8 +12,8 @@ export function ServiceHero({ service }: { service: DigitalService }) {
   return (
     <header className="relative overflow-hidden pb-20 pt-[calc(var(--nav-h)+5rem)] md:pb-28 md:pt-[calc(var(--nav-h)+7rem)]">
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -right-[10%] -top-[25%] size-[60vw] rounded-full bg-[radial-gradient(closest-side,rgb(221_231_255/0.9),transparent)]" />
-        <div className="absolute -bottom-[30%] -left-[15%] size-[45vw] rounded-full bg-[radial-gradient(closest-side,rgb(212_31_66/0.07),transparent)]" />
+        <div className="absolute -right-[10%] -top-[25%] size-[60vw] rounded-full bg-[radial-gradient(closest-side,rgb(236_236_238/0.9),transparent)]" />
+        <div className="absolute -bottom-[30%] -left-[15%] size-[45vw] rounded-full bg-[radial-gradient(closest-side,rgb(179_18_31/0.07),transparent)]" />
       </div>
 
       <div className="container-x relative grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
@@ -76,7 +76,7 @@ function Chip({ children, className, delay = "0s" }: { children: ReactNode; clas
     <div
       aria-hidden
       className={clsx(
-        "svc-float absolute z-10 flex items-center gap-2.5 rounded-2xl bg-white/95 px-3.5 py-2.5 text-sm font-semibold text-ink shadow-[0_18px_40px_-16px_rgb(15_23_42/0.35)] ring-1 ring-ink/[0.06]",
+        "svc-float absolute z-10 flex items-center gap-2.5 rounded-2xl bg-white/95 px-3.5 py-2.5 text-sm font-semibold text-ink shadow-[0_18px_40px_-16px_rgb(28_28_30/0.35)] ring-1 ring-ink/[0.06]",
         className,
       )}
       style={{ animationDelay: delay }}
@@ -86,7 +86,7 @@ function Chip({ children, className, delay = "0s" }: { children: ReactNode; clas
   );
 }
 
-const redDot = "grid size-8 shrink-0 place-items-center rounded-full bg-accent text-white shadow-[0_8px_18px_-8px_rgb(212_31_66/0.8)]";
+const redDot = "grid size-8 shrink-0 place-items-center rounded-full bg-accent text-white shadow-[0_8px_18px_-8px_rgb(179_18_31/0.8)]";
 const frame = "rounded-[2rem] bg-white p-2 shadow-[var(--shadow-card)] ring-1 ring-ink/[0.06]";
 
 function Signature({ service }: { service: DigitalService }) {
@@ -120,14 +120,14 @@ function Signature({ service }: { service: DigitalService }) {
       return (
         <div className="relative pb-16 md:pb-10">
           <Photo slug={service.slug} className={clsx("aspect-[4/3] rounded-[2rem]", "shadow-[var(--shadow-card)]")} />
-          <div aria-hidden className="svc-float absolute bottom-0 left-4 w-[min(22rem,85%)] rounded-2xl bg-ink p-4 font-mono text-[0.8rem] leading-relaxed shadow-[0_28px_60px_-20px_rgb(15_23_42/0.6)] md:-left-8">
+          <div aria-hidden className="svc-float absolute bottom-0 left-4 w-[min(22rem,85%)] rounded-2xl bg-ink p-4 font-mono text-[0.8rem] leading-relaxed shadow-[0_28px_60px_-20px_rgb(28_28_30/0.6)] md:-left-8">
             <div className="mb-3 flex gap-1.5">
               <span className="size-2 rounded-full bg-accent" />
               <span className="size-2 rounded-full bg-white/25" />
               <span className="size-2 rounded-full bg-white/25" />
             </div>
-            <p><span className="text-[#ff7a93]">const</span> <span className="text-white">order</span> <span className="text-white/50">=</span> <span className="text-[#9db8ff]">await</span> <span className="text-white">app.sync()</span></p>
-            <p><span className="text-[#ff7a93]">if</span> <span className="text-white/80">(order.ready)</span> <span className="text-[#9db8ff]">ship</span><span className="text-white/80">(order)</span></p>
+            <p><span className="text-[#f07a80]">const</span> <span className="text-white">order</span> <span className="text-white/50">=</span> <span className="text-[#d4d4d8]">await</span> <span className="text-white">app.sync()</span></p>
+            <p><span className="text-[#f07a80]">if</span> <span className="text-white/80">(order.ready)</span> <span className="text-[#d4d4d8]">ship</span><span className="text-white/80">(order)</span></p>
             <p className="text-white/40">{"// built around your workflow"}<span className="svc-blink ml-0.5 inline-block h-3.5 w-1.5 translate-y-0.5 bg-accent-bright" /></p>
           </div>
         </div>
@@ -138,8 +138,8 @@ function Signature({ service }: { service: DigitalService }) {
       return (
         <div className="relative pr-6 md:pr-10">
           <Photo slug={service.slug} className="aspect-[4/3] rounded-[2rem] shadow-[var(--shadow-card)]" />
-          <div aria-hidden className="svc-float absolute -bottom-8 right-0 w-44 rounded-[1.4rem] bg-white p-3 shadow-[0_28px_60px_-20px_rgb(15_23_42/0.45)] ring-1 ring-ink/[0.06] md:w-52">
-            <div className="h-16 rounded-xl bg-[linear-gradient(135deg,#e11d48,#d41f42_55%,#a3132f)]" />
+          <div aria-hidden className="svc-float absolute -bottom-8 right-0 w-44 rounded-[1.4rem] bg-white p-3 shadow-[0_28px_60px_-20px_rgb(28_28_30/0.45)] ring-1 ring-ink/[0.06] md:w-52">
+            <div className="h-16 rounded-xl bg-[linear-gradient(135deg,#e0303b,#b3121f_55%,#8c0d18)]" />
             <div className="mt-3 flex items-center gap-2">
               <span className="size-7 rounded-full bg-mist" />
               <span className="h-2 flex-1 rounded-full bg-ink/15" />
@@ -161,11 +161,11 @@ function Signature({ service }: { service: DigitalService }) {
       return (
         <div className="relative pr-10 md:pr-16">
           <Photo slug={service.slug} className="aspect-[4/3] rounded-[2rem] shadow-[var(--shadow-card)]" />
-          <div aria-hidden className="svc-float absolute -bottom-10 right-0 w-36 rounded-[1.6rem] bg-ink p-1.5 shadow-[0_28px_60px_-20px_rgb(15_23_42/0.55)] md:w-40">
+          <div aria-hidden className="svc-float absolute -bottom-10 right-0 w-36 rounded-[1.6rem] bg-ink p-1.5 shadow-[0_28px_60px_-20px_rgb(28_28_30/0.55)] md:w-40">
             <div className="rounded-[1.25rem] bg-white p-2">
               <div className="mx-auto mb-2 h-1 w-8 rounded-full bg-ink/15" />
               <div className="grid grid-cols-3 gap-1">
-                {["bg-accent", "bg-mist", "bg-[#fde2e7]", "bg-[#fde2e7]", "bg-ink/80", "bg-accent/70", "bg-mist", "bg-accent/40", "bg-ink/10"].map((c, i) => (
+                {["bg-accent", "bg-mist", "bg-[#f7dfe1]", "bg-[#f7dfe1]", "bg-ink/80", "bg-accent/70", "bg-mist", "bg-accent/40", "bg-ink/10"].map((c, i) => (
                   <span key={i} className={clsx("aspect-square rounded-md", c)} />
                 ))}
               </div>
@@ -194,7 +194,7 @@ function Signature({ service }: { service: DigitalService }) {
       return (
         <div className="relative">
           <Photo slug={service.slug} className="aspect-[16/10] rounded-[2rem] shadow-[var(--shadow-card)]" />
-          <div aria-hidden className="relative -mt-12 mx-4 rounded-2xl bg-white p-3 shadow-[0_24px_50px_-20px_rgb(15_23_42/0.45)] ring-1 ring-ink/[0.06] md:mx-8">
+          <div aria-hidden className="relative -mt-12 mx-4 rounded-2xl bg-white p-3 shadow-[0_24px_50px_-20px_rgb(28_28_30/0.45)] ring-1 ring-ink/[0.06] md:mx-8">
             <div className="relative space-y-1.5 overflow-hidden">
               <div className="flex gap-1">
                 <span className="h-5 w-[22%] rounded bg-accent" />
@@ -204,7 +204,7 @@ function Signature({ service }: { service: DigitalService }) {
               </div>
               <div className="flex gap-1">
                 <span className="h-5 w-[40%] rounded bg-mist" />
-                <span className="h-5 w-[25%] rounded bg-[#c9d8ff]" />
+                <span className="h-5 w-[25%] rounded bg-[#e4e4e7]" />
                 <span className="h-5 flex-1 rounded bg-mist" />
               </div>
               <div className="flex gap-1">
@@ -228,13 +228,13 @@ function Signature({ service }: { service: DigitalService }) {
       return (
         <div className="relative pb-24 md:pb-16">
           <Photo slug={service.slug} className="aspect-[4/3] rounded-[2rem] shadow-[var(--shadow-card)]" />
-          <div aria-hidden className="absolute bottom-0 left-4 w-[min(21rem,88%)] rounded-2xl bg-white p-3 shadow-[0_28px_60px_-20px_rgb(15_23_42/0.45)] ring-1 ring-ink/[0.06] md:-left-8">
+          <div aria-hidden className="absolute bottom-0 left-4 w-[min(21rem,88%)] rounded-2xl bg-white p-3 shadow-[0_28px_60px_-20px_rgb(28_28_30/0.45)] ring-1 ring-ink/[0.06] md:-left-8">
             <div className="flex items-center gap-2 rounded-full bg-ink/[0.05] px-3 py-2 text-xs text-subtle">
               <Search className="size-3.5 text-accent" />
               what you sell + near me
             </div>
             <div className="relative mt-2 space-y-2">
-              <div className="svc-climb-up flex h-11 items-center gap-2.5 rounded-xl bg-accent px-3 text-sm font-semibold text-white shadow-[0_10px_24px_-10px_rgb(212_31_66/0.8)]">
+              <div className="svc-climb-up flex h-11 items-center gap-2.5 rounded-xl bg-accent px-3 text-sm font-semibold text-white shadow-[0_10px_24px_-10px_rgb(179_18_31/0.8)]">
                 <span className="size-5 rounded-full bg-white/25" />
                 Your business
               </div>

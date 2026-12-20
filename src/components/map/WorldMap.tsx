@@ -46,7 +46,7 @@ export function WorldMap({ className }: { className?: string }) {
         <svg viewBox={`0 0 ${MAP.width} ${MAP_HEIGHT}`} className="absolute inset-0 h-full w-full" aria-hidden>
           {ARCS.map((d, i) => (
             <g key={i} fill="none" strokeLinecap="round">
-              <path d={d} stroke="#c5ccd6" strokeWidth="1.2" />
+              <path d={d} stroke="#cfcfd3" strokeWidth="1.2" />
               <path
                 d={d}
                 stroke="var(--color-accent)"
@@ -74,7 +74,7 @@ export function WorldMap({ className }: { className?: string }) {
           >
             <span aria-hidden className="wm-pop absolute inset-0">
               <span className="wm-ping absolute inset-0 rounded-full border-2 border-accent" />
-              <span className="absolute left-1/2 top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent ring-[3px] ring-white shadow-[0_2px_6px_rgb(15_23_42/0.3)]" />
+              <span className="absolute left-1/2 top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent ring-[3px] ring-white shadow-[0_2px_6px_rgb(28_28_30/0.3)]" />
             </span>
             {active === i && (
               <span className="absolute left-1/2 top-0 z-20">

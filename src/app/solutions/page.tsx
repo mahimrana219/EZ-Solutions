@@ -55,7 +55,7 @@ export default function SolutionsPage() {
               <h2 className="display-md mt-4">{s.title}</h2>
               <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted">{s.description}</p>
               <div className="mt-8">
-                <MagneticButton href="/contact#contact-form" variant="outline" arrow size="md">
+                <MagneticButton href="/schedule-demo" variant="outline" arrow size="md">
                   Schedule a Demo
                 </MagneticButton>
               </div>

@@ -21,7 +21,7 @@ export function Testimonials() {
 
   return (
     <div className="relative flex items-center overflow-hidden py-24 md:py-28">
-      <div aria-hidden className="pointer-events-none absolute right-[-10%] top-1/2 size-[70vw] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(221_231_255/0.9),transparent)]" />
+      <div aria-hidden className="pointer-events-none absolute right-[-10%] top-1/2 size-[70vw] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(236_236_238/0.9),transparent)]" />
       <div className="container-x relative grid items-center gap-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <SectionHeader id="testimonials-title" eyebrow={testimonialsSection.label} title={testimonialsSection.heading} body={testimonialsSection.sub} size="md" />
@@ -89,7 +89,7 @@ export function Testimonials() {
                   “{t.quote}”
                 </blockquote>
                 <figcaption className="relative z-10 mt-8 flex items-center gap-4">
-                  <span aria-hidden className="grid size-12 place-items-center rounded-full bg-[linear-gradient(135deg,#e11d48,#a3132f)] font-display font-semibold text-white">
+                  <span aria-hidden className="grid size-12 place-items-center rounded-full bg-[linear-gradient(135deg,#e0303b,#8c0d18)] font-display font-semibold text-white">
                     {t.name[0]}
                   </span>
                   <span>

@@ -78,7 +78,7 @@ export function Navbar() {
             className={clsx(
               "flex h-[60px] items-center justify-between gap-6 rounded-full pl-5 pr-2 transition-[background-color,box-shadow,backdrop-filter] duration-500",
               scrolled || menuOpen
-                ? "bg-white/72 shadow-[inset_0_0_0_1px_rgb(15_23_42/0.07),0_12px_36px_-14px_rgb(15_23_42/0.16)] backdrop-blur-md backdrop-saturate-150"
+                ? "bg-white/72 shadow-[inset_0_0_0_1px_rgb(28_28_30/0.07),0_12px_36px_-14px_rgb(28_28_30/0.16)] backdrop-blur-md backdrop-saturate-150"
                 : "bg-transparent",
             )}
           >
@@ -160,7 +160,7 @@ export function Navbar() {
           >
             <div
               aria-hidden
-              className="pointer-events-none absolute -right-1/3 top-1/4 size-[120vw] rounded-full bg-[radial-gradient(circle,rgb(221_231_255/0.9),transparent_60%)]"
+              className="pointer-events-none absolute -right-1/3 top-1/4 size-[120vw] rounded-full bg-[radial-gradient(circle,rgb(236_236_238/0.9),transparent_60%)]"
             />
             <nav aria-label="Mobile" className="container-x relative flex flex-1 flex-col justify-center pt-24">
               <ul className="space-y-1">
@@ -176,7 +176,7 @@ export function Navbar() {
                         href={l.href}
                         onClick={() => setMenuOpen(false)}
                         aria-current={isActive(pathname, l.href) ? "page" : undefined}
-                        className="group flex items-baseline gap-4 py-1 font-display text-[clamp(2.6rem,12vw,4.5rem)] font-semibold leading-[1.05] tracking-[-0.04em]"
+                        className="group flex items-baseline gap-4 py-1 font-display text-[clamp(2.6rem,12vw,4.5rem)] font-semibold leading-[1.05] tracking-[-0.03em]"
                       >
                         <span className="text-xs font-medium tracking-[0.2em] text-accent-bright">0{i + 1}</span>
                         <span className={isActive(pathname, l.href) ? "text-accent-gradient" : ""}>{l.label}</span>

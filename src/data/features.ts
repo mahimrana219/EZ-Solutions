@@ -60,7 +60,7 @@ export const platform = {
     },
     {
       title: "Industry modules for specialized operations",
-      description: "From chill and frozen food & beverage to healthcare compliance, travel accessories, electronics parts, and procurement — configure modules that match how your industry actually operates.",
+      description: "From chill and frozen food & beverage to healthcare compliance, travel accessories, logistics & supply chain, and procurement — configure modules that match how your industry actually operates.",
       bullets: ["Food & beverage compliance", "Medical traceability", "CPG startup toolkits"],
       visual: "cpg",
     },

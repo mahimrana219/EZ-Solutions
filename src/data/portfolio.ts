@@ -74,8 +74,20 @@ export const portfolioItems: PortfolioItem[] = [
     blurDataURL: "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAQAgCdASoQAAoAAsBMJQBOgCPuCLKOilgAAP757GZHa4WJJLdA3SH7mW5x1d4T9HnsCHBPe+FVZKClfKQAAA==",
     featured: true,
   },
-  // EZ Velocity CPG is EZ Solutions' own SaaS (its website is this site). Hidden for now.
-  { slug: "ez-velocity-cpg", name: "EZ Velocity CPG", industry: "CPG", url: "https://ez-solutions.co", featured: false, hidden: true },
+  {
+    // EZ Solutions' own ERP for CPG brands; its mark is the EZ Solutions dot logo.
+    slug: "ez-velocity-cpg",
+    name: "EZ Velocity: ERP System",
+    industry: "CPG",
+    // TODO: portal URL not confirmed yet; links to the main site until then.
+    url: "https://ez-solutions.co",
+    logo: "/clients/logos/ez-velocity.svg",
+    // portal screenshot supplied by the client (changes doc)
+    screenshot: "/clients/screens/ez-velocity.webp",
+    blurDataURL: "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAoAAsBMJZgCdAEfbKkprQHwAAD+9JDErK104WKr4Gt0ItPY5ZMYXoFsy0mDFEVLLfl1wU2qqA05tjWqgOraI5gDfl7kAAA=",
+    ctaLabel: "Open Portal",
+    featured: true,
+  },
 ];
 
 /** Everything that may be shown, featured first. */

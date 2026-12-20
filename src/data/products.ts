@@ -38,10 +38,11 @@ export const products: Product[] = [
   {
     slug: "ez-velocity-cpg",
     image: "cpg",
-    name: "EZ Velocity CPG",
-    industry: "Consumer goods & food",
+    name: "EZ Velocity",
+    industry: "ERP system · Consumer goods",
     description: "ERP from raw material to retail, so production, stock and orders stay in sync.",
     chips: ["Production", "Stock", "Orders"],
+    logo: { src: "/clients/logos/ez-velocity.svg", width: 100, height: 80 },
     icon: "package",
     // EZ Solutions' own SaaS: its website is this site.
     links: [

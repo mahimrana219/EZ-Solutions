@@ -53,7 +53,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             <p className="text-lg leading-relaxed text-muted md:text-xl">{service.why.body}</p>
             {service.highlight && (
               <p className="mt-6 inline-flex items-center gap-3 rounded-full bg-accent/[0.07] py-2 pl-2 pr-5 text-base font-semibold text-ink ring-1 ring-accent/15">
-                <span className="grid size-9 place-items-center rounded-full bg-accent text-white shadow-[0_8px_20px_-8px_rgb(212_31_66/0.7)]">
+                <span className="grid size-9 place-items-center rounded-full bg-accent text-white shadow-[0_8px_20px_-8px_rgb(179_18_31/0.7)]">
                   <Rocket className="size-4" aria-hidden />
                 </span>
                 {service.highlight}
@@ -67,7 +67,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <section aria-labelledby="included-title" className="container-x pb-24">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
           <Reveal className={flip ? "lg:order-last lg:col-span-4 lg:text-right" : "lg:col-span-4"}>
-            <span className="inline-grid size-20 place-items-center rounded-[1.75rem] bg-accent text-white shadow-[0_0_0_10px_rgb(212_31_66/0.07),0_18px_44px_-12px_rgb(212_31_66/0.55)]">
+            <span className="inline-grid size-20 place-items-center rounded-[1.75rem] bg-accent text-white shadow-[0_0_0_10px_rgb(179_18_31/0.07),0_18px_44px_-12px_rgb(179_18_31/0.55)]">
               <Icon className="size-9" aria-hidden />
             </span>
             <h2 id="included-title" className="mt-8 font-display text-[clamp(1.6rem,3vw,2.25rem)] font-semibold leading-tight tracking-[-0.03em] text-ink">
@@ -197,7 +197,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           })}
         </ul>
 
-        <Reveal className="mt-16 flex flex-col gap-6 rounded-[1.75rem] border border-line bg-[radial-gradient(90%_120%_at_100%_100%,rgb(212_31_66/0.08),transparent_60%),#fff] p-7 shadow-[var(--shadow-card)] md:flex-row md:items-center md:justify-between md:p-10">
+        <Reveal className="mt-16 flex flex-col gap-6 rounded-[1.75rem] border border-line bg-[radial-gradient(90%_120%_at_100%_100%,rgb(179_18_31/0.08),transparent_60%),#fff] p-7 shadow-[var(--shadow-card)] md:flex-row md:items-center md:justify-between md:p-10">
           <div>
             <p className="font-display text-[clamp(1.25rem,2.2vw,1.75rem)] font-semibold leading-tight tracking-[-0.02em] text-ink">
               Ready to start with {service.title}?

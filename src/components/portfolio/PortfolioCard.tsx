@@ -39,7 +39,7 @@ export function PortfolioCard({ item }: { item: PortfolioItem }) {
               className="object-cover object-top transition-transform duration-[2400ms] ease-[var(--ease-out-expo)] group-hover:-translate-y-[3%] group-hover:scale-[1.06]"
             />
           ) : (
-            <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(90%_90%_at_50%_0%,var(--color-mist),transparent_70%),radial-gradient(80%_80%_at_100%_100%,rgb(212_31_66/0.07),transparent_60%)]">
+            <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(90%_90%_at_50%_0%,var(--color-mist),transparent_70%),radial-gradient(80%_80%_at_100%_100%,rgb(179_18_31/0.07),transparent_60%)]">
               <div className="flex flex-col items-center pb-6 transition-transform duration-[2400ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.05]">
                 {item.logo ? (
                   <Image src={item.logo} alt={`${item.name} logo`} width={240} height={110} className="h-20 w-auto max-w-[60%] object-contain md:h-24" />
@@ -51,13 +51,13 @@ export function PortfolioCard({ item }: { item: PortfolioItem }) {
           )}
 
           {/* hover overlay (always shown on touch screens) */}
-          <div className="absolute inset-0 flex items-end justify-center bg-[linear-gradient(to_top,rgb(15_23_42/0.72),rgb(15_23_42/0.25)_45%,transparent_75%)] p-5 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:bg-none [@media(hover:none)]:opacity-100 [@media(hover:none)]:justify-end">
+          <div className="absolute inset-0 flex items-end justify-center bg-[linear-gradient(to_top,rgb(28_28_30/0.72),rgb(28_28_30/0.25)_45%,transparent_75%)] p-5 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:bg-none [@media(hover:none)]:opacity-100 [@media(hover:none)]:justify-end">
             <a
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${label}: ${item.name} (opens in a new tab)`}
-              className="inline-flex h-11 translate-y-2 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-ink shadow-[0_10px_30px_-10px_rgb(15_23_42/0.5)] transition-[transform,background-color,color] duration-500 ease-[var(--ease-out-expo)] group-hover:translate-y-0 group-focus-within:translate-y-0 hover:bg-accent hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white [@media(hover:none)]:translate-y-0"
+              className="inline-flex h-11 translate-y-2 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-ink shadow-[0_10px_30px_-10px_rgb(28_28_30/0.5)] transition-[transform,background-color,color] duration-500 ease-[var(--ease-out-expo)] group-hover:translate-y-0 group-focus-within:translate-y-0 hover:bg-accent hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white [@media(hover:none)]:translate-y-0"
             >
               {label}
               <ArrowUpRight className="size-4" aria-hidden />

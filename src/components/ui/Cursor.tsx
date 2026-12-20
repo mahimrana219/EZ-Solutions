@@ -36,11 +36,11 @@ function CursorInner() {
       const mode = t?.dataset.cursor;
       if (mode === "drag") {
         label.current!.textContent = "Drag";
-        gsap.to(r, { scale: 3.2, backgroundColor: "rgba(212,31,66,0.9)", borderColor: "rgba(212,31,66,0)", duration: 0.4 });
+        gsap.to(r, { scale: 3.2, backgroundColor: "rgba(179,18,31,0.9)", borderColor: "rgba(179,18,31,0)", duration: 0.4 });
         gsap.to(label.current, { opacity: 1, duration: 0.2 });
         gsap.to(d, { scale: 0, duration: 0.3 });
       } else if (t) {
-        gsap.to(r, { scale: 2.1, backgroundColor: "rgba(255,61,92,0.12)", borderColor: "rgba(255,61,92,0.7)", duration: 0.4 });
+        gsap.to(r, { scale: 2.1, backgroundColor: "rgba(224,48,59,0.12)", borderColor: "rgba(224,48,59,0.7)", duration: 0.4 });
         gsap.to(label.current, { opacity: 0, duration: 0.2 });
         gsap.to(d, { scale: 0.5, duration: 0.3 });
       } else {

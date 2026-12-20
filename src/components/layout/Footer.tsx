@@ -1,9 +1,9 @@
 "use client";
 
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Headset } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { contact, footer, site } from "@/data/site";
-import { Logo } from "@/components/ui/Logo";
+import { Logo, LogoMark } from "@/components/ui/Logo";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 
@@ -16,12 +16,8 @@ export function Footer() {
 
   return (
     <footer className="relative overflow-hidden border-t border-line bg-bg">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -bottom-1/2 left-1/2 h-[80%] w-[120%] -translate-x-1/2 rounded-[100%] bg-[radial-gradient(closest-side,rgb(221_231_255/0.9),transparent)]"
-      />
       <div className="container-x relative grid gap-14 py-20 md:grid-cols-12 md:py-24">
-        <div className="md:col-span-5">
+        <div className="md:col-span-4">
           <Logo />
           <p className="mt-6 max-w-sm text-muted">{footer.tagline}</p>
           <ul className="mt-8 space-y-2 text-sm text-ink/80">
@@ -33,11 +29,14 @@ export function Footer() {
             </li>
             <li className="text-muted">{contact.address}</li>
           </ul>
+          <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent/10 px-3.5 py-2 text-xs font-semibold tracking-[0.12em] text-accent uppercase">
+            <Headset className="size-4" aria-hidden /> {footer.support}
+          </p>
         </div>
 
-        <nav aria-label="Services" className="md:col-span-2">
+        <nav aria-label="Services" className="md:col-span-3">
           <h2 className="eyebrow mb-5">{footer.servicesHeading}</h2>
-          <ul className="space-y-3 text-sm">
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
             {footer.services.map((l) => (
               <li key={l.label}>
                 <SmartLink href={l.href} className="text-ink/70 transition-colors hover:text-ink">{l.label}</SmartLink>
@@ -110,11 +109,18 @@ export function Footer() {
         </ul>
       </div>
 
-      {/* Oversized wordmark */}
-      <div aria-hidden className="pointer-events-none select-none overflow-hidden pt-[7vw]">
-        <p className="origin-bottom translate-y-[14%] scale-y-[1.35] whitespace-nowrap text-center font-display text-[14.5vw] font-bold leading-none tracking-[-0.06em] text-transparent bg-clip-text bg-[linear-gradient(180deg,rgb(225_29_72/0.95)_0%,rgb(212_31_66/0.88)_40%,rgb(159_18_57/0.6)_75%,rgb(159_18_57/0.3)_100%)] [filter:drop-shadow(0_8px_36px_rgb(212_31_66/0.3))]">
-          EZ SOLUTIONS
-        </p>
+      {/* Brand band (brand guidelines cover): bubbling dot mark, spaced wordmark, tagline */}
+      <div className="relative overflow-hidden bg-[#141416] text-[#f4f4f5]">
+        <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-full w-[70%] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(224_48_59/0.16),transparent)]" />
+        <div className="container-x relative flex flex-col items-center py-16 text-center md:py-20">
+          <LogoMark tone="dark" loop className="h-[clamp(4.5rem,9vw,7.5rem)]" />
+          <p className="mt-8 pl-[0.33em] font-display text-[clamp(1.35rem,4.4vw,3.6rem)] font-bold leading-none tracking-[0.33em] whitespace-nowrap">
+            EZ - SOLUTIONS
+          </p>
+          <p className="mt-5 pl-[0.3em] text-[clamp(0.6rem,1.3vw,0.95rem)] font-medium tracking-[0.3em] text-[#f4f4f5]/55 uppercase">
+            Where ideas flow and businesses grow
+          </p>
+        </div>
       </div>
     </footer>
   );

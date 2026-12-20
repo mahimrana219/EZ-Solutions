@@ -16,7 +16,7 @@ export function Hero() {
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute -right-[10%] top-[-10%] size-[70vw] max-w-[1100px] rounded-full bg-[radial-gradient(closest-side,var(--color-cloud),transparent)]" />
         <div className="absolute -left-[20%] bottom-[-30%] size-[70vw] rounded-full bg-[radial-gradient(closest-side,var(--color-mist),transparent)]" />
-        <div className="absolute inset-0 opacity-[0.25] [background-image:linear-gradient(rgb(15_23_42/0.05)_1px,transparent_1px),linear-gradient(90deg,rgb(15_23_42/0.05)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_70%_40%,#000,transparent_70%)]" />
+        <div className="absolute inset-0 opacity-[0.25] [background-image:linear-gradient(rgb(28_28_30/0.05)_1px,transparent_1px),linear-gradient(90deg,rgb(28_28_30/0.05)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_70%_40%,#000,transparent_70%)]" />
       </div>
 
       <div className="container-x relative z-10 grid flex-1 items-center gap-x-10 gap-y-10 pb-10 pt-[calc(var(--nav-h)+2.5rem)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:pb-8 lg:pt-[calc(var(--nav-h)+1rem)] xl:gap-x-14">

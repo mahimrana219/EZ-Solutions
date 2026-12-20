@@ -4,29 +4,29 @@
 /* ───────────── Design tokens (see brand-notes.md) ───────────── */
 @theme {
   /* Bright theme — every colour in the site derives from these tokens */
-  --color-bg: #fafaf8;
+  --color-bg: #f7f7f8;
   --color-bg-elevated: #ffffff;
-  --color-bg-soft: #f3f4f1;
+  --color-bg-soft: #efeff1;
   --color-surface: #ffffff;
-  --color-ink: #0f172a;
-  --color-muted: #475569;
-  --color-subtle: #64748b;
-  --color-line: rgb(15 23 42 / 0.09);
-  --color-accent: #d41f42;
-  --color-accent-hover: #b81835;
-  --color-accent-bright: #e11d48;
-  --color-logo: #b91c3c;
-  --color-sky: #6395ff;
+  --color-ink: #1c1c1e;
+  --color-muted: #4a4a4f;
+  --color-subtle: #6b6b70;
+  --color-line: rgb(28 28 30 / 0.09);
+  --color-accent: #b3121f;
+  --color-accent-hover: #9a0f1b;
+  --color-accent-bright: #e0303b;
+  --color-logo: #b3121f;
+  --color-sky: #6b6b70;
   /* soft neutral/cool companions for blobs (no pink) */
-  --color-cloud: #eceff4;
-  --color-sand: #f3f1ec;
-  --color-mist: #dde7ff;
+  --color-cloud: #f4f4f5;
+  --color-sand: #efeff1;
+  --color-mist: #ececee;
 
-  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 6px 16px -6px rgb(15 23 42 / 0.06), 0 22px 44px -20px rgb(15 23 42 / 0.1);
-  --shadow-card-hover: 0 2px 4px rgb(15 23 42 / 0.04), 0 14px 28px -10px rgb(15 23 42 / 0.1), 0 36px 70px -28px rgb(15 23 42 / 0.16);
+  --shadow-card: 0 1px 2px rgb(28 28 30 / 0.04), 0 6px 16px -6px rgb(28 28 30 / 0.06), 0 22px 44px -20px rgb(28 28 30 / 0.1);
+  --shadow-card-hover: 0 2px 4px rgb(28 28 30 / 0.04), 0 14px 28px -10px rgb(28 28 30 / 0.1), 0 36px 70px -28px rgb(28 28 30 / 0.16);
 
-  --font-display: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
@@ -35,7 +35,7 @@
 }
 
 :root {
-  --logo-muted: #0f172a;
+  --logo-muted: #1c1c1e;
   --nav-h: 76px;
   color-scheme: light;
 }
@@ -95,46 +95,46 @@ body {
 
 @utility display-xl {
   font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 0.92;
-  letter-spacing: -0.045em;
-  font-size: clamp(2.75rem, min(8.4vw, 13.5svh), 9.25rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  font-size: clamp(2.5rem, min(7.4vw, 12svh), 8.25rem);
 }
 
 /* Hero headline in the 2-column hero (text column shares the row with the globe) */
 @utility display-hero {
   font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 0.95;
-  letter-spacing: -0.045em;
-  font-size: clamp(2.6rem, min(4.6vw, 10svh), 5rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-size: clamp(2.3rem, min(4.1vw, 9svh), 4.5rem);
 }
 
 @utility display-lg {
   font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 0.98;
-  letter-spacing: -0.04em;
-  font-size: clamp(2.25rem, 5.4vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  font-size: clamp(2rem, 4.8vw, 4.9rem);
 }
 
 @utility display-md {
   font-family: var(--font-display);
   font-weight: 600;
-  line-height: 1.04;
-  letter-spacing: -0.03em;
-  font-size: clamp(1.6rem, 2.8vw, 2.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.5rem, 2.6vw, 2.4rem);
 }
 
 @utility text-gradient {
-  background: linear-gradient(180deg, var(--color-ink) 30%, #475569);
+  background: linear-gradient(180deg, var(--color-ink) 30%, #4a4a4f);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 @utility text-accent-gradient {
-  background: linear-gradient(100deg, var(--color-accent-bright), var(--color-accent) 50%, #9f1239);
+  background: linear-gradient(100deg, var(--color-accent-bright), var(--color-accent) 50%, #8c0d18);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -155,10 +155,10 @@ body {
     border-radius: inherit;
     background: linear-gradient(
       140deg,
-      rgb(15 23 42 / 0.1),
-      rgb(15 23 42 / 0.05) 40%,
-      rgb(15 23 42 / 0.06) 75%,
-      rgb(15 23 42 / 0.12)
+      rgb(28 28 30 / 0.1),
+      rgb(28 28 30 / 0.05) 40%,
+      rgb(28 28 30 / 0.06) 75%,
+      rgb(28 28 30 / 0.12)
     );
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
@@ -199,7 +199,7 @@ body {
     transition: opacity 0.4s var(--ease-out-expo);
     background: radial-gradient(
       420px circle at var(--mx, 50%) var(--my, 50%),
-      rgb(15 23 42 / 0.035),
+      rgb(28 28 30 / 0.035),
       transparent 60%
     );
     z-index: 0;
@@ -279,9 +279,9 @@ body {
   place-items: center;
   border-radius: 9999px;
   background: #fff;
-  border: 1.5px solid #cbd2dc;
-  color: #94a3b8;
-  box-shadow: 0 2px 8px -2px rgb(15 23 42 / 0.15);
+  border: 1.5px solid #d4d4d8;
+  color: #a1a1a6;
+  box-shadow: 0 2px 8px -2px rgb(28 28 30 / 0.15);
   transition: background-color 0.35s, border-color 0.35s, color 0.35s;
 }
 .route-node__icon { width: 46%; height: 46%; }
@@ -327,7 +327,7 @@ body {
   width: 22px;
   height: 22px;
   border-radius: 9999px;
-  background: radial-gradient(circle, var(--color-accent) 0 3.5px, #fff 3.6px 5px, rgb(212 31 66 / 0.25) 5.1px 7px, rgb(212 31 66 / 0.12) 7.1px 11px);
+  background: radial-gradient(circle, var(--color-accent) 0 3.5px, #fff 3.6px 5px, rgb(179 18 31 / 0.25) 5.1px 7px, rgb(179 18 31 / 0.12) 7.1px 11px);
 }
 /* "delivered": the final checkmark draws itself */
 .route-node--final .route-node__icon path {
@@ -434,14 +434,14 @@ html.has-cursor select {
 .process-step__marker {
   background: #fff;
   color: var(--color-subtle);
-  box-shadow: inset 0 0 0 1.5px rgb(15 23 42 / 0.14), 0 2px 6px -2px rgb(15 23 42 / 0.1);
+  box-shadow: inset 0 0 0 1.5px rgb(28 28 30 / 0.14), 0 2px 6px -2px rgb(28 28 30 / 0.1);
   transition: background-color 0.45s var(--ease-out-expo) var(--step-delay), color 0.45s var(--step-delay),
     box-shadow 0.45s var(--step-delay);
 }
 .process-step[data-reached="true"] .process-step__marker {
   background: var(--color-accent);
   color: #fff;
-  box-shadow: 0 0 0 6px rgb(212 31 66 / 0.1), 0 10px 24px -8px rgb(212 31 66 / 0.6);
+  box-shadow: 0 0 0 6px rgb(179 18 31 / 0.1), 0 10px 24px -8px rgb(179 18 31 / 0.6);
 }
 /* connector to the next step: vertical on mobile, horizontal on desktop */
 .process-step__track {
@@ -451,7 +451,7 @@ html.has-cursor select {
   bottom: -1.5rem;
   width: 2px;
   border-radius: 2px;
-  background: rgb(15 23 42 / 0.1);
+  background: rgb(28 28 30 / 0.1);
   overflow: hidden;
 }
 .process-step__fill {
@@ -518,4 +518,36 @@ html.has-cursor select {
 @keyframes svc-climb-down { from { transform: translateY(-3.25rem); } }
 @media (prefers-reduced-motion: reduce) {
   .svc-float, .svc-blink, .svc-playhead, .svc-heart { animation: none; }
+}
+
+/* ── Logo bubble effect: dots pop in one by one, ripple again on hover ── */
+.logo-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: logo-pop 0.6s var(--ease-out-expo) calc(var(--i) * 45ms + 0.15s) both;
+}
+@keyframes logo-pop {
+  0% { transform: scale(0); }
+  60% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+.logo:hover .logo-dot,
+a:hover > .logo .logo-dot,
+a:focus-visible > .logo .logo-dot {
+  animation: logo-bubble 0.7s ease-in-out calc(var(--i) * 40ms) both;
+}
+@keyframes logo-bubble {
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(1.35) translateY(-12%); }
+}
+.logo-mark--loop .logo-dot {
+  animation: logo-pop 0.6s var(--ease-out-expo) calc(var(--i) * 45ms) both,
+    logo-wave 4s ease-in-out calc(var(--i) * 90ms + 1.2s) infinite;
+}
+@keyframes logo-wave {
+  0%, 22%, 100% { transform: scale(1); }
+  10% { transform: scale(1.3) translateY(-12%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-dot, .logo:hover .logo-dot, a:hover > .logo .logo-dot, .logo-mark--loop .logo-dot { animation: none; }
 }

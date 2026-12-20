@@ -326,7 +326,7 @@ export function RouteLine() {
   return (
     <div ref={overlay} aria-hidden className="route-line pointer-events-none absolute inset-0 z-[5] overflow-hidden">
       <svg ref={svg} className="absolute left-0 top-0" fill="none">
-        <path ref={base} stroke="#c3cad5" strokeWidth="1.5" strokeDasharray="3 7" strokeLinecap="round" />
+        <path ref={base} stroke="#cfcfd3" strokeWidth="1.5" strokeDasharray="3 7" strokeLinecap="round" />
         <g ref={reds} stroke="var(--color-accent)" strokeWidth="2.5" strokeLinecap="round" />
       </svg>
 

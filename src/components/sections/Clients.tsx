@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { clientsSection } from "@/data/testimonials";
 import { portfolio, type PortfolioItem } from "@/data/portfolio";
-import { CalendarCheck, Factory, Languages, MapPin, Package, Users, type LucideIcon } from "lucide-react";
+import { CalendarCheck, Factory, Headset, Languages, Package, Users, type LucideIcon } from "lucide-react";
 import { companyStats } from "@/data/site";
 import { StatCounter } from "@/components/ui/StatCounter";
 import { Marquee } from "@/components/ui/Marquee";
@@ -13,7 +13,7 @@ const STAT_ICONS: Record<(typeof companyStats)[number]["icon"], LucideIcon> = {
   products: Package,
   industries: Factory,
   years: CalendarCheck,
-  locations: MapPin,
+  support: Headset,
   languages: Languages,
 };
 
@@ -35,10 +35,10 @@ function ClientMark({ c, i }: { c: PortfolioItem; i: number }) {
     <span className="client-badge relative grid h-16 w-40 shrink-0 place-items-center">
       <span
         aria-hidden
-        className="client-badge__glow absolute -inset-4 rounded-full bg-[radial-gradient(closest-side,rgb(225_29_72/0.22),transparent)]"
+        className="client-badge__glow absolute -inset-4 rounded-full bg-[radial-gradient(closest-side,rgb(224_48_59/0.22),transparent)]"
         style={{ animationDelay: `${(i % 2) * -1.6}s` }}
       />
-      <span className="relative grid h-16 w-40 place-items-center rounded-2xl bg-white px-4 shadow-[0_0_0_1px_rgb(212_31_66/0.14),0_0_0_6px_rgb(212_31_66/0.04),0_10px_28px_-10px_rgb(212_31_66/0.45)]">
+      <span className="relative grid h-16 w-40 place-items-center rounded-2xl bg-white px-4 shadow-[0_0_0_1px_rgb(179_18_31/0.14),0_0_0_6px_rgb(179_18_31/0.04),0_10px_28px_-10px_rgb(179_18_31/0.45)]">
         <Image
           src={c.logo}
           alt={`${c.name} logo`}
@@ -94,7 +94,7 @@ export function Clients() {
                   <span aria-hidden className="grid size-11 place-items-center rounded-full bg-accent/[0.08] text-accent ring-1 ring-accent/15 sm:size-12">
                     <Icon className="size-5" />
                   </span>
-                  <p className="mt-4 font-display text-[clamp(2.4rem,6vw,3.75rem)] font-semibold leading-none tracking-[-0.04em]">
+                  <p className="mt-4 font-display text-[clamp(2.4rem,6vw,3.75rem)] font-semibold leading-none tracking-[-0.03em]">
                     <StatCounter value={s.value} suffix={s.suffix} textClassName="text-accent-gradient" />
                   </p>
                   <p className="mt-2 text-sm font-medium text-ink sm:text-[0.95rem]">{s.label}</p>

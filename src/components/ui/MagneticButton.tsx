@@ -31,10 +31,10 @@ const sizes: Record<Size, string> = {
 
 const variants: Record<Variant, string> = {
   primary:
-    "text-white bg-[linear-gradient(135deg,#e11d48,#d41f42_55%,#a3132f)] shadow-[0_10px_30px_-10px_rgb(15_23_42/0.22),inset_0_1px_0_rgb(255_255_255/0.25)] hover:shadow-[0_16px_40px_-12px_rgb(15_23_42/0.25),inset_0_1px_0_rgb(255_255_255/0.25)]",
+    "text-white bg-[linear-gradient(135deg,#e0303b,#b3121f_55%,#8c0d18)] shadow-[0_10px_30px_-10px_rgb(28_28_30/0.22),inset_0_1px_0_rgb(255_255_255/0.25)] hover:shadow-[0_16px_40px_-12px_rgb(28_28_30/0.25),inset_0_1px_0_rgb(255_255_255/0.25)]",
   ghost:
-    "text-ink bg-white/90 shadow-[inset_0_0_0_1px_rgb(15_23_42/0.1),0_4px_14px_-6px_rgb(15_23_42/0.12)] hover:bg-white hover:shadow-[inset_0_0_0_1px_rgb(15_23_42/0.14),0_10px_24px_-10px_rgb(15_23_42/0.18)]",
-  outline: "text-ink shadow-[inset_0_0_0_1px_rgb(15_23_42/0.22)] hover:shadow-[inset_0_0_0_1px_rgb(212_31_66/0.7)] hover:text-accent",
+    "text-ink bg-white/90 shadow-[inset_0_0_0_1px_rgb(28_28_30/0.1),0_4px_14px_-6px_rgb(28_28_30/0.12)] hover:bg-white hover:shadow-[inset_0_0_0_1px_rgb(28_28_30/0.14),0_10px_24px_-10px_rgb(28_28_30/0.18)]",
+  outline: "text-ink shadow-[inset_0_0_0_1px_rgb(28_28_30/0.22)] hover:shadow-[inset_0_0_0_1px_rgb(179_18_31/0.7)] hover:text-accent",
 };
 
 /** Button/link with magnetic hover + shine sweep. */

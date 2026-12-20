@@ -38,7 +38,7 @@ export function ContactForm() {
   if (sent) {
     return (
       <div className="glass flex min-h-[32rem] flex-col items-center justify-center rounded-[2rem] p-10 text-center" role="status">
-        <span className="relative z-10 grid size-16 place-items-center rounded-full bg-accent text-white shadow-[0_0_60px_rgb(15_23_42/0.25)]">
+        <span className="relative z-10 grid size-16 place-items-center rounded-full bg-accent text-white shadow-[0_0_60px_rgb(28_28_30/0.25)]">
           <Check className="size-7" aria-hidden />
         </span>
         <h2 className="relative z-10 mt-8 font-display text-3xl font-semibold tracking-[-0.03em]">Thanks — we&apos;ll be in touch.</h2>

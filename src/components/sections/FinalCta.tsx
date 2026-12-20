@@ -10,8 +10,8 @@ export function FinalCta() {
       {/* glowing gradient background */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-[radial-gradient(45%_55%_at_20%_30%,var(--color-mist),transparent_70%),radial-gradient(40%_50%_at_80%_70%,var(--color-cloud),transparent_70%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_55%,rgb(221_231_255/0.7),transparent_70%)]" />
-        <div className="absolute inset-0 opacity-30 [background-image:linear-gradient(rgb(15_23_42/0.05)_1px,transparent_1px),linear-gradient(90deg,rgb(15_23_42/0.05)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,#000,transparent_70%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_55%,rgb(236_236_238/0.7),transparent_70%)]" />
+        <div className="absolute inset-0 opacity-30 [background-image:linear-gradient(rgb(28_28_30/0.05)_1px,transparent_1px),linear-gradient(90deg,rgb(28_28_30/0.05)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,#000,transparent_70%)]" />
       </div>
 
       <div className="container-x relative">
@@ -40,7 +40,7 @@ export function FinalCta() {
         </Reveal>
       </div>
       <style>{`
-        .cta-glow a, .cta-glow button { box-shadow: 0 0 0 1px rgb(255 255 255 / .2) inset, 0 30px 80px -24px rgb(15 23 42 / .28); }
+        .cta-glow a, .cta-glow button { box-shadow: 0 0 0 1px rgb(255 255 255 / .2) inset, 0 30px 80px -24px rgb(28 28 30 / .28); }
       `}</style>
     </div>
   );

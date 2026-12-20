@@ -50,7 +50,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
     <article className="pb-28">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <header className="relative overflow-hidden pb-16 pt-[calc(var(--nav-h)+6rem)]">
-        <div aria-hidden className="pointer-events-none absolute -right-[15%] -top-[30%] size-[70vw] rounded-full bg-[radial-gradient(closest-side,rgb(221_231_255/0.9),transparent)]" />
+        <div aria-hidden className="pointer-events-none absolute -right-[15%] -top-[30%] size-[70vw] rounded-full bg-[radial-gradient(closest-side,rgb(236_236_238/0.9),transparent)]" />
         <div className="container-x relative max-w-4xl">
           <SmartLink href="/blog" className="fade-up -my-3 inline-flex min-h-11 items-center gap-2 text-sm text-muted hover:text-ink" style={{ "--d": "0s" } as CSSProperties}>
             <ArrowLeft className="size-4" aria-hidden /> All articles
