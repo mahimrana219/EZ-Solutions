@@ -146,6 +146,7 @@ export const footer = {
   companyHeading: "Company",
   company: [
     { label: "About", href: "/about" },
+    { label: "Our Team", href: "/about#team" },
     { label: "Portfolio", href: "/portfolio" },
     { label: "Schedule Demo", href: "/schedule-demo" },
     { label: "Blog", href: "/blog" },

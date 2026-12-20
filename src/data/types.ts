@@ -38,6 +38,8 @@ export interface ProcessStep {
   step: string;
   title: string;
   description: string;
+  /** what the client gets from this step */
+  points: string[];
 }
 
 export interface PlatformHighlight {

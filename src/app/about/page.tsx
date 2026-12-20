@@ -9,6 +9,7 @@ import { StockPhoto } from "@/components/ui/StockPhoto";
 import { PageHero } from "@/components/sections/PageHero";
 import { WhyUs } from "@/components/sections/WhyUs";
 import { Process } from "@/components/sections/Process";
+import { Team } from "@/components/sections/Team";
 import { PlatformDepth } from "@/components/sections/PlatformDepth";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { FinalCta } from "@/components/sections/FinalCta";
@@ -65,7 +66,10 @@ export default function AboutPage() {
         <WhyUs />
       </div>
       <Process />
-      <div id="platform" className="scroll-mt-20 border-t border-line bg-bg-elevated">
+      <div className="border-t border-line bg-bg-elevated">
+        <Team />
+      </div>
+      <div id="platform" className="scroll-mt-20 border-t border-line">
         <PlatformDepth />
       </div>
       <Testimonials />

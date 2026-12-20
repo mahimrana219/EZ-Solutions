@@ -32,10 +32,10 @@ export const processSection = {
   body: "Four clear steps, shaped around your business and requirements.",
   // Step lines adapted from the live site. No per-step durations: timelines depend on each client.
   steps: [
-    { step: "01", title: "Discovery", description: "We map your workflows, pain points and growth goals." },
-    { step: "02", title: "Setup & Configuration", description: "We configure the modules and integrations your business needs." },
-    { step: "03", title: "Onboarding & Training", description: "Hands-on training so your team adopts it with minimal disruption." },
-    { step: "04", title: "Launch & Support", description: "Go live with ongoing support as your business grows." },
+    { step: "01", title: "Discovery", description: "We map your workflows, pain points and growth goals.", points: ["Workflow walkthrough", "Goals & priorities", "Module recommendations"] },
+    { step: "02", title: "Setup & Configuration", description: "We configure the modules and integrations your business needs.", points: ["Module setup", "API integrations", "Data import"] },
+    { step: "03", title: "Onboarding & Training", description: "Hands-on training so your team adopts it with minimal disruption.", points: ["Hands-on sessions", "Role-based walkthroughs", "Q&A with our team"] },
+    { step: "04", title: "Launch & Support", description: "Go live with ongoing support as your business grows.", points: ["Go-live assistance", "24/7 support", "Continuous updates"] },
   ] satisfies ProcessStep[],
   // Client-approved wording. Don't show "2 months" anywhere else as a promise.
   note: "Typical rollout: around 2 months, tailored to your business and requirements.",

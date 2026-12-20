@@ -3,7 +3,7 @@
 import { ArrowRight, Check, Headset } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { contact, footer, site } from "@/data/site";
-import { Logo, LogoMark } from "@/components/ui/Logo";
+import { Logo } from "@/components/ui/Logo";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 
@@ -16,6 +16,10 @@ export function Footer() {
 
   return (
     <footer className="relative overflow-hidden border-t border-line bg-bg">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -bottom-1/2 left-1/2 h-[80%] w-[120%] -translate-x-1/2 rounded-[100%] bg-[radial-gradient(closest-side,rgb(236_236_238/0.9),transparent)]"
+      />
       <div className="container-x relative grid gap-14 py-20 md:grid-cols-12 md:py-24">
         <div className="md:col-span-4">
           <Logo />
@@ -109,18 +113,11 @@ export function Footer() {
         </ul>
       </div>
 
-      {/* Brand band (brand guidelines cover): bubbling dot mark, spaced wordmark, tagline */}
-      <div className="relative overflow-hidden bg-[#141416] text-[#f4f4f5]">
-        <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-full w-[70%] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(224_48_59/0.16),transparent)]" />
-        <div className="container-x relative flex flex-col items-center py-16 text-center md:py-20">
-          <LogoMark tone="dark" loop className="h-[clamp(4.5rem,9vw,7.5rem)]" />
-          <p className="mt-8 pl-[0.33em] font-display text-[clamp(1.35rem,4.4vw,3.6rem)] font-bold leading-none tracking-[0.33em] whitespace-nowrap">
-            EZ - SOLUTIONS
-          </p>
-          <p className="mt-5 pl-[0.3em] text-[clamp(0.6rem,1.3vw,0.95rem)] font-medium tracking-[0.3em] text-[#f4f4f5]/55 uppercase">
-            Where ideas flow and businesses grow
-          </p>
-        </div>
+      {/* Oversized wordmark (brand colours: EZ Crimson → Signal Red) */}
+      <div aria-hidden className="pointer-events-none select-none overflow-hidden pt-[7vw]">
+        <p className="origin-bottom translate-y-[14%] scale-y-[1.35] whitespace-nowrap text-center font-display text-[14.5vw] font-bold leading-none tracking-[-0.06em] text-transparent bg-clip-text bg-[linear-gradient(180deg,rgb(224_48_59/0.95)_0%,rgb(179_18_31/0.88)_40%,rgb(179_18_31/0.6)_75%,rgb(179_18_31/0.3)_100%)] [filter:drop-shadow(0_8px_36px_rgb(179_18_31/0.3))]">
+          EZ SOLUTIONS
+        </p>
       </div>
     </footer>
   );

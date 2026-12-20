@@ -83,7 +83,7 @@ export function Navbar() {
             )}
           >
             <SmartLink href="/" aria-label="EZ Solutions — home" className="flex min-h-11 shrink-0 items-center">
-              <Logo />
+              <Logo loop="soft" />
             </SmartLink>
 
             <ul className="hidden items-center gap-1 lg:flex">
