@@ -27,7 +27,7 @@ export function Team() {
             <span aria-hidden className="absolute top-5 right-6 font-display text-xs font-semibold tracking-[0.15em] text-subtle">
               {String(i + 1).padStart(2, "0")}
             </span>
-            <span className="relative grid size-28 place-items-center rounded-full p-[3px] [background:conic-gradient(from_200deg,var(--color-accent),var(--color-accent-bright),rgb(179_18_31/0.15),var(--color-accent))]">
+            <span className="relative grid size-28 place-items-center rounded-full bg-accent p-[3px] shadow-[0_8px_24px_-10px_rgb(179_18_31/0.6)]">
               <span className="relative block size-full overflow-hidden rounded-full border-4 border-white bg-mist">
                 <Image
                   src={m.photo}
